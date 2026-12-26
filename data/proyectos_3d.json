@@ -1,0 +1,2136 @@
+{
+  "schema_version": "1.0.0",
+  "generado_en": "2026-12-26T19:44:34.274710+00:00",
+  "autor": "Miguel Ángel Calambas Vivas",
+  "fuentes": {
+    "proyectos": "docs/proyectos.json",
+    "perfil_tecnico": "docs/perfil_tecnico.json",
+    "ultima_actualizacion_proyectos": "2026-12-26",
+    "ultima_actualizacion_perfil": "2026-12-26"
+  },
+  "modelo": {
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "dimension_embedding": 384,
+    "metodo_reduccion": "PCA",
+    "dimension_reducida": 3,
+    "pca_ajustado_sobre": "proyectos",
+    "varianza_explicada": {
+      "pc1": 0.142208,
+      "pc2": 0.097835,
+      "pc3": 0.083599,
+      "total": 0.323642
+    },
+    "escala_normalizacion": 0.489808,
+    "rango_coordenadas_normalizadas": [
+      -1.0,
+      1.0
+    ]
+  },
+  "resumen": {
+    "total_proyectos": 24,
+    "total_destacados": 10,
+    "total_dominios": 6
+  },
+  "dominios_tecnicos": [
+    {
+      "id": "ia-sistemas-llm",
+      "nombre": "Ingeniería de Sistemas LLM e IA Aplicada",
+      "resumen": "Diseño, optimización, despliegue local y evaluación rigurosa de sistemas basados en LLMs, agentes, RAG y microservicios de Machine Learning.",
+      "tecnologias_clave": [
+        "Python",
+        "vLLM",
+        "LangGraph",
+        "RAG",
+        "MCP (FastMCP)",
+        "ONNX Runtime INT8",
+        "LanceDB",
+        "Scikit-learn",
+        "LaTeX",
+        "PRISMA-ScR"
+      ],
+      "que_soy_capaz_de_hacer": [
+        "Diseñar y optimizar arquitecturas RAG + MCP + agentes desplegadas localmente en GPU con vLLM para escenarios multiusuario.",
+        "Aplicar técnicas de optimización de inferencia y contexto: Automatic Prefix Caching (APC), KV Cache FP8, tool calling en paralelo, poda de memoria, model routing y compresión de LLMs (pruning, distillation, quantization).",
+        "Construir pipelines de procesamiento y normalización de datos basados en grafos de estado con LangGraph.",
+        "Acelerar recuperación semántica en CPU con embeddings/reranking ONNX INT8, LanceDB y búsqueda híbrida (FTS + RRF).",
+        "Crear plataformas de benchmarking y evaluación comparativa (latencia, VRAM/RAM, Function Calling Accuracy) y redactar investigación científica bajo protocolo PRISMA-ScR en LaTeX."
+      ],
+      "proyectos_relacionados": [
+        "trabajo-de-grado-ovsp-llm",
+        "pricetracker-propio",
+        "template-docker-ia",
+        "codigo-clasificacion-supervisada"
+      ],
+      "proyectos_asignados": [
+        "trabajo-de-grado-ovsp-llm",
+        "pricetracker-propio",
+        "template-docker-ia",
+        "codigo-clasificacion-supervisada"
+      ],
+      "total_proyectos": 4,
+      "coordenadas": {
+        "x": 0.40684,
+        "y": 0.092612,
+        "z": -0.159941
+      },
+      "coordenadas_pca": {
+        "x": 0.199274,
+        "y": 0.045362,
+        "z": -0.078341
+      },
+      "centroide_proyectos": {
+        "x": 0.167872,
+        "y": -0.377106,
+        "z": 0.294478
+      },
+      "centroide_proyectos_pca": {
+        "x": 0.082225,
+        "y": -0.18471,
+        "z": 0.144238
+      }
+    },
+    {
+      "id": "backend-microservicios-eda",
+      "nombre": "Arquitectura Backend, Microservicios y Sistemas Orientados a Eventos",
+      "resumen": "Construcción de APIs REST/WebSocket, microservicios desacoplados, plataformas multitenant y flujos asíncronos resilientes.",
+      "tecnologias_clave": [
+        "Go",
+        "Java 21",
+        "Spring Boot",
+        "Python",
+        "FastAPI",
+        "Fiber",
+        "Gin",
+        "Laravel 12",
+        "Express",
+        "RabbitMQ",
+        "PostgreSQL",
+        "MongoDB",
+        "Kong",
+        "Consul",
+        "Keycloak"
+      ],
+      "que_soy_capaz_de_hacer": [
+        "Diseñar y desarrollar APIs y microservicios en Go (Fiber, Gin), Java (Spring Boot), Python (FastAPI), Node.js (Express) y PHP (Laravel 12).",
+        "Implementar arquitecturas orientadas a eventos con RabbitMQ, contratos tipados (Pydantic), políticas de reintento y Dead-Letter Queues (DLQ).",
+        "Construir soluciones multitenant con plugins personalizados en Kong API Gateway y service discovery con Consul.",
+        "Integrar autenticación y autorización con JWT, OAuth, Keycloak, Firebase Auth y Laravel Sanctum/Socialite.",
+        "Diseñar modelos de datos relacionales y documentales con persistencia políglota (PostgreSQL, MongoDB, MySQL, Oracle DB)."
+      ],
+      "proyectos_relacionados": [
+        "pricetracker-colaboracion",
+        "proyecto-microservicios-multitenant",
+        "eventmanager",
+        "proyecto-software3-sera",
+        "conference-management-software2",
+        "proyect01-api-go",
+        "prueba01-express"
+      ],
+      "proyectos_asignados": [
+        "pricetracker-colaboracion",
+        "proyecto-microservicios-multitenant",
+        "eventmanager",
+        "proyecto-software3-sera",
+        "conference-management-software2",
+        "proyect01-api-go",
+        "prueba01-express"
+      ],
+      "total_proyectos": 7,
+      "coordenadas": {
+        "x": -0.665803,
+        "y": 0.002122,
+        "z": -0.047166
+      },
+      "coordenadas_pca": {
+        "x": -0.326116,
+        "y": 0.00104,
+        "z": -0.023103
+      },
+      "centroide_proyectos": {
+        "x": -0.508771,
+        "y": 0.018289,
+        "z": -0.1987
+      },
+      "centroide_proyectos_pca": {
+        "x": -0.2492,
+        "y": 0.008958,
+        "z": -0.097325
+      }
+    },
+    {
+      "id": "desarrollo-fullstack",
+      "nombre": "Desarrollo Web Full-Stack",
+      "resumen": "Implementación de aplicaciones web desacopladas de extremo a extremo con interfaces tipadas, consumo eficiente de APIs y persistencia sólida.",
+      "tecnologias_clave": [
+        "TypeScript",
+        "JavaScript",
+        "React",
+        "Angular 19",
+        "Vite",
+        "React Query",
+        "Chakra UI",
+        "HTML5",
+        "CSS3 / SCSS"
+      ],
+      "que_soy_capaz_de_hacer": [
+        "Construir frontends modernos y tipados con React, Angular 19, TypeScript y Vite usando React Query, Axios y React Router.",
+        "Integrar flujos completos de autenticación, formularios, mapas interactivos y actualización en tiempo real (WebSockets/STOMP).",
+        "Conectar aplicaciones web con APIs REST en Spring Boot, Laravel, FastAPI, Express o Go, garantizando calidad con pruebas automatizadas."
+      ],
+      "proyectos_relacionados": [
+        "eventmanager",
+        "proyecto-software3-sera",
+        "viva-segura-hackathon",
+        "firstapigo",
+        "proyecto-ingenieria-software-inventario"
+      ],
+      "proyectos_asignados": [
+        "eventmanager",
+        "viva-segura-hackathon",
+        "proyecto-software3-sera",
+        "firstapigo",
+        "proyecto-ingenieria-software-inventario"
+      ],
+      "total_proyectos": 5,
+      "coordenadas": {
+        "x": -0.503267,
+        "y": 0.181438,
+        "z": -0.131143
+      },
+      "coordenadas_pca": {
+        "x": -0.246504,
+        "y": 0.08887,
+        "z": -0.064235
+      },
+      "centroide_proyectos": {
+        "x": -0.25651,
+        "y": -0.135308,
+        "z": -0.200872
+      },
+      "centroide_proyectos_pca": {
+        "x": -0.125641,
+        "y": -0.066275,
+        "z": -0.098389
+      }
+    },
+    {
+      "id": "cloud-devops-infraestructura",
+      "nombre": "Cloud, DevOps, Contenedores e Infraestructura",
+      "resumen": "Contenerización, orquestación local de servicios distribuidos, integración continua, fundamentos AWS y redes CCNA.",
+      "tecnologias_clave": [
+        "Docker",
+        "Docker Compose",
+        "GitHub Actions",
+        "AWS (Cloud Foundations)",
+        "Kong API Gateway",
+        "Consul",
+        "Linux",
+        "Bash / CLI",
+        "Railway",
+        "CCNA"
+      ],
+      "que_soy_capaz_de_hacer": [
+        "Contenerizar y orquestar ecosistemas multi-servicio (APIs, colas, bases de datos, gateways) con Docker y Docker Compose.",
+        "Configurar pipelines de integración continua con GitHub Actions y despliegues reproducibles en entornos Linux y Railway.",
+        "Aplicar principios de cultura DevOps, CI/CD, DevSecOps y fundamentos de arquitectura en AWS y redes (CCNA)."
+      ],
+      "proyectos_relacionados": [
+        "proyecto-microservicios-multitenant",
+        "pricetracker-propio",
+        "trabajo-de-grado-ovsp-llm",
+        "template-docker-ia",
+        "conference-management-software2",
+        "prueba01-railway"
+      ],
+      "proyectos_asignados": [
+        "trabajo-de-grado-ovsp-llm",
+        "pricetracker-propio",
+        "proyecto-microservicios-multitenant",
+        "template-docker-ia",
+        "conference-management-software2",
+        "prueba01-railway"
+      ],
+      "total_proyectos": 6,
+      "coordenadas": {
+        "x": 0.111448,
+        "y": 0.339153,
+        "z": -0.120774
+      },
+      "coordenadas_pca": {
+        "x": 0.054588,
+        "y": 0.16612,
+        "z": -0.059156
+      },
+      "centroide_proyectos": {
+        "x": -0.17093,
+        "y": -0.035634,
+        "z": -0.036556
+      },
+      "centroide_proyectos_pca": {
+        "x": -0.083723,
+        "y": -0.017454,
+        "z": -0.017905
+      }
+    },
+    {
+      "id": "sistemas-iot-bajo-nivel",
+      "nombre": "Sistemas Distribuidos, Redes, Bajo Nivel e IoT Edge",
+      "resumen": "Programación de sistemas en C, protocolos de red/comunicación y procesamiento en tiempo real en dispositivos edge.",
+      "tecnologias_clave": [
+        "C",
+        "C++",
+        "Raspberry Pi",
+        "MQTT",
+        "POSIX Sockets",
+        "RPC",
+        "Make",
+        "Linux",
+        "MBR / GPT"
+      ],
+      "que_soy_capaz_de_hacer": [
+        "Desarrollar servicios edge en Raspberry Pi con visión por computador local, capa de hardware aislada (cámara/GPIO), MQTT y WebSockets.",
+        "Implementar comunicación cliente-servidor de bajo nivel en C sobre sockets POSIX IPv4 y llamadas RPC.",
+        "Construir utilidades CLI en C y Make para inspección de particiones de disco (MBR/GPT) y versionado local de archivos."
+      ],
+      "proyectos_relacionados": [
+        "fatiguemonitor-iot",
+        "sistemas-distribuidos-rpc",
+        "lectura-particiones-disco",
+        "comunicacion-sockets-posix-c",
+        "so-lab-search"
+      ],
+      "proyectos_asignados": [
+        "fatiguemonitor-iot",
+        "sistemas-distribuidos-rpc",
+        "lectura-particiones-disco",
+        "comunicacion-sockets-posix-c",
+        "so-lab-search"
+      ],
+      "total_proyectos": 5,
+      "coordenadas": {
+        "x": 0.169002,
+        "y": 0.421035,
+        "z": 0.212695
+      },
+      "coordenadas_pca": {
+        "x": 0.082778,
+        "y": 0.206227,
+        "z": 0.10418
+      },
+      "centroide_proyectos": {
+        "x": 0.564945,
+        "y": 0.512556,
+        "z": 0.255606
+      },
+      "centroide_proyectos_pca": {
+        "x": 0.276715,
+        "y": 0.251054,
+        "z": 0.125198
+      }
+    },
+    {
+      "id": "ingenieria-software-requisitos-qa",
+      "nombre": "Ingeniería de Software, Requisitos y Calidad (QA)",
+      "resumen": "Levantamiento de requisitos con usuarios reales, diseño con patrones, pruebas automatizadas y metodologías ágiles.",
+      "tecnologias_clave": [
+        "Jest",
+        "React Testing Library",
+        "JUnit 5",
+        "WebDriverIO",
+        "Scrum",
+        "Kanban",
+        "Git",
+        "GitHub",
+        "Postman",
+        "Trello"
+      ],
+      "que_soy_capaz_de_hacer": [
+        "Levantar y validar requisitos directamente con stakeholders, redactando Historias de Usuario, Criterios de Aceptación y actas de cierre.",
+        "Escribir pruebas unitarias, de integración y automatizadas con Jest, React Testing Library, JUnit 5 y WebDriverIO.",
+        "Trabajar en equipos ágiles (Scrum/Kanban) aplicando patrones de diseño (Repository, Factory, Observer, DI) y control de versiones con Git."
+      ],
+      "proyectos_relacionados": [
+        "sistema-prestamos-almacen-requisitos",
+        "proyecto-ingenieria-software-inventario",
+        "proyecto01-ing-software2",
+        "taller05-asae"
+      ],
+      "proyectos_asignados": [
+        "sistema-prestamos-almacen-requisitos",
+        "taller05-asae",
+        "proyecto-ingenieria-software-inventario",
+        "proyecto01-ing-software2",
+        "semillero-ciencia-datos-gico"
+      ],
+      "total_proyectos": 5,
+      "coordenadas": {
+        "x": 0.489716,
+        "y": -0.311026,
+        "z": -0.120457
+      },
+      "coordenadas_pca": {
+        "x": 0.239867,
+        "y": -0.152343,
+        "z": -0.059001
+      },
+      "centroide_proyectos": {
+        "x": 0.222768,
+        "y": -0.161483,
+        "z": -0.408866
+      },
+      "centroide_proyectos_pca": {
+        "x": 0.109114,
+        "y": -0.079096,
+        "z": -0.200266
+      }
+    }
+  ],
+  "proyectos": [
+    {
+      "id": "trabajo-de-grado-ovsp-llm",
+      "nombre": "Optimización de Sistemas LLM (RAG + MCP + vLLM) — Trabajo de Grado (OVSP)",
+      "fecha": "2026",
+      "estado": "en_progreso",
+      "categoria": "IA / LLMs e Investigación",
+      "tipo_autoria": "investigacion",
+      "destacado": true,
+      "dominio_principal": "ia-sistemas-llm",
+      "asignacion_dominio": "explicito",
+      "dominios": [
+        "ia-sistemas-llm",
+        "cloud-devops-infraestructura"
+      ],
+      "similitud_dominios": {
+        "ia-sistemas-llm": 0.7367,
+        "backend-microservicios-eda": 0.4135,
+        "desarrollo-fullstack": 0.4593,
+        "cloud-devops-infraestructura": 0.4948,
+        "sistemas-iot-bajo-nivel": 0.4558,
+        "ingenieria-software-requisitos-qa": 0.5222
+      },
+      "coordenadas": {
+        "x": 0.652837,
+        "y": 0.046244,
+        "z": -0.348193
+      },
+      "coordenadas_pca": {
+        "x": 0.319765,
+        "y": 0.022651,
+        "z": -0.170548
+      },
+      "vecinos_cercanos": [
+        {
+          "id": "proyecto-ingenieria-software-inventario",
+          "nombre": "Sistema Full-Stack de Inventario, Compras, Ventas y Caja",
+          "similitud": 0.5751
+        },
+        {
+          "id": "sistemas-distribuidos-rpc",
+          "nombre": "sistemasDistribuidosRPC — Simulación Distribuida en C con RPC",
+          "similitud": 0.5498
+        },
+        {
+          "id": "proyecto01-ing-software2",
+          "nombre": "Monolito de Gestión de Conferencias con Patrones de Diseño",
+          "similitud": 0.5164
+        }
+      ],
+      "resumen_proyecto": "Trabajo de grado en colaboración con el Observatorio (OVSP) compuesto por una revisión de alcance (Scoping Review) bajo protocolo PRISMA-ScR sobre optimización de sistemas LLM (2023-2026, filtrando 2,277 registros hasta 46 estudios primarios, manuscrito en LaTeX para revista Springer Q1) y el diseño e implementación iterativa de un framework de optimización y evaluación para un sistema RAG + MCP + agente desplegado localmente en vLLM sobre GPU NVIDIA RTX 4500 para 10-15 usuarios concurrentes.",
+      "tecnologias_usadas": [
+        "Python",
+        "vLLM",
+        "LangGraph",
+        "RAG",
+        "MCP (FastMCP)",
+        "ONNX Runtime INT8",
+        "LanceDB",
+        "Docker",
+        "Docker Compose",
+        "Google Colab (GPU L4)",
+        "NVIDIA RTX 4500",
+        "LaTeX",
+        "PRISMA-ScR"
+      ],
+      "decisiones_tomadas": [
+        "Priorizar despliegue local sobre vLLM en GPU NVIDIA RTX 4500 frente a dependencia total de nube por alta disponibilidad y control de costos.",
+        "Estructurar el framework en 3 versiones iterativas (v1 estructura base, v2 lineamientos de optimización del Scoping Review, v3 monitoreo) en lugar de un diseño monolítico inicial.",
+        "Estabilizar prompts y orden determinista de herramientas para maximizar Automatic Prefix Caching (APC) en vLLM.",
+        "Habilitar cuantización de KV Cache en FP8 y telemetría de memoria/tokens junto con Function Calling Accuracy (FCA) para equilibrar calidad de respuesta y concurrencia.",
+        "Implementar tool calling en paralelo con FastMCP asíncrono, poda de memoria en 2 fases, recuperación selectiva de herramientas, offload de payloads y model routing.",
+        "Mover el pipeline RAG a CPU usando embeddings/reranking ONNX INT8 con persistencia en LanceDB y búsqueda híbrida (FTS + RRF) para liberar VRAM de la GPU al LLM.",
+        "Construir una plataforma propia de evaluación y comparación (tesis_app con servidor MCP y exportación a JSON/Markdown/LaTeX/PDF) y automatizar benchmarks reproducibles en Google Colab L4 antes del despliegue en sitio."
+      ],
+      "contribucion_propia": "Conducción del Scoping Review PRISMA-ScR, redacción del manuscrito en inglés en LaTeX, diseño iterativo del framework, implementación de la primera adaptación del agente/RAG y desarrollo de la plataforma de evaluación comparativa tesis_app.",
+      "metricas_o_logros": [
+        "2,277 registros cribados hasta 46 estudios primarios con evaluación crítica de calidad.",
+        "Manuscrito en inglés en LaTeX listo para envío a revista Springer Q1 (Artificial Intelligence Review).",
+        "Primera adaptación completa del sistema RAG + MCP + vLLM probada en Colab L4 para 10-15 usuarios concurrentes."
+      ],
+      "links_de_interes": [
+        {
+          "label": "Perfil GitHub",
+          "url": "https://github.com/maxskaink",
+          "tipo": "perfil"
+        }
+      ]
+    },
+    {
+      "id": "pricetracker-propio",
+      "nombre": "PriceTracker — Arquitectura Event-Driven y Normalización con LangGraph",
+      "fecha": "2026-03",
+      "estado": "completado",
+      "categoria": "Backend / Microservicios e IA",
+      "tipo_autoria": "propio",
+      "destacado": true,
+      "dominio_principal": "ia-sistemas-llm",
+      "asignacion_dominio": "explicito",
+      "dominios": [
+        "ia-sistemas-llm",
+        "cloud-devops-infraestructura"
+      ],
+      "similitud_dominios": {
+        "ia-sistemas-llm": 0.4821,
+        "backend-microservicios-eda": 0.6337,
+        "desarrollo-fullstack": 0.4917,
+        "cloud-devops-infraestructura": 0.4041,
+        "sistemas-iot-bajo-nivel": 0.4425,
+        "ingenieria-software-requisitos-qa": 0.3538
+      },
+      "coordenadas": {
+        "x": -0.392397,
+        "y": -0.36423,
+        "z": 0.605435
+      },
+      "coordenadas_pca": {
+        "x": -0.192199,
+        "y": -0.178403,
+        "z": 0.296547
+      },
+      "vecinos_cercanos": [
+        {
+          "id": "pricetracker-colaboracion",
+          "nombre": "PriceTracker (Colaboración) — Integración Python + Spring Boot",
+          "similitud": 0.7419
+        },
+        {
+          "id": "eventmanager",
+          "nombre": "EventManager — Plataforma Full-Stack de Gestión de Eventos",
+          "similitud": 0.6252
+        },
+        {
+          "id": "template-docker-ia",
+          "nombre": "template-docker-IA — Microservicio ML Reproducible con FastAPI",
+          "similitud": 0.5708
+        }
+      ],
+      "resumen_proyecto": "Sistema distribuido en Python orientado a eventos para recopilación y normalización de historial de precios. Integra un scraper con Playwright y SearXNG que persiste datos crudos en MongoDB y un normalizador basado en LangGraph que limpia, enriquece y valida la información antes de almacenarla en PostgreSQL.",
+      "tecnologias_usadas": [
+        "Python",
+        "LangGraph",
+        "RabbitMQ",
+        "Playwright",
+        "SearXNG",
+        "MongoDB",
+        "PostgreSQL",
+        "SQLAlchemy (asíncrono)",
+        "Pydantic",
+        "Docker Compose"
+      ],
+      "decisiones_tomadas": [
+        "Desacoplar extracción (scraper) y procesamiento (normalizador) mediante colas en RabbitMQ para tolerar fallos y escalar de forma independiente.",
+        "Usar persistencia políglota: MongoDB para almacenar respuestas crudas/semiestructuradas del scraping y PostgreSQL con SQLAlchemy asíncrono para historial normalizado y relacional.",
+        "Centralizar contratos de mensajes en un paquete compartido con Pydantic e incluir políticas de reintentos y Dead-Letter Queue (DLQ) para resiliencia.",
+        "Modelar el flujo de recuperación, limpieza, enriquecimiento y validación como un grafo de estado en LangGraph en lugar de un script secuencial rígido."
+      ],
+      "contribucion_propia": "Diseño e implementación completa del sistema distribuido, paquete de contratos compartidos y orquestación con Docker Compose.",
+      "metricas_o_logros": [
+        "Arquitectura desacoplada con DLQ, reintentos y contratos tipados compartidos."
+      ],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub (propio)",
+          "url": "https://github.com/maxskaink/PriceTracker",
+          "tipo": "repositorio"
+        },
+        {
+          "label": "Repositorio colaborativo (integración Spring Boot)",
+          "url": "https://github.com/Crownyny/PriceTracker",
+          "tipo": "colaboracion"
+        }
+      ]
+    },
+    {
+      "id": "pricetracker-colaboracion",
+      "nombre": "PriceTracker (Colaboración) — Integración Python + Spring Boot",
+      "fecha": "2026-03",
+      "estado": "completado",
+      "categoria": "Backend / Microservicios",
+      "tipo_autoria": "colaboracion_externa",
+      "destacado": true,
+      "dominio_principal": "backend-microservicios-eda",
+      "asignacion_dominio": "explicito",
+      "dominios": [
+        "backend-microservicios-eda"
+      ],
+      "similitud_dominios": {
+        "ia-sistemas-llm": 0.4504,
+        "backend-microservicios-eda": 0.6879,
+        "desarrollo-fullstack": 0.5202,
+        "cloud-devops-infraestructura": 0.4634,
+        "sistemas-iot-bajo-nivel": 0.4948,
+        "ingenieria-software-requisitos-qa": 0.3994
+      },
+      "coordenadas": {
+        "x": -0.487856,
+        "y": -0.359404,
+        "z": 0.498802
+      },
+      "coordenadas_pca": {
+        "x": -0.238956,
+        "y": -0.176039,
+        "z": 0.244318
+      },
+      "vecinos_cercanos": [
+        {
+          "id": "pricetracker-propio",
+          "nombre": "PriceTracker — Arquitectura Event-Driven y Normalización con LangGraph",
+          "similitud": 0.7419
+        },
+        {
+          "id": "template-docker-ia",
+          "nombre": "template-docker-IA — Microservicio ML Reproducible con FastAPI",
+          "similitud": 0.6216
+        },
+        {
+          "id": "proyect01-api-go",
+          "nombre": "proyect01-API-Go — API REST por Capas en Go y MongoDB",
+          "similitud": 0.582
+        }
+      ],
+      "resumen_proyecto": "Extensión colaborativa de PriceTracker que integra los microservicios de scraping y normalización en Python con una API en Spring Boot (REST, WebSocket/STOMP, correo y Firebase), comunicados mediante RabbitMQ sobre MongoDB y PostgreSQL.",
+      "tecnologias_usadas": [
+        "Python",
+        "Java",
+        "Spring Boot",
+        "WebSocket / STOMP",
+        "RabbitMQ",
+        "MongoDB",
+        "PostgreSQL",
+        "Firebase",
+        "Docker Compose"
+      ],
+      "decisiones_tomadas": [
+        "Desacoplar el normalizador respecto a MongoDB para evitar acoplamiento directo a la base de datos del scraper y depender únicamente de eventos.",
+        "Documentar explícitamente la arquitectura y el seguimiento de búsquedas para facilitar la integración entre servicios Python y Spring Boot."
+      ],
+      "contribucion_propia": "5 commits verificados: implementación inicial del scraper con RabbitMQ/MongoDB, seguimiento de búsquedas, documentación de arquitectura y desacoplamiento del normalizador respecto a MongoDB.",
+      "metricas_o_logros": [
+        "5 commits verificados integrando servicios Python con ecosistema Spring Boot."
+      ],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub (Crownyny/PriceTracker)",
+          "url": "https://github.com/Crownyny/PriceTracker",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "fatiguemonitor-iot",
+      "nombre": "FatigueMonitorIoT — Sistema IoT Edge con Visión por Computador",
+      "fecha": "2026-05",
+      "estado": "completado",
+      "categoria": "IoT Edge / Visión por Computador",
+      "tipo_autoria": "colaboracion_externa",
+      "destacado": true,
+      "dominio_principal": "sistemas-iot-bajo-nivel",
+      "asignacion_dominio": "explicito",
+      "dominios": [
+        "sistemas-iot-bajo-nivel"
+      ],
+      "similitud_dominios": {
+        "ia-sistemas-llm": 0.5247,
+        "backend-microservicios-eda": 0.6078,
+        "desarrollo-fullstack": 0.5578,
+        "cloud-devops-infraestructura": 0.4471,
+        "sistemas-iot-bajo-nivel": 0.703,
+        "ingenieria-software-requisitos-qa": 0.4541
+      },
+      "coordenadas": {
+        "x": -0.1905,
+        "y": -0.13764,
+        "z": 0.511582
+      },
+      "coordenadas_pca": {
+        "x": -0.093309,
+        "y": -0.067417,
+        "z": 0.250577
+      },
+      "vecinos_cercanos": [
+        {
+          "id": "template-docker-ia",
+          "nombre": "template-docker-IA — Microservicio ML Reproducible con FastAPI",
+          "similitud": 0.5605
+        },
+        {
+          "id": "pricetracker-colaboracion",
+          "nombre": "PriceTracker (Colaboración) — Integración Python + Spring Boot",
+          "similitud": 0.5273
+        },
+        {
+          "id": "proyect01-api-go",
+          "nombre": "proyect01-API-Go — API REST por Capas en Go y MongoDB",
+          "similitud": 0.5069
+        }
+      ],
+      "resumen_proyecto": "Nodo IoT en edge sobre Raspberry Pi para monitoreo biomecánico y detección de fatiga en tiempo real sin dependencia de la nube. Cuenta con capa de hardware aislada (cámara/GPIO), servicio de visión por computador, motor de decisiones local y API FastAPI comunicada por MQTT y REST/WebSockets con el frontend.",
+      "tecnologias_usadas": [
+        "Python",
+        "FastAPI",
+        "Raspberry Pi",
+        "Visión por Computador (Landmarks)",
+        "MQTT",
+        "REST",
+        "WebSockets",
+        "GPIO",
+        "Docker Compose"
+      ],
+      "decisiones_tomadas": [
+        "Ejecutar inferencia y Decision Engine localmente en Raspberry Pi (edge computing) para eliminar latencia y dependencia de conectividad a la nube.",
+        "Aislar la capa de hardware (cámara y GPIO) del resto de los servicios para facilitar pruebas y mantenibilidad.",
+        "Combinar MQTT para telemetría/eventos del dispositivo con REST y WebSockets en FastAPI para visualización en tiempo real en el frontend."
+      ],
+      "contribucion_propia": "22 commits verificados: lógica de detección de fatiga y fallos biomecánicos, procesamiento de landmarks de visión por computador y ajustes en la capa de hardware y vídeo.",
+      "metricas_o_logros": [
+        "22 commits verificados en procesamiento de landmarks, detección de fatiga y capa de hardware/vídeo."
+      ],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub (santiago1scan/FatigueMonitorIoT)",
+          "url": "https://github.com/santiago1scan/FatigueMonitorIoT",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "proyecto-microservicios-multitenant",
+      "nombre": "Plataforma de Microservicios Multitenant (Go + Kong + Consul)",
+      "fecha": "2025-10",
+      "estado": "completado",
+      "categoria": "Backend / Microservicios",
+      "tipo_autoria": "propio",
+      "destacado": true,
+      "dominio_principal": "backend-microservicios-eda",
+      "asignacion_dominio": "explicito",
+      "dominios": [
+        "backend-microservicios-eda",
+        "cloud-devops-infraestructura"
+      ],
+      "similitud_dominios": {
+        "ia-sistemas-llm": 0.5049,
+        "backend-microservicios-eda": 0.6539,
+        "desarrollo-fullstack": 0.4788,
+        "cloud-devops-infraestructura": 0.568,
+        "sistemas-iot-bajo-nivel": 0.5152,
+        "ingenieria-software-requisitos-qa": 0.3979
+      },
+      "coordenadas": {
+        "x": -0.472023,
+        "y": 0.300282,
+        "z": -0.499065
+      },
+      "coordenadas_pca": {
+        "x": -0.231201,
+        "y": 0.14708,
+        "z": -0.244446
+      },
+      "vecinos_cercanos": [
+        {
+          "id": "conference-management-software2",
+          "nombre": "ConferenceManagement — Microservicios de Gestión de Conferencias",
+          "similitud": 0.6272
+        },
+        {
+          "id": "proyect01-api-go",
+          "nombre": "proyect01-API-Go — API REST por Capas en Go y MongoDB",
+          "similitud": 0.5835
+        },
+        {
+          "id": "prueba01-express",
+          "nombre": "prueba01-express — API REST con Express, PostgreSQL y Carga de Archivos",
+          "similitud": 0.5024
+        }
+      ],
+      "resumen_proyecto": "Plataforma modular de microservicios (usuarios, productos, tenants y shipping) construida en Go con frontend en Angular, service discovery con Consul, mensajería asíncrona con RabbitMQ, persistencia en PostgreSQL y un plugin propio en Kong API Gateway para enrutamiento multitenant.",
+      "tecnologias_usadas": [
+        "Go",
+        "Angular",
+        "Kong API Gateway",
+        "Consul",
+        "RabbitMQ",
+        "PostgreSQL",
+        "Docker Compose"
+      ],
+      "decisiones_tomadas": [
+        "Desarrollar un plugin personalizado en Kong API Gateway para extraer el tenant desde la URL e inyectar la cabecera X-Tenant-ID, centralizando el aislamiento multitenant en el borde.",
+        "Incorporar Consul para service discovery dinámico y balanceo de carga entre servicios.",
+        "Separar el dominio en microservicios independientes (usuarios, productos, tenants, shipping) comunicados asíncronamente vía RabbitMQ."
+      ],
+      "contribucion_propia": "Diseño e implementación completa de la arquitectura, microservicios en Go, plugin de Kong y orquestación con Docker Compose.",
+      "metricas_o_logros": [
+        "Multitenencia centralizada mediante plugin propio en Kong API Gateway."
+      ],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub",
+          "url": "https://github.com/maxskaink/proyecto-microservicios",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "eventmanager",
+      "nombre": "EventManager — Plataforma Full-Stack de Gestión de Eventos",
+      "fecha": "2025-10",
+      "estado": "completado",
+      "categoria": "Full-Stack",
+      "tipo_autoria": "propio",
+      "destacado": true,
+      "dominio_principal": "backend-microservicios-eda",
+      "asignacion_dominio": "explicito",
+      "dominios": [
+        "backend-microservicios-eda",
+        "desarrollo-fullstack"
+      ],
+      "similitud_dominios": {
+        "ia-sistemas-llm": 0.3928,
+        "backend-microservicios-eda": 0.6775,
+        "desarrollo-fullstack": 0.6215,
+        "cloud-devops-infraestructura": 0.3648,
+        "sistemas-iot-bajo-nivel": 0.4031,
+        "ingenieria-software-requisitos-qa": 0.2949
+      },
+      "coordenadas": {
+        "x": -0.681565,
+        "y": 0.121022,
+        "z": -0.051172
+      },
+      "coordenadas_pca": {
+        "x": -0.333836,
+        "y": 0.059278,
+        "z": -0.025065
+      },
+      "vecinos_cercanos": [
+        {
+          "id": "pricetracker-propio",
+          "nombre": "PriceTracker — Arquitectura Event-Driven y Normalización con LangGraph",
+          "similitud": 0.6252
+        },
+        {
+          "id": "prueba01-express",
+          "nombre": "prueba01-express — API REST con Express, PostgreSQL y Carga de Archivos",
+          "similitud": 0.5821
+        },
+        {
+          "id": "proyecto-ingenieria-software-inventario",
+          "nombre": "Sistema Full-Stack de Inventario, Compras, Ventas y Caja",
+          "similitud": 0.5646
+        }
+      ],
+      "resumen_proyecto": "Aplicación web full-stack desacoplada para la gestión integral de eventos, suscripciones, participaciones y emisión de certificados, con API REST en Laravel 12 y cliente SPA en React + TypeScript.",
+      "tecnologias_usadas": [
+        "PHP 8.2",
+        "Laravel 12",
+        "Laravel Sanctum",
+        "Laravel Socialite (OAuth)",
+        "Laravel Sail",
+        "React",
+        "TypeScript",
+        "Vite",
+        "React Query",
+        "React Router",
+        "Axios",
+        "Docker"
+      ],
+      "decisiones_tomadas": [
+        "Desacoplar completamente el backend REST (Laravel 12) del frontend tipado (React + TypeScript + Vite) para facilitar mantenimiento y escalabilidad.",
+        "Implementar autenticación híbrida con tokens (Sanctum) e inicio de sesión OAuth (Socialite).",
+        "Usar React Query en el frontend para gestión declarativa de estado remoto, caché y sincronización con la API."
+      ],
+      "contribucion_propia": "Diseño e implementación completa del backend en Laravel 12 y frontend en React + TypeScript.",
+      "metricas_o_logros": [
+        "Flujo completo de autenticación, suscripciones, participaciones y certificados contenerizado con Sail."
+      ],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub",
+          "url": "https://github.com/maxskaink/EventManager",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sistema-prestamos-almacen-requisitos",
+      "nombre": "Ingeniería de Requisitos — Sistema de Préstamos de Almacén Universitario",
+      "fecha": "2026",
+      "estado": "completado",
+      "categoria": "Ingeniería de Software / Requisitos",
+      "tipo_autoria": "grupal",
+      "destacado": true,
+      "dominio_principal": "ingenieria-software-requisitos-qa",
+      "asignacion_dominio": "explicito",
+      "dominios": [
+        "ingenieria-software-requisitos-qa"
+      ],
+      "similitud_dominios": {
+        "ia-sistemas-llm": 0.5901,
+        "backend-microservicios-eda": 0.5086,
+        "desarrollo-fullstack": 0.478,
+        "cloud-devops-infraestructura": 0.5264,
+        "sistemas-iot-bajo-nivel": 0.4284,
+        "ingenieria-software-requisitos-qa": 0.7101
+      },
+      "coordenadas": {
+        "x": 0.614945,
+        "y": -0.167033,
+        "z": -0.188055
+      },
+      "coordenadas_pca": {
+        "x": 0.301205,
+        "y": -0.081814,
+        "z": -0.092111
+      },
+      "vecinos_cercanos": [
+        {
+          "id": "proyecto01-ing-software2",
+          "nombre": "Monolito de Gestión de Conferencias con Patrones de Diseño",
+          "similitud": 0.6191
+        },
+        {
+          "id": "semillero-ciencia-datos-gico",
+          "nombre": "Semillero de Ciencia de los Datos — GICO (Universidad del Cauca)",
+          "similitud": 0.5946
+        },
+        {
+          "id": "proyecto-software3-sera",
+          "nombre": "SERA — Sistema de Evaluación de Resultados de Aprendizaje",
+          "similitud": 0.5789
+        }
+      ],
+      "resumen_proyecto": "Proyecto de levantamiento, especificación y validación de requisitos directamente con el usuario final (almacenista universitario) para un sistema de préstamos de bienes, cubriendo préstamo rápido, recepción parcial, devoluciones y estado reservado, junto con gestión de entregables y acta de cierre.",
+      "tecnologias_usadas": [
+        "Ingeniería de Requisitos",
+        "Historias de Usuario (HU)",
+        "Criterios de Aceptación (CA)",
+        "Trello",
+        "Scrum / Kanban",
+        "Documentación técnica"
+      ],
+      "decisiones_tomadas": [
+        "Validar iterativamente los flujos críticos directamente con el almacenista para ajustar listas, préstamo rápido y recepción parcial de bienes.",
+        "Separar el alcance en una fase cerrable (préstamos, devoluciones y estado reservado) y documentar explícitamente fases futuras (inventario, mantenimiento, perfiles e informes) en el acta de finalización."
+      ],
+      "contribucion_propia": "Levantamiento y validación directa con el usuario final, especificación de HU y CA, seguimiento en Trello, compilación documental y redacción del acta de finalización.",
+      "metricas_o_logros": [
+        "Entrega formal y cierre documental validado con el usuario final."
+      ],
+      "links_de_interes": []
+    },
+    {
+      "id": "viva-segura-hackathon",
+      "nombre": "VIVA SEGURA — Dashboard Geográfico de Prevención (Hackathon TalentoTECH)",
+      "fecha": "2024-07",
+      "estado": "completado",
+      "categoria": "Full-Stack / Frontend",
+      "tipo_autoria": "grupal",
+      "destacado": true,
+      "dominio_principal": "desarrollo-fullstack",
+      "asignacion_dominio": "explicito",
+      "dominios": [
+        "desarrollo-fullstack"
+      ],
+      "similitud_dominios": {
+        "ia-sistemas-llm": 0.3874,
+        "backend-microservicios-eda": 0.5064,
+        "desarrollo-fullstack": 0.4766,
+        "cloud-devops-infraestructura": 0.3799,
+        "sistemas-iot-bajo-nivel": 0.4258,
+        "ingenieria-software-requisitos-qa": 0.4269
+      },
+      "coordenadas": {
+        "x": -0.096741,
+        "y": -0.432977,
+        "z": -0.135683
+      },
+      "coordenadas_pca": {
+        "x": -0.047385,
+        "y": -0.212076,
+        "z": -0.066459
+      },
+      "vecinos_cercanos": [
+        {
+          "id": "proyecto01-ing-software2",
+          "nombre": "Monolito de Gestión de Conferencias con Patrones de Diseño",
+          "similitud": 0.4839
+        },
+        {
+          "id": "proyecto-software3-sera",
+          "nombre": "SERA — Sistema de Evaluación de Resultados de Aprendizaje",
+          "similitud": 0.4775
+        },
+        {
+          "id": "fatiguemonitor-iot",
+          "nombre": "FatigueMonitorIoT — Sistema IoT Edge con Visión por Computador",
+          "similitud": 0.4719
+        }
+      ],
+      "resumen_proyecto": "Prototipo frontend de dashboard con visualización geográfica de alertas para la prevención de violencia de género, desarrollado en 33 horas continuas para el reto de la Secretaría de la Mujer de Popayán en la Hackathon TalentoTECH Popayán 2.",
+      "tecnologias_usadas": [
+        "React",
+        "Vite",
+        "JavaScript",
+        "pigeon-maps",
+        "HTML5",
+        "CSS3"
+      ],
+      "decisiones_tomadas": [
+        "Priorizar un stack ligero (React + Vite + pigeon-maps) para lograr un prototipo funcional con mapas interactivos dentro del límite de 33 horas.",
+        "Enfocar la interfaz en visualización clara de alertas georreferenciadas alineadas al reto social de la Secretaría de la Mujer."
+      ],
+      "contribucion_propia": "Análisis del reto y desarrollo del dashboard frontend junto a una compañera de equipo en 33 horas continuas.",
+      "metricas_o_logros": [
+        "3.º puesto general entre 11 equipos (66.69/100) evaluado por jurado nacional e internacional.",
+        "Premio Ganador Virtual."
+      ],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub (mujerVive)",
+          "url": "https://github.com/maxskaink/mujerVive",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "template-docker-ia",
+      "nombre": "template-docker-IA — Microservicio ML Reproducible con FastAPI",
+      "fecha": "2025-06",
+      "estado": "completado",
+      "categoria": "IA / ML y MLOps",
+      "tipo_autoria": "propio",
+      "destacado": true,
+      "dominio_principal": "ia-sistemas-llm",
+      "asignacion_dominio": "explicito",
+      "dominios": [
+        "ia-sistemas-llm",
+        "cloud-devops-infraestructura"
+      ],
+      "similitud_dominios": {
+        "ia-sistemas-llm": 0.6285,
+        "backend-microservicios-eda": 0.6652,
+        "desarrollo-fullstack": 0.5185,
+        "cloud-devops-infraestructura": 0.4382,
+        "sistemas-iot-bajo-nivel": 0.4698,
+        "ingenieria-software-requisitos-qa": 0.498
+      },
+      "coordenadas": {
+        "x": -0.066742,
+        "y": -0.323804,
+        "z": 0.43221
+      },
+      "coordenadas_pca": {
+        "x": -0.032691,
+        "y": -0.158602,
+        "z": 0.2117
+      },
+      "vecinos_cercanos": [
+        {
+          "id": "pricetracker-colaboracion",
+          "nombre": "PriceTracker (Colaboración) — Integración Python + Spring Boot",
+          "similitud": 0.6216
+        },
+        {
+          "id": "proyecto-software3-sera",
+          "nombre": "SERA — Sistema de Evaluación de Resultados de Aprendizaje",
+          "similitud": 0.581
+        },
+        {
+          "id": "pricetracker-propio",
+          "nombre": "PriceTracker — Arquitectura Event-Driven y Normalización con LangGraph",
+          "similitud": 0.5708
+        }
+      ],
+      "resumen_proyecto": "Plantilla de microservicio de Machine Learning reproducible en Python y Docker que precarga un modelo de clasificación (TF-IDF + Regresión Logística) al iniciar la aplicación y expone inferencia vía API REST con logging estructurado.",
+      "tecnologias_usadas": [
+        "Python",
+        "FastAPI",
+        "Scikit-learn",
+        "TF-IDF",
+        "Regresión Logística",
+        "Docker",
+        "Loguru"
+      ],
+      "decisiones_tomadas": [
+        "Precargar el modelo serializado durante el arranque del servicio (lifespan) en lugar de cargarlo por petición para minimizar la latencia de inferencia.",
+        "Empaquetar el servicio como plantilla reproducible en Docker con logging estructurado (Loguru) para acelerar futuros despliegues de modelos."
+      ],
+      "contribucion_propia": "Diseño e implementación completa de la plantilla, API REST e imagen Docker.",
+      "metricas_o_logros": [
+        "Plantilla lista para producción local de microservicios ML en contenedores."
+      ],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub",
+          "url": "https://github.com/maxskaink/template-docker-IA",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "proyecto-software3-sera",
+      "nombre": "SERA — Sistema de Evaluación de Resultados de Aprendizaje",
+      "fecha": "2025-04",
+      "estado": "completado",
+      "categoria": "Full-Stack / Microservicios",
+      "tipo_autoria": "grupal",
+      "destacado": true,
+      "dominio_principal": "backend-microservicios-eda",
+      "asignacion_dominio": "explicito",
+      "dominios": [
+        "backend-microservicios-eda",
+        "desarrollo-fullstack"
+      ],
+      "similitud_dominios": {
+        "ia-sistemas-llm": 0.5608,
+        "backend-microservicios-eda": 0.5951,
+        "desarrollo-fullstack": 0.5245,
+        "cloud-devops-infraestructura": 0.4597,
+        "sistemas-iot-bajo-nivel": 0.4047,
+        "ingenieria-software-requisitos-qa": 0.5769
+      },
+      "coordenadas": {
+        "x": 0.010912,
+        "y": -0.654324,
+        "z": -0.540413
+      },
+      "coordenadas_pca": {
+        "x": 0.005345,
+        "y": -0.320493,
+        "z": -0.264699
+      },
+      "vecinos_cercanos": [
+        {
+          "id": "conference-management-software2",
+          "nombre": "ConferenceManagement — Microservicios de Gestión de Conferencias",
+          "similitud": 0.644
+        },
+        {
+          "id": "taller05-asae",
+          "nombre": "taller05-ASAE — Modelado Relacional Avanzado en Spring Boot",
+          "similitud": 0.6432
+        },
+        {
+          "id": "proyecto-ingenieria-software-inventario",
+          "nombre": "Sistema Full-Stack de Inventario, Compras, Ventas y Caja",
+          "similitud": 0.5946
+        }
+      ],
+      "resumen_proyecto": "Sistema académico distribuido para la evaluación de resultados de aprendizaje, construido con arquitectura de microservicios en Spring Boot, frontend en Angular 19, autenticación con Firebase Auth y persistencia en PostgreSQL.",
+      "tecnologias_usadas": [
+        "Angular 19",
+        "Java",
+        "Spring Boot",
+        "PostgreSQL",
+        "Firebase Authentication",
+        "Docker Compose"
+      ],
+      "decisiones_tomadas": [
+        "Aplicar Repository Pattern y separación por microservicios en Spring Boot para mantener limpio el dominio académico.",
+        "Delegar la gestión de identidad y autenticación a Firebase Auth para acelerar la integración segura con el frontend Angular 19."
+      ],
+      "contribucion_propia": "Co-desarrollo de microservicios en Spring Boot, APIs REST y componentes de integración.",
+      "metricas_o_logros": [
+        "Arquitectura full-stack distribuida contenerizada con Docker Compose."
+      ],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub",
+          "url": "https://github.com/maxskaink/proyecto-software3",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "conference-management-software2",
+      "nombre": "ConferenceManagement — Microservicios de Gestión de Conferencias",
+      "fecha": "2024-11",
+      "estado": "completado",
+      "categoria": "Backend / Microservicios",
+      "tipo_autoria": "grupal",
+      "destacado": false,
+      "dominio_principal": "backend-microservicios-eda",
+      "asignacion_dominio": "explicito",
+      "dominios": [
+        "backend-microservicios-eda",
+        "cloud-devops-infraestructura"
+      ],
+      "similitud_dominios": {
+        "ia-sistemas-llm": 0.5377,
+        "backend-microservicios-eda": 0.6624,
+        "desarrollo-fullstack": 0.4705,
+        "cloud-devops-infraestructura": 0.5277,
+        "sistemas-iot-bajo-nivel": 0.462,
+        "ingenieria-software-requisitos-qa": 0.4596
+      },
+      "coordenadas": {
+        "x": -0.032133,
+        "y": -0.216787,
+        "z": -0.860354
+      },
+      "coordenadas_pca": {
+        "x": -0.015739,
+        "y": -0.106184,
+        "z": -0.421409
+      },
+      "vecinos_cercanos": [
+        {
+          "id": "proyecto01-ing-software2",
+          "nombre": "Monolito de Gestión de Conferencias con Patrones de Diseño",
+          "similitud": 0.6902
+        },
+        {
+          "id": "proyecto-software3-sera",
+          "nombre": "SERA — Sistema de Evaluación de Resultados de Aprendizaje",
+          "similitud": 0.644
+        },
+        {
+          "id": "proyecto-microservicios-multitenant",
+          "nombre": "Plataforma de Microservicios Multitenant (Go + Kong + Consul)",
+          "similitud": 0.6272
+        }
+      ],
+      "resumen_proyecto": "Sistema distribuido de gestión de conferencias académicas desarrollado en Java/Spring Boot con API Gateway, service discovery, autenticación centralizada con Keycloak y comunicación asíncrona vía RabbitMQ.",
+      "tecnologias_usadas": [
+        "Java",
+        "Spring Boot",
+        "RabbitMQ",
+        "Keycloak",
+        "Docker Compose",
+        "Postman"
+      ],
+      "decisiones_tomadas": [
+        "Centralizar autenticación y autorización con Keycloak (OAuth2/OIDC) en lugar de replicar lógica de seguridad en cada microservicio.",
+        "Usar RabbitMQ para desacoplar notificaciones y eventos entre servicios de conferencias."
+      ],
+      "contribucion_propia": "Co-desarrollo de microservicios, configuración de mensajería y pruebas de endpoints con Postman.",
+      "metricas_o_logros": [],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub",
+          "url": "https://github.com/maxskaink/ConferenceManagment-Software2",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "prueba01-railway",
+      "nombre": "prueba01-railway — API CRUD en Go con Inyección de Dependencias y Carga",
+      "fecha": "2025-10",
+      "estado": "completado",
+      "categoria": "Backend / APIs",
+      "tipo_autoria": "propio",
+      "destacado": false,
+      "dominio_principal": "cloud-devops-infraestructura",
+      "asignacion_dominio": "explicito",
+      "dominios": [
+        "cloud-devops-infraestructura"
+      ],
+      "similitud_dominios": {
+        "ia-sistemas-llm": 0.3773,
+        "backend-microservicios-eda": 0.6257,
+        "desarrollo-fullstack": 0.5704,
+        "cloud-devops-infraestructura": 0.4948,
+        "sistemas-iot-bajo-nivel": 0.4606,
+        "ingenieria-software-requisitos-qa": 0.3747
+      },
+      "coordenadas": {
+        "x": -0.715122,
+        "y": 0.344493,
+        "z": 0.450634
+      },
+      "coordenadas_pca": {
+        "x": -0.350273,
+        "y": 0.168736,
+        "z": 0.220724
+      },
+      "vecinos_cercanos": [
+        {
+          "id": "prueba01-express",
+          "nombre": "prueba01-express — API REST con Express, PostgreSQL y Carga de Archivos",
+          "similitud": 0.7127
+        },
+        {
+          "id": "proyect01-api-go",
+          "nombre": "proyect01-API-Go — API REST por Capas en Go y MongoDB",
+          "similitud": 0.6539
+        },
+        {
+          "id": "pricetracker-colaboracion",
+          "nombre": "PriceTracker (Colaboración) — Integración Python + Spring Boot",
+          "similitud": 0.5169
+        }
+      ],
+      "resumen_proyecto": "API REST CRUD en Go con Gin, GORM y PostgreSQL que implementa consultas JOIN, inyección de dependencias en tiempo de compilación con Google Wire, despliegue en Railway y script de pruebas de carga.",
+      "tecnologias_usadas": [
+        "Go",
+        "Gin",
+        "GORM",
+        "PostgreSQL",
+        "Google Wire",
+        "Docker",
+        "Railway"
+      ],
+      "decisiones_tomadas": [
+        "Usar Google Wire para inyección de dependencias en tiempo de compilación en lugar de reflexión en runtime.",
+        "Incluir un script de prueba de carga para validar el rendimiento de consultas JOIN en producción."
+      ],
+      "contribucion_propia": "Desarrollo completo de la API, cableado de dependencias, contenedor y pruebas de carga.",
+      "metricas_o_logros": [],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub",
+          "url": "https://github.com/maxskaink/prueba01-railway",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "taller05-asae",
+      "nombre": "taller05-ASAE — Modelado Relacional Avanzado en Spring Boot",
+      "fecha": "2025-09",
+      "estado": "completado",
+      "categoria": "Backend / Bases de Datos",
+      "tipo_autoria": "grupal",
+      "destacado": false,
+      "dominio_principal": "ingenieria-software-requisitos-qa",
+      "asignacion_dominio": "explicito",
+      "dominios": [
+        "ingenieria-software-requisitos-qa"
+      ],
+      "similitud_dominios": {
+        "ia-sistemas-llm": 0.4328,
+        "backend-microservicios-eda": 0.4825,
+        "desarrollo-fullstack": 0.4726,
+        "cloud-devops-infraestructura": 0.3458,
+        "sistemas-iot-bajo-nivel": 0.3248,
+        "ingenieria-software-requisitos-qa": 0.3551
+      },
+      "coordenadas": {
+        "x": -0.191283,
+        "y": -0.448022,
+        "z": -0.477535
+      },
+      "coordenadas_pca": {
+        "x": -0.093692,
+        "y": -0.219445,
+        "z": -0.233901
+      },
+      "vecinos_cercanos": [
+        {
+          "id": "proyecto-software3-sera",
+          "nombre": "SERA — Sistema de Evaluación de Resultados de Aprendizaje",
+          "similitud": 0.6432
+        },
+        {
+          "id": "conference-management-software2",
+          "nombre": "ConferenceManagement — Microservicios de Gestión de Conferencias",
+          "similitud": 0.55
+        },
+        {
+          "id": "proyecto-ingenieria-software-inventario",
+          "nombre": "Sistema Full-Stack de Inventario, Compras, Ventas y Caja",
+          "similitud": 0.5044
+        }
+      ],
+      "resumen_proyecto": "Proyecto académico en Java 21 y Spring Boot enfocado en modelado relacional avanzado con JPA / Spring Data JDBC y MySQL, cubriendo herencia SINGLE_TABLE y relaciones 1:1, 1:N y N:M.",
+      "tecnologias_usadas": [
+        "Java 21",
+        "Spring Boot",
+        "Maven",
+        "JPA",
+        "Spring Data JDBC",
+        "MySQL",
+        "Lombok"
+      ],
+      "decisiones_tomadas": [
+        "Aplicar estrategia de herencia SINGLE_TABLE en JPA para simplificar consultas polimórficas sobre entidades relacionadas."
+      ],
+      "contribucion_propia": "Co-desarrollo de entidades, repositorios y pruebas de persistencia.",
+      "metricas_o_logros": [],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub",
+          "url": "https://github.com/maxskaink/taller05-ASAE",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "proyect01-api-go",
+      "nombre": "proyect01-API-Go — API REST por Capas en Go y MongoDB",
+      "fecha": "2024-10",
+      "estado": "completado",
+      "categoria": "Backend / APIs",
+      "tipo_autoria": "propio",
+      "destacado": false,
+      "dominio_principal": "backend-microservicios-eda",
+      "asignacion_dominio": "explicito",
+      "dominios": [
+        "backend-microservicios-eda"
+      ],
+      "similitud_dominios": {
+        "ia-sistemas-llm": 0.4736,
+        "backend-microservicios-eda": 0.7263,
+        "desarrollo-fullstack": 0.6366,
+        "cloud-devops-infraestructura": 0.5384,
+        "sistemas-iot-bajo-nivel": 0.5065,
+        "ingenieria-software-requisitos-qa": 0.3489
+      },
+      "coordenadas": {
+        "x": -1.0,
+        "y": 0.392731,
+        "z": 0.011719
+      },
+      "coordenadas_pca": {
+        "x": -0.489808,
+        "y": 0.192363,
+        "z": 0.00574
+      },
+      "vecinos_cercanos": [
+        {
+          "id": "prueba01-express",
+          "nombre": "prueba01-express — API REST con Express, PostgreSQL y Carga de Archivos",
+          "similitud": 0.7113
+        },
+        {
+          "id": "firstapigo",
+          "nombre": "firstAPIGo — Aplicación Full-Stack Go + React TypeScript",
+          "similitud": 0.6781
+        },
+        {
+          "id": "prueba01-railway",
+          "nombre": "prueba01-railway — API CRUD en Go con Inyección de Dependencias y Carga",
+          "similitud": 0.6539
+        }
+      ],
+      "resumen_proyecto": "API REST de gestión de usuarios en Go con Fiber y MongoDB estructurada en arquitectura por capas (rutas, controladores, servicios y repositorios basados en interfaces), con JWT, paginación, hash de contraseñas, Docker e integración continua.",
+      "tecnologias_usadas": [
+        "Go",
+        "Fiber",
+        "MongoDB",
+        "JWT",
+        "Docker",
+        "CI"
+      ],
+      "decisiones_tomadas": [
+        "Separar responsabilidades mediante capas desacopladas con interfaces en la capa de repositorio para facilitar pruebas y sustitución de persistencia."
+      ],
+      "contribucion_propia": "Diseño e implementación completa de la API y flujo de CI.",
+      "metricas_o_logros": [],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub",
+          "url": "https://github.com/maxskaink/proyect01-API-Go",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "firstapigo",
+      "nombre": "firstAPIGo — Aplicación Full-Stack Go + React TypeScript",
+      "fecha": "2024-09",
+      "estado": "completado",
+      "categoria": "Full-Stack",
+      "tipo_autoria": "propio",
+      "destacado": false,
+      "dominio_principal": "desarrollo-fullstack",
+      "asignacion_dominio": "explicito",
+      "dominios": [
+        "desarrollo-fullstack"
+      ],
+      "similitud_dominios": {
+        "ia-sistemas-llm": 0.4533,
+        "backend-microservicios-eda": 0.5462,
+        "desarrollo-fullstack": 0.6014,
+        "cloud-devops-infraestructura": 0.3677,
+        "sistemas-iot-bajo-nivel": 0.3965,
+        "ingenieria-software-requisitos-qa": 0.3686
+      },
+      "coordenadas": {
+        "x": -0.601274,
+        "y": 0.302782,
+        "z": -0.108438
+      },
+      "coordenadas_pca": {
+        "x": -0.294509,
+        "y": 0.148305,
+        "z": -0.053114
+      },
+      "vecinos_cercanos": [
+        {
+          "id": "proyect01-api-go",
+          "nombre": "proyect01-API-Go — API REST por Capas en Go y MongoDB",
+          "similitud": 0.6781
+        },
+        {
+          "id": "proyecto-ingenieria-software-inventario",
+          "nombre": "Sistema Full-Stack de Inventario, Compras, Ventas y Caja",
+          "similitud": 0.5619
+        },
+        {
+          "id": "eventmanager",
+          "nombre": "EventManager — Plataforma Full-Stack de Gestión de Eventos",
+          "similitud": 0.5502
+        }
+      ],
+      "resumen_proyecto": "Aplicación cliente-servidor tipada compuesta por una API en Go (Fiber + MongoDB) y un frontend moderno en React + TypeScript + Vite con Chakra UI y React Query, contenerizada con Docker.",
+      "tecnologias_usadas": [
+        "Go",
+        "Fiber",
+        "MongoDB",
+        "React",
+        "TypeScript",
+        "Vite",
+        "Chakra UI",
+        "React Query",
+        "Docker"
+      ],
+      "decisiones_tomadas": [
+        "Adoptar TypeScript y React Query en el cliente para garantizar tipado extremo a extremo y manejo consistente del estado asíncrono."
+      ],
+      "contribucion_propia": "Desarrollo completo de backend y frontend.",
+      "metricas_o_logros": [],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub",
+          "url": "https://github.com/maxskaink/firstAPIGo",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "proyecto-ingenieria-software-inventario",
+      "nombre": "Sistema Full-Stack de Inventario, Compras, Ventas y Caja",
+      "fecha": "2024-03",
+      "estado": "completado",
+      "categoria": "Full-Stack",
+      "tipo_autoria": "grupal",
+      "destacado": false,
+      "dominio_principal": "desarrollo-fullstack",
+      "asignacion_dominio": "explicito",
+      "dominios": [
+        "desarrollo-fullstack",
+        "ingenieria-software-requisitos-qa"
+      ],
+      "similitud_dominios": {
+        "ia-sistemas-llm": 0.5795,
+        "backend-microservicios-eda": 0.5639,
+        "desarrollo-fullstack": 0.6326,
+        "cloud-devops-infraestructura": 0.5468,
+        "sistemas-iot-bajo-nivel": 0.5113,
+        "ingenieria-software-requisitos-qa": 0.5829
+      },
+      "coordenadas": {
+        "x": 0.086118,
+        "y": -0.013043,
+        "z": -0.168654
+      },
+      "coordenadas_pca": {
+        "x": 0.042181,
+        "y": -0.006389,
+        "z": -0.082608
+      },
+      "vecinos_cercanos": [
+        {
+          "id": "proyecto-software3-sera",
+          "nombre": "SERA — Sistema de Evaluación de Resultados de Aprendizaje",
+          "similitud": 0.5946
+        },
+        {
+          "id": "trabajo-de-grado-ovsp-llm",
+          "nombre": "Optimización de Sistemas LLM (RAG + MCP + vLLM) — Trabajo de Grado (OVSP)",
+          "similitud": 0.5751
+        },
+        {
+          "id": "eventmanager",
+          "nombre": "EventManager — Plataforma Full-Stack de Gestión de Eventos",
+          "similitud": 0.5646
+        }
+      ],
+      "resumen_proyecto": "Aplicación full-stack para gestión de inventario, compras, ventas, caja e informes construida con React 18, Node.js/Express y Oracle DB, respaldada por pruebas automatizadas con Jest/Testing Library y CI en GitHub Actions.",
+      "tecnologias_usadas": [
+        "React 18",
+        "Node.js",
+        "Express",
+        "Oracle DB (oracledb)",
+        "Jest",
+        "React Testing Library",
+        "GitHub Actions"
+      ],
+      "decisiones_tomadas": [
+        "Integrar pruebas automatizadas (Jest y React Testing Library) dentro de un flujo de CI en GitHub Actions para detectar regresiones en módulos transaccionales."
+      ],
+      "contribucion_propia": "Co-desarrollo de módulos full-stack, integración con Oracle DB y pruebas automatizadas.",
+      "metricas_o_logros": [],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub",
+          "url": "https://github.com/maxskaink/proyectoIngenieriaSofware",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "prueba01-express",
+      "nombre": "prueba01-express — API REST con Express, PostgreSQL y Carga de Archivos",
+      "fecha": "2024-07",
+      "estado": "completado",
+      "categoria": "Backend / APIs",
+      "tipo_autoria": "propio",
+      "destacado": false,
+      "dominio_principal": "backend-microservicios-eda",
+      "asignacion_dominio": "explicito",
+      "dominios": [
+        "backend-microservicios-eda"
+      ],
+      "similitud_dominios": {
+        "ia-sistemas-llm": 0.3893,
+        "backend-microservicios-eda": 0.6969,
+        "desarrollo-fullstack": 0.6648,
+        "cloud-devops-infraestructura": 0.4822,
+        "sistemas-iot-bajo-nivel": 0.414,
+        "ingenieria-software-requisitos-qa": 0.2954
+      },
+      "coordenadas": {
+        "x": -0.898732,
+        "y": 0.5445,
+        "z": 0.049583
+      },
+      "coordenadas_pca": {
+        "x": -0.440206,
+        "y": 0.266701,
+        "z": 0.024286
+      },
+      "vecinos_cercanos": [
+        {
+          "id": "prueba01-railway",
+          "nombre": "prueba01-railway — API CRUD en Go con Inyección de Dependencias y Carga",
+          "similitud": 0.7127
+        },
+        {
+          "id": "proyect01-api-go",
+          "nombre": "proyect01-API-Go — API REST por Capas en Go y MongoDB",
+          "similitud": 0.7113
+        },
+        {
+          "id": "eventmanager",
+          "nombre": "EventManager — Plataforma Full-Stack de Gestión de Eventos",
+          "similitud": 0.5821
+        }
+      ],
+      "resumen_proyecto": "API REST en Node.js y Express conectada a PostgreSQL mediante pg para gestión de usuarios y carga de archivos con autenticación JWT, Multer y logging HTTP con Morgan, orquestada con Docker Compose.",
+      "tecnologias_usadas": [
+        "Node.js",
+        "Express",
+        "PostgreSQL (pg)",
+        "JWT",
+        "Multer",
+        "Morgan",
+        "Docker Compose"
+      ],
+      "decisiones_tomadas": [
+        "Usar consultas directas parametrizadas con pg y middleware dedicados (Multer, JWT, Morgan) para mantener control total sobre el flujo de peticiones."
+      ],
+      "contribucion_propia": "Desarrollo completo de la API y configuración Docker Compose.",
+      "metricas_o_logros": [],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub",
+          "url": "https://github.com/maxskaink/prueba01-express",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "codigo-clasificacion-supervisada",
+      "nombre": "Clasificación Supervisada sobre Datos de Natalidad DANE (2015)",
+      "fecha": "2024-12",
+      "estado": "completado",
+      "categoria": "Ciencia de Datos / ML",
+      "tipo_autoria": "grupal",
+      "destacado": false,
+      "dominio_principal": "ia-sistemas-llm",
+      "asignacion_dominio": "explicito",
+      "dominios": [
+        "ia-sistemas-llm"
+      ],
+      "similitud_dominios": {
+        "ia-sistemas-llm": 0.4166,
+        "backend-microservicios-eda": 0.3778,
+        "desarrollo-fullstack": 0.3177,
+        "cloud-devops-infraestructura": 0.3439,
+        "sistemas-iot-bajo-nivel": 0.362,
+        "ingenieria-software-requisitos-qa": 0.4821
+      },
+      "coordenadas": {
+        "x": 0.477789,
+        "y": -0.866632,
+        "z": 0.488459
+      },
+      "coordenadas_pca": {
+        "x": 0.234025,
+        "y": -0.424484,
+        "z": 0.239251
+      },
+      "vecinos_cercanos": [
+        {
+          "id": "semillero-ciencia-datos-gico",
+          "nombre": "Semillero de Ciencia de los Datos — GICO (Universidad del Cauca)",
+          "similitud": 0.6674
+        },
+        {
+          "id": "template-docker-ia",
+          "nombre": "template-docker-IA — Microservicio ML Reproducible con FastAPI",
+          "similitud": 0.5386
+        },
+        {
+          "id": "proyecto-software3-sera",
+          "nombre": "SERA — Sistema de Evaluación de Resultados de Aprendizaje",
+          "similitud": 0.5336
+        }
+      ],
+      "resumen_proyecto": "Análisis exploratorio de datos y entrenamiento/evaluación de modelos de clasificación supervisada (KNN y SVC) sobre registros públicos de natalidad del DANE (2015) en Python y Jupyter Notebook.",
+      "tecnologias_usadas": [
+        "Python",
+        "Jupyter Notebook",
+        "Scikit-learn",
+        "KNN",
+        "SVC"
+      ],
+      "decisiones_tomadas": [
+        "Comparar múltiples clasificadores supervisados (KNN frente a SVC) tras limpieza y análisis exploratorio del conjunto de datos del DANE."
+      ],
+      "contribucion_propia": "Co-desarrollo del análisis exploratorio y evaluación de modelos en Python.",
+      "metricas_o_logros": [],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub",
+          "url": "https://github.com/maxskaink/Codigo-ClasificacionSupervisada",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "proyecto01-ing-software2",
+      "nombre": "Monolito de Gestión de Conferencias con Patrones de Diseño",
+      "fecha": "2024-09",
+      "estado": "completado",
+      "categoria": "Ingeniería de Software / Escritorio",
+      "tipo_autoria": "grupal",
+      "destacado": false,
+      "dominio_principal": "ingenieria-software-requisitos-qa",
+      "asignacion_dominio": "explicito",
+      "dominios": [
+        "ingenieria-software-requisitos-qa"
+      ],
+      "similitud_dominios": {
+        "ia-sistemas-llm": 0.579,
+        "backend-microservicios-eda": 0.5136,
+        "desarrollo-fullstack": 0.4914,
+        "cloud-devops-infraestructura": 0.4514,
+        "sistemas-iot-bajo-nivel": 0.4412,
+        "ingenieria-software-requisitos-qa": 0.514
+      },
+      "coordenadas": {
+        "x": 0.381293,
+        "y": -0.017835,
+        "z": -0.801221
+      },
+      "coordenadas_pca": {
+        "x": 0.186761,
+        "y": -0.008736,
+        "z": -0.392445
+      },
+      "vecinos_cercanos": [
+        {
+          "id": "conference-management-software2",
+          "nombre": "ConferenceManagement — Microservicios de Gestión de Conferencias",
+          "similitud": 0.6902
+        },
+        {
+          "id": "sistema-prestamos-almacen-requisitos",
+          "nombre": "Ingeniería de Requisitos — Sistema de Préstamos de Almacén Universitario",
+          "similitud": 0.6191
+        },
+        {
+          "id": "proyecto-ingenieria-software-inventario",
+          "nombre": "Sistema Full-Stack de Inventario, Compras, Ventas y Caja",
+          "similitud": 0.5535
+        }
+      ],
+      "resumen_proyecto": "Aplicación de escritorio en Java y Maven con arquitectura por capas para gestión de conferencias, aplicando patrones de diseño Factory y Observer/Subject.",
+      "tecnologias_usadas": [
+        "Java",
+        "Maven",
+        "Patrón Factory",
+        "Patrón Observer/Subject"
+      ],
+      "decisiones_tomadas": [
+        "Aplicar arquitectura por capas y patrones Factory y Observer/Subject para desacoplar la creación de objetos y la notificación de cambios en la interfaz."
+      ],
+      "contribucion_propia": "Co-desarrollo de la arquitectura por capas y patrones de diseño.",
+      "metricas_o_logros": [],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub",
+          "url": "https://github.com/maxskaink/proyecto01IngSoftware2",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sistemas-distribuidos-rpc",
+      "nombre": "sistemasDistribuidosRPC — Simulación Distribuida en C con RPC",
+      "fecha": "2025-03",
+      "estado": "completado",
+      "categoria": "Sistemas Distribuidos / Bajo Nivel",
+      "tipo_autoria": "grupal",
+      "destacado": false,
+      "dominio_principal": "sistemas-iot-bajo-nivel",
+      "asignacion_dominio": "explicito",
+      "dominios": [
+        "sistemas-iot-bajo-nivel"
+      ],
+      "similitud_dominios": {
+        "ia-sistemas-llm": 0.592,
+        "backend-microservicios-eda": 0.4389,
+        "desarrollo-fullstack": 0.4228,
+        "cloud-devops-infraestructura": 0.5156,
+        "sistemas-iot-bajo-nivel": 0.5919,
+        "ingenieria-software-requisitos-qa": 0.4598
+      },
+      "coordenadas": {
+        "x": 0.841887,
+        "y": 0.420372,
+        "z": 0.214381
+      },
+      "coordenadas_pca": {
+        "x": 0.412363,
+        "y": 0.205902,
+        "z": 0.105006
+      },
+      "vecinos_cercanos": [
+        {
+          "id": "comunicacion-sockets-posix-c",
+          "nombre": "comunicacionSockets-POSIX-C — Cliente/Servidor sobre Sockets IPv4",
+          "similitud": 0.5873
+        },
+        {
+          "id": "trabajo-de-grado-ovsp-llm",
+          "nombre": "Optimización de Sistemas LLM (RAG + MCP + vLLM) — Trabajo de Grado (OVSP)",
+          "similitud": 0.5498
+        },
+        {
+          "id": "lectura-particiones-disco",
+          "nombre": "ListPart — Inspector CLI de Particiones MBR y GPT en C",
+          "similitud": 0.5419
+        }
+      ],
+      "resumen_proyecto": "Simulación de sistema distribuido en lenguaje C utilizando llamadas a procedimientos remotos (RPC) mediante contratos de interfaz .x y stubs autogenerados.",
+      "tecnologias_usadas": [
+        "C",
+        "RPC",
+        "Interfaces .x",
+        "Linux"
+      ],
+      "decisiones_tomadas": [
+        "Definir contratos explícitos en archivos .x para generar stubs cliente-servidor y desacoplar la lógica remota de la serialización en red."
+      ],
+      "contribucion_propia": "Rol documentado: desarrollador del servidor RPC.",
+      "metricas_o_logros": [],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub",
+          "url": "https://github.com/maxskaink/sistemasDistribuidosRPC",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "lectura-particiones-disco",
+      "nombre": "ListPart — Inspector CLI de Particiones MBR y GPT en C",
+      "fecha": "2024-11",
+      "estado": "completado",
+      "categoria": "Sistemas Operativos / Bajo Nivel",
+      "tipo_autoria": "grupal",
+      "destacado": false,
+      "dominio_principal": "sistemas-iot-bajo-nivel",
+      "asignacion_dominio": "explicito",
+      "dominios": [
+        "sistemas-iot-bajo-nivel"
+      ],
+      "similitud_dominios": {
+        "ia-sistemas-llm": 0.4691,
+        "backend-microservicios-eda": 0.3222,
+        "desarrollo-fullstack": 0.2827,
+        "cloud-devops-infraestructura": 0.3988,
+        "sistemas-iot-bajo-nivel": 0.5098,
+        "ingenieria-software-requisitos-qa": 0.4231
+      },
+      "coordenadas": {
+        "x": 0.884191,
+        "y": 0.589785,
+        "z": 0.49344
+      },
+      "coordenadas_pca": {
+        "x": 0.433084,
+        "y": 0.288882,
+        "z": 0.241691
+      },
+      "vecinos_cercanos": [
+        {
+          "id": "so-lab-search",
+          "nombre": "SO-lab-Search — Control de Versiones Local CLI en C",
+          "similitud": 0.6205
+        },
+        {
+          "id": "sistemas-distribuidos-rpc",
+          "nombre": "sistemasDistribuidosRPC — Simulación Distribuida en C con RPC",
+          "similitud": 0.5419
+        },
+        {
+          "id": "proyecto-ingenieria-software-inventario",
+          "nombre": "Sistema Full-Stack de Inventario, Compras, Ventas y Caja",
+          "similitud": 0.464
+        }
+      ],
+      "resumen_proyecto": "Herramienta de línea de comandos (ListPart) escrita en C y compilada con Make para leer e inspeccionar tablas de particiones de disco en formatos MBR y GPT a bajo nivel.",
+      "tecnologias_usadas": [
+        "C",
+        "Make",
+        "Linux",
+        "MBR",
+        "GPT"
+      ],
+      "decisiones_tomadas": [
+        "Parsear directamente estructuras binarias de sectores de disco en C para soportar tanto esquemas tradicionales MBR como tablas modernas GPT."
+      ],
+      "contribucion_propia": "Co-desarrollo de la herramienta CLI en C.",
+      "metricas_o_logros": [],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub",
+          "url": "https://github.com/maxskaink/lectura_partciciones_disco",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "comunicacion-sockets-posix-c",
+      "nombre": "comunicacionSockets-POSIX-C — Cliente/Servidor sobre Sockets IPv4",
+      "fecha": "2024-10",
+      "estado": "completado",
+      "categoria": "Redes / Bajo Nivel",
+      "tipo_autoria": "propio",
+      "destacado": false,
+      "dominio_principal": "sistemas-iot-bajo-nivel",
+      "asignacion_dominio": "explicito",
+      "dominios": [
+        "sistemas-iot-bajo-nivel"
+      ],
+      "similitud_dominios": {
+        "ia-sistemas-llm": 0.4929,
+        "backend-microservicios-eda": 0.4568,
+        "desarrollo-fullstack": 0.4914,
+        "cloud-devops-infraestructura": 0.5751,
+        "sistemas-iot-bajo-nivel": 0.6423,
+        "ingenieria-software-requisitos-qa": 0.3935
+      },
+      "coordenadas": {
+        "x": 0.522341,
+        "y": 0.797197,
+        "z": -0.319268
+      },
+      "coordenadas_pca": {
+        "x": 0.255847,
+        "y": 0.390474,
+        "z": -0.15638
+      },
+      "vecinos_cercanos": [
+        {
+          "id": "sistemas-distribuidos-rpc",
+          "nombre": "sistemasDistribuidosRPC — Simulación Distribuida en C con RPC",
+          "similitud": 0.5873
+        },
+        {
+          "id": "proyecto01-ing-software2",
+          "nombre": "Monolito de Gestión de Conferencias con Patrones de Diseño",
+          "similitud": 0.4857
+        },
+        {
+          "id": "trabajo-de-grado-ovsp-llm",
+          "nombre": "Optimización de Sistemas LLM (RAG + MCP + vLLM) — Trabajo de Grado (OVSP)",
+          "similitud": 0.4804
+        }
+      ],
+      "resumen_proyecto": "Implementación de cliente y servidor en lenguaje C sobre sockets IPv4 POSIX con manejo controlado de señales del sistema operativo (SIGINT/SIGTERM) y automatización de compilación con Make.",
+      "tecnologias_usadas": [
+        "C",
+        "Sockets POSIX IPv4",
+        "Señales POSIX (SIGINT/SIGTERM)",
+        "Make",
+        "Linux"
+      ],
+      "decisiones_tomadas": [
+        "Capturar señales SIGINT y SIGTERM para garantizar el cierre limpio de descriptores de socket y evitar recursos colgados."
+      ],
+      "contribucion_propia": "Desarrollo completo de cliente, servidor y Makefile.",
+      "metricas_o_logros": [],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub",
+          "url": "https://github.com/maxskaink/comunicacionSockets-POSIX-C",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "so-lab-search",
+      "nombre": "SO-lab-Search — Control de Versiones Local CLI en C",
+      "fecha": "2024-08",
+      "estado": "completado",
+      "categoria": "Sistemas Operativos / Bajo Nivel",
+      "tipo_autoria": "grupal",
+      "destacado": false,
+      "dominio_principal": "sistemas-iot-bajo-nivel",
+      "asignacion_dominio": "explicito",
+      "dominios": [
+        "sistemas-iot-bajo-nivel"
+      ],
+      "similitud_dominios": {
+        "ia-sistemas-llm": 0.505,
+        "backend-microservicios-eda": 0.32,
+        "desarrollo-fullstack": 0.2867,
+        "cloud-devops-infraestructura": 0.4362,
+        "sistemas-iot-bajo-nivel": 0.4446,
+        "ingenieria-software-requisitos-qa": 0.328
+      },
+      "coordenadas": {
+        "x": 0.766808,
+        "y": 0.893068,
+        "z": 0.377893
+      },
+      "coordenadas_pca": {
+        "x": 0.375589,
+        "y": 0.437432,
+        "z": 0.185095
+      },
+      "vecinos_cercanos": [
+        {
+          "id": "lectura-particiones-disco",
+          "nombre": "ListPart — Inspector CLI de Particiones MBR y GPT en C",
+          "similitud": 0.6205
+        },
+        {
+          "id": "sistemas-distribuidos-rpc",
+          "nombre": "sistemasDistribuidosRPC — Simulación Distribuida en C con RPC",
+          "similitud": 0.5378
+        },
+        {
+          "id": "comunicacion-sockets-posix-c",
+          "nombre": "comunicacionSockets-POSIX-C — Cliente/Servidor sobre Sockets IPv4",
+          "similitud": 0.4754
+        }
+      ],
+      "resumen_proyecto": "Herramienta CLI básica de control de versiones local desarrollada en C con Make para versionar y recuperar archivos directamente desde el sistema de archivos.",
+      "tecnologias_usadas": [
+        "C",
+        "Make",
+        "Linux",
+        "CLI"
+      ],
+      "decisiones_tomadas": [
+        "Implementar operaciones de versionado y recuperación directamente sobre llamadas del sistema de archivos en C."
+      ],
+      "contribucion_propia": "Co-desarrollo de la herramienta CLI en C.",
+      "metricas_o_logros": [],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub",
+          "url": "https://github.com/maxskaink/SO-lab-Search",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "semillero-ciencia-datos-gico",
+      "nombre": "Semillero de Ciencia de los Datos — GICO (Universidad del Cauca)",
+      "fecha": "2025-03",
+      "estado": "en_progreso",
+      "categoria": "Ciencia de Datos / Investigación",
+      "tipo_autoria": "investigacion",
+      "destacado": false,
+      "dominio_principal": "ingenieria-software-requisitos-qa",
+      "asignacion_dominio": "inferido_por_similitud",
+      "dominios": [
+        "ingenieria-software-requisitos-qa"
+      ],
+      "similitud_dominios": {
+        "ia-sistemas-llm": 0.4768,
+        "backend-microservicios-eda": 0.4455,
+        "desarrollo-fullstack": 0.3855,
+        "cloud-devops-infraestructura": 0.4685,
+        "sistemas-iot-bajo-nivel": 0.4135,
+        "ingenieria-software-requisitos-qa": 0.5832
+      },
+      "coordenadas": {
+        "x": 0.587246,
+        "y": -0.750743,
+        "z": 0.363913
+      },
+      "coordenadas_pca": {
+        "x": 0.287638,
+        "y": -0.367721,
+        "z": 0.178248
+      },
+      "vecinos_cercanos": [
+        {
+          "id": "codigo-clasificacion-supervisada",
+          "nombre": "Clasificación Supervisada sobre Datos de Natalidad DANE (2015)",
+          "similitud": 0.6674
+        },
+        {
+          "id": "sistema-prestamos-almacen-requisitos",
+          "nombre": "Ingeniería de Requisitos — Sistema de Préstamos de Almacén Universitario",
+          "similitud": 0.5946
+        },
+        {
+          "id": "proyecto-ingenieria-software-inventario",
+          "nombre": "Sistema Full-Stack de Inventario, Compras, Ventas y Caja",
+          "similitud": 0.5404
+        }
+      ],
+      "resumen_proyecto": "Participación activa en el semillero de investigación en Ciencia de los Datos del grupo GICO (Departamento de Sistemas, Universidad del Cauca), desarrollando trabajo práctico en análisis de datos y aprendizaje automático con Python.",
+      "tecnologias_usadas": [
+        "Python",
+        "Machine Learning",
+        "Análisis de Datos"
+      ],
+      "decisiones_tomadas": [
+        "Complementar la formación curricular con investigación aplicada en ciencia de datos y ML dentro del grupo GICO."
+      ],
+      "contribucion_propia": "Integrante activo desde marzo de 2025.",
+      "metricas_o_logros": [],
+      "links_de_interes": []
+    }
+  ]
+}
