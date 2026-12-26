@@ -10,9 +10,11 @@ El repositorio separa claramente responsabilidades en la raíz para permitir con
 
 ```text
 portafolio-personal/
+├── amplify.yml          # Build spec de AWS Amplify Hosting para frontend/ (con acceso a data/)
 ├── data/                # Fuente de datos versionada y reproducible (JSONs consumidos por frontend/scripts)
 ├── docs -> <Obsidian>   # Symlink local de edición personal (ignorado en Git; NUNCA importar en build)
 ├── frontend/            # Aplicación web en Astro + TypeScript
+├── infra/               # Infraestructura y despliegue AWS Amplify con @aws-sdk/client-amplify (TypeScript)
 ├── notebooks/           # Notebooks exploratorios y de visualización (Jupyter)
 ├── odd/                 # Documentación ODD (arquitectura y seguimiento de tareas)
 └── scripts/             # Scripts de procesamiento y sincronización de datos
