@@ -33,7 +33,7 @@ const copy =
       };
 ---
 
-<section id="contacto" class="section">
+<section id="contacto" class="section" data-surface="light">
   <div class="container">
     <SectionHeader
       index="05"
@@ -41,31 +41,37 @@ const copy =
       description={copy.description}
     />
 
-    <CardFrame padded="lg" class="contact-card">
-      <div class="contact-grid">
-        <div class="contact-item">
-          <span class="contact-item__label">{copy.personalEmail}</span>
-          <ActionLink href={`mailto:${contacto.email_personal}`}>
-            {contacto.email_personal}
-          </ActionLink>
-        </div>
+    <div data-reveal>
+      <CardFrame padded="lg" variant="solid" interactive={false} class="contact-card">
+        <div class="contact-grid">
+          <div class="contact-item">
+            <span class="contact-item__label">{copy.personalEmail}</span>
+            <ActionLink href={`mailto:${contacto.email_personal}`} variant="inverse">
+              {contacto.email_personal}
+            </ActionLink>
+          </div>
 
-        <div class="contact-item">
-          <span class="contact-item__label">{copy.institutionalEmail}</span>
-          <ActionLink href={`mailto:${contacto.email_institucional}`}>
-            {contacto.email_institucional}
-          </ActionLink>
-        </div>
+          <div class="contact-item">
+            <span class="contact-item__label">{copy.institutionalEmail}</span>
+            <ActionLink href={`mailto:${contacto.email_institucional}`} variant="inverse">
+              {contacto.email_institucional}
+            </ActionLink>
+          </div>
 
-        <div class="contact-item">
-          <span class="contact-item__label">{copy.profiles}</span>
-          <div class="contact-item__links">
-            <ActionLink href={contacto.github} external>GitHub</ActionLink>
-            <ActionLink href={contacto.linkedin} external>LinkedIn</ActionLink>
+          <div class="contact-item">
+            <span class="contact-item__label">{copy.profiles}</span>
+            <div class="contact-item__links">
+              <ActionLink href={contacto.github} variant="inverse" external>
+                GitHub
+              </ActionLink>
+              <ActionLink href={contacto.linkedin} variant="inverse" external>
+                LinkedIn
+              </ActionLink>
+            </div>
           </div>
         </div>
-      </div>
-    </CardFrame>
+      </CardFrame>
+    </div>
   </div>
 </section>
 
@@ -87,8 +93,8 @@ const copy =
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--ink-muted);
+    letter-spacing: 0.08em;
+    color: #8ce0b5;
   }
 
   .contact-item__links {

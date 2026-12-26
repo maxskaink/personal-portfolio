@@ -1,42 +1,12 @@
 body {
   position: relative;
-  background-color: var(--surface-canvas);
-  background-image:
-    radial-gradient(
-      circle at 18% 0%,
-      rgba(163, 72, 43, 0.045),
-      transparent 42%
-    ),
-    radial-gradient(
-      circle at 86% 14%,
-      rgba(51, 82, 75, 0.05),
-      transparent 38%
-    ),
-    radial-gradient(rgba(30, 28, 25, 0.05) 0.75px, transparent 0.75px);
-  background-size:
-    100% 100%,
-    100% 100%,
-    22px 22px;
+  background-color: var(--surface-bg);
   color: var(--ink-primary);
   font-family: var(--font-sans);
   font-size: var(--text-base);
-  line-height: 1.65;
+  line-height: 1.6;
   text-rendering: optimizeLegibility;
-}
-
-/* Textura táctil de papel mineral (filtro SVG superpuesto, 0 impacto en interacción) */
-.paper-grain {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  pointer-events: none;
-  opacity: 0.042;
-  mix-blend-mode: multiply;
-}
-
-.paper-grain svg {
-  width: 100%;
-  height: 100%;
+  -webkit-font-smoothing: antialiased;
 }
 
 .container {
@@ -47,49 +17,24 @@ body {
 .section {
   position: relative;
   padding-block: var(--space-8);
+  background-color: var(--surface-bg);
+  color: var(--ink-primary);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
-.section + .section::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: min(100% - 2.5rem, var(--container-max));
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    var(--border-strong),
-    var(--border-subtle) 35%,
-    var(--border-subtle) 85%,
-    transparent
-  );
-  transform: translateX(-50%) scaleX(1);
-  transform-origin: left center;
-}
-
-/* Animaciones sobrias "tinta y papel" (progresivas cuando JS está activo) */
+/* Revelado sobrio y nítido al scroll (progresivo cuando JS está activo) */
 html.has-motion [data-reveal] {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(12px);
   transition:
-    opacity 0.65s var(--ease-paper),
-    transform 0.65s var(--ease-paper);
+    opacity 0.55s var(--ease-swiss),
+    transform 0.55s var(--ease-swiss);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
 html.has-motion [data-reveal].is-visible {
   opacity: 1;
   transform: translateY(0);
-}
-
-html.has-motion .section + .section::before {
-  transform: translateX(-50%) scaleX(0);
-  transition: transform 0.9s var(--ease-paper);
-}
-
-html.has-motion .section.is-visible + .section::before,
-html.has-motion .section.is-visible::before {
-  transform: translateX(-50%) scaleX(1);
 }
 
 .sr-only {
@@ -112,11 +57,6 @@ html.has-motion .section.is-visible::before {
   html.has-motion [data-reveal] {
     opacity: 1;
     transform: none;
-    transition: none;
-  }
-
-  html.has-motion .section + .section::before {
-    transform: translateX(-50%) scaleX(1);
     transition: none;
   }
 }

@@ -19,17 +19,17 @@ const projectCountLabel =
   locale === "es"
     ? `${projectCount} ${projectCount === 1 ? "proyecto" : "proyectos"}`
     : `${projectCount} ${projectCount === 1 ? "project" : "projects"}`;
+const exploreLabel =
+  locale === "es" ? "Filtrar en mapa y proyectos" : "Filter in map & projects";
 ---
 
-<div class="domain-slot" data-reveal style={`--reveal-delay: ${index * 60}ms`}>
+<div class="domain-slot" data-reveal style={`--reveal-delay: ${index * 45}ms`}>
   <CardFrame class="domain-card">
     <div class="domain-card__header">
       <DomainEmblem domainId={domain.id} />
       <div class="domain-card__meta">
         <span class="domain-card__index">D{formattedIndex}</span>
-        <span class="domain-card__count">
-          {projectCountLabel}
-        </span>
+        <span class="domain-card__count">{projectCountLabel}</span>
       </div>
     </div>
 
@@ -37,7 +37,18 @@ const projectCountLabel =
     <p class="domain-card__summary">{domain.resumen}</p>
 
     <div class="domain-card__tags">
-      <TagList items={domain.tecnologias_clave} maxVisible={6} tone="mineral" />
+      <TagList items={domain.tecnologias_clave} maxVisible={6} tone="accent" />
+    </div>
+
+    <div class="domain-card__footer">
+      <button
+        type="button"
+        class="domain-card__action"
+        data-domain-explore={domain.id}
+      >
+        <span>{exploreLabel}</span>
+        <span aria-hidden="true">↓</span>
+      </button>
     </div>
   </CardFrame>
 </div>
@@ -52,8 +63,8 @@ const projectCountLabel =
   }
 
   .domain-card:hover :global(.domain-emblem) {
-    border-color: var(--accent-terracotta);
-    transform: scale(1.04);
+    border-color: var(--accent);
+    background-color: var(--accent-soft);
   }
 
   .domain-card__header {
@@ -74,7 +85,8 @@ const projectCountLabel =
   }
 
   .domain-card__index {
-    color: var(--accent-terracotta);
+    color: var(--accent);
+    font-weight: 600;
   }
 
   .domain-card__summary {
@@ -84,7 +96,31 @@ const projectCountLabel =
   }
 
   .domain-card__tags {
-    padding-top: var(--space-2);
+    padding-top: var(--space-3);
     border-top: 1px solid var(--border-subtle);
+  }
+
+  .domain-card__footer {
+    padding-top: var(--space-2);
+  }
+
+  .domain-card__action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.16s var(--ease-swiss), gap 0.16s var(--ease-swiss);
+  }
+
+  .domain-card__action:hover {
+    color: var(--accent-bright);
+    gap: 0.65rem;
   }
 </style>

@@ -28,10 +28,18 @@ export interface Proyecto {
   contribucion_propia: string;
   metricas_o_logros?: string[];
   links_de_interes: LinkProyecto[];
+  dominio_principal: string;
+}
+
+export interface ProjectDomainFilter {
+  id: string;
+  label: string;
+  count: number;
 }
 
 export interface ProjectsCatalogSummary {
   total: number;
-  featured: Proyecto[];
-  others: Proyecto[];
+  featuredCount: number;
+  projects: Proyecto[];
+  domains: ProjectDomainFilter[];
 }

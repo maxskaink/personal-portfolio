@@ -9,13 +9,11 @@ import type { Proyecto } from "../types";
 
 export interface Props {
   project: Proyecto;
-  lead?: boolean;
   index?: number;
   locale?: Locale;
 }
 
-const { project, lead = false, index = 0, locale = DEFAULT_LOCALE } =
-  Astro.props;
+const { project, index = 0, locale = DEFAULT_LOCALE } = Astro.props;
 
 const AUTHORSHIP_LABELS: Record<Locale, Record<string, string>> = {
   en: {
@@ -42,33 +40,32 @@ const AUTHORSHIP_LABELS: Record<Locale, Record<string, string>> = {
 
 const authorshipLabel =
   AUTHORSHIP_LABELS[locale][project.tipo_autoria] ?? project.tipo_autoria;
+const featuredLabel = locale === "es" ? "Destacado" : "Featured";
 const metricLabel = locale === "es" ? "Logro" : "Highlight";
+const mapBtnLabel = locale === "es" ? "Ubicar en mapa 3D" : "Locate on 3D map";
 const highlightMetric = project.metricas_o_logros?.[0];
 ---
 
 <div
-  class:list={["project-slot", { "project-slot--lead": lead }]}
+  id={`project-${project.id}`}
+  class="project-slot"
+  data-project-card={project.id}
+  data-project-domain={project.dominio_principal}
   data-reveal
-  style={`--reveal-delay: ${Math.min(index, 5) * 65}ms`}
+  style={`--reveal-delay: ${Math.min(index, 5) * 45}ms`}
 >
-  <CardFrame padded={lead ? "lg" : "md"} class="project-card">
+  <CardFrame padded="md" class="project-card">
     <div class="project-card__meta">
       <span class="project-card__date">{project.fecha}</span>
       <div class="project-card__badges">
+        {project.destacado && <Tag tone="solid">{featuredLabel}</Tag>}
         <Tag tone="neutral">{project.categoria}</Tag>
-        <Tag tone="terracotta">{authorshipLabel}</Tag>
+        <Tag tone="accent">{authorshipLabel}</Tag>
       </div>
     </div>
 
-    <Heading as="h3" size={lead ? "md" : "sm"}>{project.nombre}</Heading>
-    <p
-      class:list={[
-        "project-card__summary",
-        { "project-card__summary--lead": lead },
-      ]}
-    >
-      {project.resumen_proyecto}
-    </p>
+    <Heading as="h3" size="sm">{project.nombre}</Heading>
+    <p class="project-card__summary">{project.resumen_proyecto}</p>
 
     {
       highlightMetric && (
@@ -82,21 +79,30 @@ const highlightMetric = project.metricas_o_logros?.[0];
     <div class="project-card__footer">
       <TagList
         items={project.tecnologias_usadas}
-        maxVisible={lead ? 8 : 5}
-        tone={lead ? "mineral" : "neutral"}
+        maxVisible={6}
+        tone={project.destacado ? "accent" : "neutral"}
       />
 
-      {
-        project.links_de_interes.length > 0 && (
-          <div class="project-card__links">
-            {project.links_de_interes.slice(0, 2).map((link) => (
+      <div class="project-card__actions">
+        <div class="project-card__links">
+          {
+            project.links_de_interes.slice(0, 2).map((link) => (
               <ActionLink href={link.url} external>
                 {link.label}
               </ActionLink>
-            ))}
-          </div>
-        )
-      }
+            ))
+          }
+        </div>
+
+        <button
+          type="button"
+          class="project-card__map-btn"
+          data-focus-pca={project.id}
+        >
+          <span>{mapBtnLabel}</span>
+          <span aria-hidden="true">↑</span>
+        </button>
+      </div>
     </div>
   </CardFrame>
 </div>
@@ -104,10 +110,16 @@ const highlightMetric = project.metricas_o_logros?.[0];
 <style>
   .project-slot {
     height: 100%;
+    scroll-margin-top: 5.5rem;
   }
 
-  .project-slot--lead {
-    grid-column: span 2;
+  .project-slot[hidden] {
+    display: none;
+  }
+
+  .project-slot.is-highlighted :global(.mol-card) {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent);
   }
 
   .project-card {
@@ -131,7 +143,7 @@ const highlightMetric = project.metricas_o_logros?.[0];
   .project-card__badges {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2);
+    gap: 0.35rem;
   }
 
   .project-card__summary {
@@ -144,19 +156,13 @@ const highlightMetric = project.metricas_o_logros?.[0];
     overflow: hidden;
   }
 
-  .project-card__summary--lead {
-    font-size: var(--text-base);
-    -webkit-line-clamp: 5;
-    max-width: 78ch;
-  }
-
   .project-card__metric {
     display: flex;
     align-items: baseline;
     gap: var(--space-3);
     padding: var(--space-3);
-    border-left: 2px solid var(--accent-terracotta);
-    background-color: var(--surface-canvas);
+    border-left: 2px solid var(--accent);
+    background-color: var(--surface-elevated);
     font-size: var(--text-xs);
     color: var(--ink-primary);
   }
@@ -165,7 +171,8 @@ const highlightMetric = project.metricas_o_logros?.[0];
     font-family: var(--font-mono);
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--accent-terracotta);
+    color: var(--accent);
+    font-weight: 600;
     flex-shrink: 0;
   }
 
@@ -177,15 +184,41 @@ const highlightMetric = project.metricas_o_logros?.[0];
     border-top: 1px solid var(--border-subtle);
   }
 
+  .project-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
   .project-card__links {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-4);
   }
 
-  @media (max-width: 780px) {
-    .project-slot--lead {
-      grid-column: span 1;
-    }
+  .project-card__map-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem 0.6rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background-color: transparent;
+    color: var(--ink-secondary);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    cursor: pointer;
+    transition:
+      border-color 0.16s var(--ease-swiss),
+      color 0.16s var(--ease-swiss),
+      background-color 0.16s var(--ease-swiss);
+  }
+
+  .project-card__map-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background-color: var(--accent-soft);
   }
 </style>

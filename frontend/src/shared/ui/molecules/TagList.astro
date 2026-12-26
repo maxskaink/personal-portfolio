@@ -1,10 +1,10 @@
 ---
-import Tag from "../atoms/Tag.astro";
+import Tag, { type TagTone } from "../atoms/Tag.astro";
 
 export interface Props {
   items: string[];
   maxVisible?: number;
-  tone?: "neutral" | "mineral" | "terracotta";
+  tone?: TagTone;
 }
 
 const { items, maxVisible, tone = "neutral" } = Astro.props;

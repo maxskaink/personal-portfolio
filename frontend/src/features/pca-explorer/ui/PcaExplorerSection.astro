@@ -21,27 +21,27 @@ const DOMAIN_PALETTE: Record<
   { color: string; short: Record<Locale, string> }
 > = {
   "ia-sistemas-llm": {
-    color: "#a3482b",
+    color: "#8ce0b5",
     short: { en: "AI / LLMs", es: "IA / LLMs" },
   },
   "backend-microservicios-eda": {
-    color: "#33524b",
+    color: "#2fa877",
     short: { en: "Backend & EDA", es: "Backend & EDA" },
   },
   "desarrollo-fullstack": {
-    color: "#3d4f66",
+    color: "#6bb8d6",
     short: { en: "Full-Stack", es: "Full-Stack" },
   },
   "cloud-devops-infraestructura": {
-    color: "#9c722a",
+    color: "#e0b865",
     short: { en: "Cloud & DevOps", es: "Cloud & DevOps" },
   },
   "sistemas-iot-bajo-nivel": {
-    color: "#6d465b",
+    color: "#d98276",
     short: { en: "IoT & Low-Level", es: "IoT & Bajo Nivel" },
   },
   "ingenieria-software-requisitos-qa": {
-    color: "#5f6b3c",
+    color: "#a9c97b",
     short: { en: "Software Eng. & QA", es: "Ing. Software & QA" },
   },
 };
@@ -51,7 +51,7 @@ const copy =
     ? {
         title: "Constelación semántica de proyectos (PCA 3D)",
         description:
-          "Proyección interactiva en 3D de proyectos y dominios técnicos a partir de embeddings multilingües (384D → 3D). Arrastra para rotar el espacio, filtra por dominio o selecciona un nodo para inspeccionar sus vecinos semánticos.",
+          "Proyección interactiva en 3D de proyectos y dominios técnicos a partir de embeddings multilingües (384D → 3D). Filtra un clúster para sincronizar el catálogo inferior o selecciona un nodo para inspeccionar sus vecinos semánticos.",
         filterAriaLabel: "Filtrar por dominio",
         allLabel: `Todos (${dataset.totalProyectos})`,
         edgesLabel: "Conexiones",
@@ -67,11 +67,12 @@ const copy =
         inspectorPlaceholder: "Selecciona un proyecto",
         stackLabel: "Stack principal",
         neighborsLabel: "Vecinos más cercanos (coseno)",
+        jumpCardLabel: "Ver tarjeta del proyecto",
       }
     : {
         title: "Semantic project constellation (3D PCA)",
         description:
-          "Interactive 3D projection of projects and technical domains built from multilingual embeddings (384D → 3D). Drag to orbit the space, filter by domain, or click a node to inspect its semantic neighbors.",
+          "Interactive 3D projection of projects and technical domains built from multilingual embeddings (384D → 3D). Filter a cluster to synchronize the project catalog below, or click any node to inspect its semantic neighbors.",
         filterAriaLabel: "Filter by domain",
         allLabel: `All (${dataset.totalProyectos})`,
         edgesLabel: "Connections",
@@ -87,22 +88,24 @@ const copy =
         inspectorPlaceholder: "Select a project",
         stackLabel: "Core stack",
         neighborsLabel: "Nearest neighbors (cosine)",
+        jumpCardLabel: "Jump to project card",
       };
 
 const serializedPayload = JSON.stringify({
   dominios: dataset.dominios.map((d) => ({
     ...d,
-    color: DOMAIN_PALETTE[d.id]?.color ?? "#524b43",
+    color: DOMAIN_PALETTE[d.id]?.color ?? "#8ce0b5",
     short: DOMAIN_PALETTE[d.id]?.short[locale] ?? d.nombre,
   })),
   proyectos: dataset.proyectos,
+  jumpCardLabel: copy.jumpCardLabel,
 });
 ---
 
-<section id="mapa-3d" class="section">
+<section id="mapa-3d" class="section" data-surface="dark">
   <div class="container">
     <SectionHeader
-      index="03"
+      index="02"
       title={copy.title}
       description={copy.description}
     />
@@ -115,19 +118,21 @@ const serializedPayload = JSON.stringify({
             type="button"
             class="pca-chip is-active"
             data-pca-domain="all"
+            aria-pressed="true"
           >
             {copy.allLabel}
           </button>
           {
             dataset.dominios.map((dom) => {
               const palette = DOMAIN_PALETTE[dom.id];
-              const color = palette?.color ?? "#524b43";
+              const color = palette?.color ?? "#8ce0b5";
               const short = palette?.short[locale] ?? dom.nombre;
               return (
                 <button
                   type="button"
                   class="pca-chip"
                   data-pca-domain={dom.id}
+                  aria-pressed="false"
                 >
                   <span
                     class="pca-chip__dot"
@@ -187,7 +192,7 @@ const serializedPayload = JSON.stringify({
 
         <CardFrame padded="md" interactive={false} class="pca-inspector">
           <div class="pca-inspector__eyebrow">
-            <Tag tone="terracotta">{copy.inspectorBadge}</Tag>
+            <Tag tone="solid">{copy.inspectorBadge}</Tag>
             <span class="pca-inspector__coords" data-pca-coords>
               (0.00, 0.00, 0.00)
             </span>
@@ -224,380 +229,518 @@ const serializedPayload = JSON.stringify({
   />
 </section>
 
-<script is:inline>
-  (() => {
-    const dataEl = document.getElementById("pca-dataset-json");
-    const canvas = document.getElementById("pca-constellation-canvas");
-    if (!dataEl || !canvas) return;
+<script>
+  import {
+    EXPLORER_EVENTS,
+    emitFilterDomain,
+    emitFocusProjectCard,
+    type FilterDomainDetail,
+    type FocusProjectDetail,
+  } from "@shared/events/explorerSync";
 
-    const data = JSON.parse(dataEl.textContent || "{}");
+  interface PcaPoint {
+    x: number;
+    y: number;
+    z: number;
+  }
+
+  interface PcaNeighbor {
+    id: string;
+    nombre: string;
+    similitud: number;
+  }
+
+  interface PcaProject {
+    id: string;
+    nombre: string;
+    fecha: string;
+    destacado: boolean;
+    dominio_principal: string;
+    resumen_proyecto: string;
+    tecnologias_usadas: string[];
+    links_de_interes?: { label: string; url: string }[];
+    coordenadas: PcaPoint;
+    vecinos_mas_cercanos: PcaNeighbor[];
+  }
+
+  interface PcaDomain {
+    id: string;
+    nombre: string;
+    short: string;
+    color: string;
+    coordenadas: PcaPoint;
+  }
+
+  interface PcaPayload {
+    dominios: PcaDomain[];
+    proyectos: PcaProject[];
+    jumpCardLabel: string;
+  }
+
+  interface ProjectedProject extends PcaProject {
+    sx: number;
+    sy: number;
+    depth: number;
+    perspective: number;
+    color: string;
+    visible: boolean;
+  }
+
+  const dataEl = document.getElementById("pca-dataset-json");
+  const canvas = document.getElementById(
+    "pca-constellation-canvas"
+  ) as HTMLCanvasElement | null;
+
+  if (dataEl && canvas) {
+    const data = JSON.parse(dataEl.textContent || "{}") as PcaPayload;
     const ctx = canvas.getContext("2d");
-    if (!ctx) return;
 
-    const domainMap = new Map(data.dominios.map((d) => [d.id, d]));
-    const projectMap = new Map(data.proyectos.map((p) => [p.id, p]));
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    if (ctx) {
+      const domainMap = new Map(data.dominios.map((d) => [d.id, d]));
+      const projectMap = new Map(data.proyectos.map((p) => [p.id, p]));
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
 
-    // Estado de cámara 3D
-    let yaw = 0.58;
-    let pitch = 0.34;
-    let targetYaw = yaw;
-    let targetPitch = pitch;
-    let autoOrbit = !reducedMotion;
-    let isDragging = false;
-    let lastX = 0;
-    let lastY = 0;
-    let activeDomain = "all";
-    let showEdges = true;
-    let hoveredId = null;
-    let selectedId = data.proyectos[0]?.id ?? null;
+      let yaw = 0.58;
+      let pitch = 0.34;
+      let targetYaw = yaw;
+      let targetPitch = pitch;
+      let autoOrbit = !reducedMotion;
+      let isDragging = false;
+      let lastX = 0;
+      let lastY = 0;
+      let activeDomain = "all";
+      let showEdges = true;
+      let hoveredId: string | null = null;
+      let selectedId: string | null = data.proyectos[0]?.id ?? null;
 
-    // Referencias del inspector
-    const elTitle = document.querySelector("[data-pca-title]");
-    const elCoords = document.querySelector("[data-pca-coords]");
-    const elDomainLabel = document.querySelector("[data-pca-domain-label]");
-    const elSummary = document.querySelector("[data-pca-summary]");
-    const elTags = document.querySelector("[data-pca-tags]");
-    const elNeighbors = document.querySelector("[data-pca-neighbors]");
-    const elLinkWrap = document.querySelector("[data-pca-link-wrap]");
+      const elTitle = document.querySelector("[data-pca-title]");
+      const elCoords = document.querySelector("[data-pca-coords]");
+      const elDomainLabel = document.querySelector("[data-pca-domain-label]");
+      const elSummary = document.querySelector("[data-pca-summary]");
+      const elTags = document.querySelector("[data-pca-tags]");
+      const elNeighbors = document.querySelector("[data-pca-neighbors]");
+      const elLinkWrap = document.querySelector("[data-pca-link-wrap]");
+      const domainButtons = Array.from(
+        document.querySelectorAll<HTMLButtonElement>("[data-pca-domain]")
+      );
 
-    function renderInspector(projectId) {
-      const p = projectMap.get(projectId);
-      if (!p) return;
-      const dom = domainMap.get(p.dominio_principal);
+      function setActiveDomainUI(domainId: string) {
+        activeDomain = domainId;
+        for (const btn of domainButtons) {
+          const isActive = btn.getAttribute("data-pca-domain") === domainId;
+          btn.classList.toggle("is-active", isActive);
+          btn.setAttribute("aria-pressed", String(isActive));
+        }
 
-      if (elTitle) elTitle.textContent = p.nombre;
-      if (elCoords) {
-        elCoords.textContent = `(${p.coordenadas.x.toFixed(2)}, ${p.coordenadas.y.toFixed(2)}, ${p.coordenadas.z.toFixed(2)})`;
-      }
-      if (elDomainLabel) {
-        elDomainLabel.textContent = `${dom ? dom.nombre : p.dominio_principal} · ${p.fecha}`;
-      }
-      if (elSummary) {
-        elSummary.textContent = p.resumen_proyecto;
-      }
-      if (elTags) {
-        elTags.innerHTML = p.tecnologias_usadas
-          .slice(0, 6)
-          .map((t) => `<li class="pca-mini-tag">${t}</li>`)
-          .join("");
-      }
-      if (elNeighbors) {
-        elNeighbors.innerHTML = p.vecinos_mas_cercanos
-          .map((n) => {
-            const pct = Math.round(n.similitud * 100);
-            return `<li><button type="button" class="pca-neighbor-btn" data-jump-id="${n.id}"><span>${n.nombre}</span><strong>${pct}%</strong></button></li>`;
-          })
-          .join("");
-        elNeighbors.querySelectorAll("[data-jump-id]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const id = btn.getAttribute("data-jump-id");
-            if (id && projectMap.has(id)) {
-              selectedId = id;
-              renderInspector(id);
+        if (domainId !== "all") {
+          const current = selectedId ? projectMap.get(selectedId) : null;
+          if (!current || current.dominio_principal !== domainId) {
+            const firstMatch = data.proyectos.find(
+              (p) => p.dominio_principal === domainId
+            );
+            if (firstMatch) {
+              selectedId = firstMatch.id;
+              renderInspector(firstMatch.id);
             }
-          });
-        });
-      }
-      if (elLinkWrap) {
-        const repo = p.links_de_interes?.[0];
-        elLinkWrap.innerHTML = repo
-          ? `<a href="${repo.url}" target="_blank" rel="noopener noreferrer" class="pca-inspector-link">${repo.label} ↗</a>`
-          : "";
-      }
-    }
-
-    // Proyección 3D -> 2D con perspectiva suave
-    function project3D(pt, width, height) {
-      const cosY = Math.cos(yaw);
-      const sinY = Math.sin(yaw);
-      const cosP = Math.cos(pitch);
-      const sinP = Math.sin(pitch);
-
-      const x1 = pt.x * cosY - pt.z * sinY;
-      const z1 = pt.x * sinY + pt.z * cosY;
-      const y2 = pt.y * cosP - z1 * sinP;
-      const z2 = pt.y * sinP + z1 * cosP;
-
-      const cameraDist = 3.2;
-      const scale = Math.min(width, height) * 0.42;
-      const perspective = cameraDist / (cameraDist - z2);
-
-      return {
-        sx: width / 2 + x1 * scale * perspective,
-        sy: height / 2 - y2 * scale * perspective,
-        depth: z2,
-        perspective,
-      };
-    }
-
-    let projectedProjects = [];
-
-    function resizeCanvas() {
-      const rect = canvas.parentElement.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(300, Math.floor(rect.width * dpr));
-      canvas.height = Math.max(320, Math.floor(rect.height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function draw() {
-      const rect = canvas.parentElement.getBoundingClientRect();
-      const width = rect.width;
-      const height = rect.height;
-
-      if (autoOrbit && !isDragging && !hoveredId) {
-        targetYaw += 0.0024;
-      }
-      yaw += (targetYaw - yaw) * 0.1;
-      pitch += (targetPitch - pitch) * 0.1;
-
-      ctx.clearRect(0, 0, width, height);
-
-      // Anillo guía ecuatorial sutil en papel
-      ctx.save();
-      ctx.strokeStyle = "rgba(120, 112, 100, 0.22)";
-      ctx.lineWidth = 1;
-      ctx.setLineDash([3, 4]);
-      ctx.beginPath();
-      for (let i = 0; i <= 64; i++) {
-        const a = (i / 64) * Math.PI * 2;
-        const p = project3D({ x: Math.cos(a), y: 0, z: Math.sin(a) }, width, height);
-        if (i === 0) ctx.moveTo(p.sx, p.sy);
-        else ctx.lineTo(p.sx, p.sy);
-      }
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Ejes PC1, PC2, PC3
-      const axes = [
-        { from: { x: -1.05, y: 0, z: 0 }, to: { x: 1.05, y: 0, z: 0 }, label: "PC1" },
-        { from: { x: 0, y: -1.05, z: 0 }, to: { x: 0, y: 1.05, z: 0 }, label: "PC2" },
-        { from: { x: 0, y: 0, z: -1.05 }, to: { x: 0, y: 0, z: 1.05 }, label: "PC3" },
-      ];
-      ctx.strokeStyle = "rgba(120, 112, 100, 0.24)";
-      ctx.fillStyle = "rgba(118, 109, 97, 0.72)";
-      ctx.font = '10px "JetBrains Mono", monospace';
-      for (const axis of axes) {
-        const a = project3D(axis.from, width, height);
-        const b = project3D(axis.to, width, height);
-        ctx.beginPath();
-        ctx.moveTo(a.sx, a.sy);
-        ctx.lineTo(b.sx, b.sy);
-        ctx.stroke();
-        ctx.fillText(axis.label, b.sx + 4, b.sy + 3);
-      }
-      ctx.restore();
-
-      // Proyectar todos los proyectos
-      const projMap = new Map();
-      projectedProjects = data.proyectos.map((p) => {
-        const screen = project3D(p.coordenadas, width, height);
-        const dom = domainMap.get(p.dominio_principal);
-        const item = {
-          ...p,
-          ...screen,
-          color: dom?.color ?? "#524b43",
-          visible: activeDomain === "all" || p.dominio_principal === activeDomain,
-        };
-        projMap.set(p.id, item);
-        return item;
-      });
-
-      const focusId = hoveredId || selectedId;
-
-      // Aristas de vecinos más cercanos
-      if (showEdges) {
-        for (const p of projectedProjects) {
-          const isFocus = p.id === focusId;
-          for (const nb of p.vecinos_mas_cercanos.slice(0, 2)) {
-            const target = projMap.get(nb.id);
-            if (!target) continue;
-            const bothVisible = p.visible && target.visible;
-            ctx.beginPath();
-            ctx.moveTo(p.sx, p.sy);
-            ctx.lineTo(target.sx, target.sy);
-            if (isFocus || target.id === focusId) {
-              ctx.strokeStyle = "rgba(163, 72, 43, 0.58)";
-              ctx.lineWidth = 1.35;
-            } else {
-              ctx.strokeStyle = bothVisible
-                ? "rgba(82, 75, 67, 0.14)"
-                : "rgba(82, 75, 67, 0.04)";
-              ctx.lineWidth = 0.85;
-            }
-            ctx.stroke();
           }
         }
       }
 
-      // Anclas de dominios (rombos)
-      for (const dom of data.dominios) {
-        const pos = project3D(dom.coordenadas, width, height);
-        const dimmed = activeDomain !== "all" && activeDomain !== dom.id;
+      function renderInspector(projectId: string) {
+        const p = projectMap.get(projectId);
+        if (!p) return;
+        const dom = domainMap.get(p.dominio_principal);
+
+        if (elTitle) elTitle.textContent = p.nombre;
+        if (elCoords) {
+          elCoords.textContent = `(${p.coordenadas.x.toFixed(2)}, ${p.coordenadas.y.toFixed(2)}, ${p.coordenadas.z.toFixed(2)})`;
+        }
+        if (elDomainLabel) {
+          elDomainLabel.textContent = `${dom ? dom.nombre : p.dominio_principal} · ${p.fecha}`;
+        }
+        if (elSummary) {
+          elSummary.textContent = p.resumen_proyecto;
+        }
+        if (elTags) {
+          elTags.innerHTML = p.tecnologias_usadas
+            .slice(0, 6)
+            .map((t) => `<li class="pca-mini-tag">${t}</li>`)
+            .join("");
+        }
+        if (elNeighbors) {
+          elNeighbors.innerHTML = p.vecinos_mas_cercanos
+            .map((n) => {
+              const pct = Math.round(n.similitud * 100);
+              return `<li><button type="button" class="pca-neighbor-btn" data-jump-id="${n.id}"><span>${n.nombre}</span><strong>${pct}%</strong></button></li>`;
+            })
+            .join("");
+          elNeighbors.querySelectorAll("[data-jump-id]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const id = btn.getAttribute("data-jump-id");
+              if (id && projectMap.has(id)) {
+                selectedId = id;
+                renderInspector(id);
+              }
+            });
+          });
+        }
+        if (elLinkWrap) {
+          const repo = p.links_de_interes?.[0];
+          const repoHtml = repo
+            ? `<a href="${repo.url}" target="_blank" rel="noopener noreferrer" class="pca-inspector-link">${repo.label} ↗</a>`
+            : "";
+          const jumpHtml = `<button type="button" class="pca-jump-card-btn" data-jump-card="${p.id}">${data.jumpCardLabel} ↓</button>`;
+          elLinkWrap.innerHTML = `${jumpHtml}${repoHtml}`;
+
+          elLinkWrap
+            .querySelector("[data-jump-card]")
+            ?.addEventListener("click", () => {
+              emitFocusProjectCard({ projectId: p.id });
+            });
+        }
+      }
+
+      function project3D(pt: PcaPoint, width: number, height: number) {
+        const cosY = Math.cos(yaw);
+        const sinY = Math.sin(yaw);
+        const cosP = Math.cos(pitch);
+        const sinP = Math.sin(pitch);
+
+        const x1 = pt.x * cosY - pt.z * sinY;
+        const z1 = pt.x * sinY + pt.z * cosY;
+        const y2 = pt.y * cosP - z1 * sinP;
+        const z2 = pt.y * sinP + z1 * cosP;
+
+        const cameraDist = 3.2;
+        const scale = Math.min(width, height) * 0.42;
+        const perspective = cameraDist / (cameraDist - z2);
+
+        return {
+          sx: width / 2 + x1 * scale * perspective,
+          sy: height / 2 - y2 * scale * perspective,
+          depth: z2,
+          perspective,
+        };
+      }
+
+      let projectedProjects: ProjectedProject[] = [];
+
+      function resizeCanvas() {
+        if (!canvas || !ctx || !canvas.parentElement) return;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(320, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function draw() {
+        if (!canvas || !ctx || !canvas.parentElement) return;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const width = rect.width;
+        const height = rect.height;
+
+        if (autoOrbit && !isDragging && !hoveredId) {
+          targetYaw += 0.0022;
+        }
+        yaw += (targetYaw - yaw) * 0.1;
+        pitch += (targetPitch - pitch) * 0.1;
+
+        ctx.clearRect(0, 0, width, height);
+
+        // Anillo ecuatorial guía sobre verde bosque oscuro
         ctx.save();
-        ctx.globalAlpha = dimmed ? 0.18 : 0.72;
-        ctx.translate(pos.sx, pos.sy);
-        ctx.rotate(Math.PI / 4);
-        ctx.strokeStyle = dom.color;
-        ctx.lineWidth = 1.3;
-        ctx.strokeRect(-4, -4, 8, 8);
+        ctx.strokeStyle = "rgba(140, 224, 181, 0.16)";
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 4]);
+        ctx.beginPath();
+        for (let i = 0; i <= 64; i++) {
+          const a = (i / 64) * Math.PI * 2;
+          const p = project3D(
+            { x: Math.cos(a), y: 0, z: Math.sin(a) },
+            width,
+            height
+          );
+          if (i === 0) ctx.moveTo(p.sx, p.sy);
+          else ctx.lineTo(p.sx, p.sy);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Ejes PC1, PC2, PC3
+        const axes = [
+          {
+            from: { x: -1.05, y: 0, z: 0 },
+            to: { x: 1.05, y: 0, z: 0 },
+            label: "PC1",
+          },
+          {
+            from: { x: 0, y: -1.05, z: 0 },
+            to: { x: 0, y: 1.05, z: 0 },
+            label: "PC2",
+          },
+          {
+            from: { x: 0, y: 0, z: -1.05 },
+            to: { x: 0, y: 0, z: 1.05 },
+            label: "PC3",
+          },
+        ];
+        ctx.strokeStyle = "rgba(140, 224, 181, 0.18)";
+        ctx.fillStyle = "rgba(180, 199, 191, 0.72)";
+        ctx.font = '10px "IBM Plex Mono", monospace';
+        for (const axis of axes) {
+          const a = project3D(axis.from, width, height);
+          const b = project3D(axis.to, width, height);
+          ctx.beginPath();
+          ctx.moveTo(a.sx, a.sy);
+          ctx.lineTo(b.sx, b.sy);
+          ctx.stroke();
+          ctx.fillText(axis.label, b.sx + 4, b.sy + 3);
+        }
         ctx.restore();
 
-        if (!dimmed) {
+        // Proyectar proyectos
+        const projMap = new Map<string, ProjectedProject>();
+        projectedProjects = data.proyectos.map((p) => {
+          const screen = project3D(p.coordenadas, width, height);
+          const dom = domainMap.get(p.dominio_principal);
+          const item: ProjectedProject = {
+            ...p,
+            ...screen,
+            color: dom?.color ?? "#8ce0b5",
+            visible:
+              activeDomain === "all" || p.dominio_principal === activeDomain,
+          };
+          projMap.set(p.id, item);
+          return item;
+        });
+
+        const focusId = hoveredId || selectedId;
+
+        // Aristas de vecinos más cercanos
+        if (showEdges) {
+          for (const p of projectedProjects) {
+            const isFocus = p.id === focusId;
+            for (const nb of p.vecinos_mas_cercanos.slice(0, 2)) {
+              const target = projMap.get(nb.id);
+              if (!target) continue;
+              const bothVisible = p.visible && target.visible;
+              ctx.beginPath();
+              ctx.moveTo(p.sx, p.sy);
+              ctx.lineTo(target.sx, target.sy);
+              if (isFocus || target.id === focusId) {
+                ctx.strokeStyle = "rgba(140, 224, 181, 0.78)";
+                ctx.lineWidth = 1.4;
+              } else {
+                ctx.strokeStyle = bothVisible
+                  ? "rgba(180, 199, 191, 0.16)"
+                  : "rgba(180, 199, 191, 0.04)";
+                ctx.lineWidth = 0.85;
+              }
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Anclas de dominios (rombos)
+        for (const dom of data.dominios) {
+          const pos = project3D(dom.coordenadas, width, height);
+          const dimmed = activeDomain !== "all" && activeDomain !== dom.id;
           ctx.save();
-          ctx.fillStyle = dom.color;
-          ctx.globalAlpha = 0.72;
-          ctx.font = '10px "JetBrains Mono", monospace';
-          ctx.fillText(dom.short, pos.sx + 9, pos.sy + 3);
+          ctx.globalAlpha = dimmed ? 0.16 : 0.82;
+          ctx.translate(pos.sx, pos.sy);
+          ctx.rotate(Math.PI / 4);
+          ctx.strokeStyle = dom.color;
+          ctx.lineWidth = 1.4;
+          ctx.strokeRect(-4, -4, 8, 8);
+          ctx.restore();
+
+          if (!dimmed) {
+            ctx.save();
+            ctx.fillStyle = dom.color;
+            ctx.globalAlpha = 0.85;
+            ctx.font = '10px "IBM Plex Mono", monospace';
+            ctx.fillText(dom.short, pos.sx + 9, pos.sy + 3);
+            ctx.restore();
+          }
+        }
+
+        // Nodos ordenados por profundidad
+        const sorted = [...projectedProjects].sort((a, b) => a.depth - b.depth);
+        for (const p of sorted) {
+          const isFocus = p.id === focusId;
+          const baseRadius = p.destacado ? 6.2 : 4.3;
+          const r =
+            baseRadius * (0.78 + p.perspective * 0.25) + (isFocus ? 2 : 0);
+          const alpha = p.visible
+            ? Math.min(1, Math.max(0.5, 0.7 + p.depth * 0.3))
+            : 0.14;
+
+          ctx.save();
+          ctx.globalAlpha = isFocus ? 1 : alpha;
+
+          if (p.destacado || isFocus) {
+            ctx.beginPath();
+            ctx.arc(p.sx, p.sy, r + 4.2, 0, Math.PI * 2);
+            ctx.strokeStyle = isFocus ? "#8ce0b5" : p.color;
+            ctx.lineWidth = isFocus ? 1.6 : 1;
+            ctx.stroke();
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+          ctx.strokeStyle = "#061a15";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          if (isFocus) {
+            const shortTitle =
+              p.nombre.length > 36 ? p.nombre.slice(0, 35) + "…" : p.nombre;
+            ctx.font = '500 11px "IBM Plex Sans", sans-serif';
+            const tw = ctx.measureText(shortTitle).width;
+            const bx = Math.min(width - tw - 16, Math.max(10, p.sx + 12));
+            const by = Math.max(22, p.sy - 12);
+
+            ctx.fillStyle = "rgba(6, 26, 21, 0.94)";
+            ctx.strokeStyle = "#2fa877";
+            ctx.lineWidth = 1;
+            ctx.fillRect(bx - 6, by - 13, tw + 12, 20);
+            ctx.strokeRect(bx - 6, by - 13, tw + 12, 20);
+
+            ctx.fillStyle = "#eff3ee";
+            ctx.fillText(shortTitle, bx, by);
+          }
           ctx.restore();
         }
+
+        requestAnimationFrame(draw);
       }
 
-      // Ordenar proyectos por profundidad (painter's algorithm)
-      const sorted = [...projectedProjects].sort((a, b) => a.depth - b.depth);
-      for (const p of sorted) {
-        const isFocus = p.id === focusId;
-        const baseRadius = p.destacado ? 6.2 : 4.3;
-        const r = baseRadius * (0.78 + p.perspective * 0.25) + (isFocus ? 2 : 0);
-        const alpha = p.visible ? Math.min(1, Math.max(0.45, 0.65 + p.depth * 0.35)) : 0.14;
+      function findHit(clientX: number, clientY: number) {
+        if (!canvas) return null;
+        const rect = canvas.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        let best: ProjectedProject | null = null;
+        let bestDist = 18;
 
-        ctx.save();
-        ctx.globalAlpha = isFocus ? 1 : alpha;
-
-        // Halo doble para proyectos destacados o enfocados
-        if (p.destacado || isFocus) {
-          ctx.beginPath();
-          ctx.arc(p.sx, p.sy, r + 4.2, 0, Math.PI * 2);
-          ctx.strokeStyle = isFocus ? "#a3482b" : p.color;
-          ctx.lineWidth = isFocus ? 1.5 : 1;
-          ctx.stroke();
+        for (const p of projectedProjects) {
+          if (!p.visible) continue;
+          const d = Math.hypot(p.sx - x, p.sy - y);
+          if (d < bestDist) {
+            bestDist = d;
+            best = p;
+          }
         }
-
-        // Nodo principal
-        ctx.beginPath();
-        ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.fill();
-        ctx.strokeStyle = "#faf7f0";
-        ctx.lineWidth = 1.4;
-        ctx.stroke();
-
-        // Etiqueta flotante para nodo enfocado
-        if (isFocus) {
-          const shortTitle =
-            p.nombre.length > 36 ? p.nombre.slice(0, 35) + "…" : p.nombre;
-          ctx.font = '500 11px "Plus Jakarta Sans", sans-serif';
-          const tw = ctx.measureText(shortTitle).width;
-          const bx = Math.min(width - tw - 16, Math.max(10, p.sx + 12));
-          const by = Math.max(22, p.sy - 12);
-
-          ctx.fillStyle = "rgba(250, 247, 240, 0.94)";
-          ctx.strokeStyle = "#b9ae9a";
-          ctx.lineWidth = 1;
-          ctx.fillRect(bx - 6, by - 13, tw + 12, 20);
-          ctx.strokeRect(bx - 6, by - 13, tw + 12, 20);
-
-          ctx.fillStyle = "#1e1c19";
-          ctx.fillText(shortTitle, bx, by);
-        }
-        ctx.restore();
+        return best;
       }
 
-      requestAnimationFrame(draw);
-    }
-
-    function findHit(clientX, clientY) {
-      const rect = canvas.getBoundingClientRect();
-      const x = clientX - rect.left;
-      const y = clientY - rect.top;
-      let best = null;
-      let bestDist = 18;
-
-      for (const p of projectedProjects) {
-        if (!p.visible) continue;
-        const d = Math.hypot(p.sx - x, p.sy - y);
-        if (d < bestDist) {
-          bestDist = d;
-          best = p;
-        }
-      }
-      return best;
-    }
-
-    canvas.addEventListener("pointerdown", (e) => {
-      isDragging = true;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      canvas.setPointerCapture(e.pointerId);
-    });
-
-    canvas.addEventListener("pointermove", (e) => {
-      if (isDragging) {
-        const dx = e.clientX - lastX;
-        const dy = e.clientY - lastY;
-        targetYaw += dx * 0.008;
-        targetPitch = Math.max(-1.25, Math.min(1.25, targetPitch + dy * 0.008));
+      canvas.addEventListener("pointerdown", (e) => {
+        isDragging = true;
         lastX = e.clientX;
         lastY = e.clientY;
-        return;
-      }
-      const hit = findHit(e.clientX, e.clientY);
-      hoveredId = hit ? hit.id : null;
-      canvas.style.cursor = hit ? "pointer" : "grab";
-    });
-
-    canvas.addEventListener("pointerup", (e) => {
-      const hit = findHit(e.clientX, e.clientY);
-      if (hit && Math.hypot(e.clientX - lastX, e.clientY - lastY) < 4) {
-        selectedId = hit.id;
-        renderInspector(hit.id);
-      }
-      isDragging = false;
-    });
-
-    canvas.addEventListener("pointerleave", () => {
-      hoveredId = null;
-      isDragging = false;
-    });
-
-    // Filtros por dominio
-    document.querySelectorAll("[data-pca-domain]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeDomain = btn.getAttribute("data-pca-domain") || "all";
-        document
-          .querySelectorAll("[data-pca-domain]")
-          .forEach((b) => b.classList.remove("is-active"));
-        btn.classList.add("is-active");
-      });
-    });
-
-    // Toggle de conexiones
-    const edgeBtn = document.querySelector("[data-pca-toggle-edges]");
-    edgeBtn?.addEventListener("click", () => {
-      showEdges = !showEdges;
-      edgeBtn.classList.toggle("is-active", showEdges);
-    });
-
-    // Botón centrar
-    document
-      .querySelector("[data-pca-reset]")
-      ?.addEventListener("click", () => {
-        targetYaw = 0.58;
-        targetPitch = 0.34;
-        autoOrbit = !reducedMotion;
+        canvas.setPointerCapture(e.pointerId);
       });
 
-    resizeCanvas();
-    window.addEventListener("resize", resizeCanvas);
-    if (selectedId) renderInspector(selectedId);
-    requestAnimationFrame(draw);
-  })();
+      canvas.addEventListener("pointermove", (e) => {
+        if (isDragging) {
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          targetYaw += dx * 0.008;
+          targetPitch = Math.max(
+            -1.25,
+            Math.min(1.25, targetPitch + dy * 0.008)
+          );
+          lastX = e.clientX;
+          lastY = e.clientY;
+          return;
+        }
+        const hit = findHit(e.clientX, e.clientY);
+        hoveredId = hit ? hit.id : null;
+        canvas.style.cursor = hit ? "pointer" : "grab";
+      });
+
+      canvas.addEventListener("pointerup", (e) => {
+        const hit = findHit(e.clientX, e.clientY);
+        if (hit && Math.hypot(e.clientX - lastX, e.clientY - lastY) < 4) {
+          selectedId = hit.id;
+          renderInspector(hit.id);
+        }
+        isDragging = false;
+      });
+
+      canvas.addEventListener("pointerleave", () => {
+        hoveredId = null;
+        isDragging = false;
+      });
+
+      for (const btn of domainButtons) {
+        btn.addEventListener("click", () => {
+          const domainId = btn.getAttribute("data-pca-domain") || "all";
+          setActiveDomainUI(domainId);
+          emitFilterDomain({ domainId, source: "pca" });
+        });
+      }
+
+      const edgeBtn = document.querySelector("[data-pca-toggle-edges]");
+      edgeBtn?.addEventListener("click", () => {
+        showEdges = !showEdges;
+        edgeBtn.classList.toggle("is-active", showEdges);
+      });
+
+      document
+        .querySelector("[data-pca-reset]")
+        ?.addEventListener("click", () => {
+          targetYaw = 0.58;
+          targetPitch = 0.34;
+          autoOrbit = !reducedMotion;
+        });
+
+      // Escuchar eventos desde Dominios o Proyectos
+      window.addEventListener(EXPLORER_EVENTS.FILTER_DOMAIN, (event) => {
+        const detail = (event as CustomEvent<FilterDomainDetail>).detail;
+        if (!detail || detail.source === "pca") return;
+        setActiveDomainUI(detail.domainId);
+      });
+
+      window.addEventListener(EXPLORER_EVENTS.FOCUS_PCA_NODE, (event) => {
+        const detail = (event as CustomEvent<FocusProjectDetail>).detail;
+        if (!detail?.projectId) return;
+        const proj = projectMap.get(detail.projectId);
+        if (!proj) return;
+
+        if (activeDomain !== "all" && proj.dominio_principal !== activeDomain) {
+          setActiveDomainUI("all");
+          emitFilterDomain({ domainId: "all", source: "pca" });
+        }
+
+        selectedId = proj.id;
+        renderInspector(proj.id);
+        autoOrbit = false;
+        targetYaw = Math.atan2(proj.coordenadas.x, proj.coordenadas.z || 0.001);
+        targetPitch = Math.max(
+          -0.9,
+          Math.min(0.9, proj.coordenadas.y * 0.65)
+        );
+      });
+
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+      if (selectedId) renderInspector(selectedId);
+      requestAnimationFrame(draw);
+    }
+  }
 </script>
 
 <style>
+  #mapa-3d {
+    scroll-margin-top: 4.5rem;
+  }
+
   .pca-shell {
     display: flex;
     flex-direction: column;
@@ -624,31 +767,31 @@ const serializedPayload = JSON.stringify({
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    padding: 0.35rem 0.7rem;
+    padding: 0.38rem 0.72rem;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-subtle);
-    background-color: var(--surface-paper);
+    background-color: var(--surface-card);
     color: var(--ink-secondary);
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     cursor: pointer;
     transition:
-      border-color 0.18s ease,
-      background-color 0.18s ease,
-      color 0.18s ease;
+      border-color 0.16s var(--ease-swiss),
+      background-color 0.16s var(--ease-swiss),
+      color 0.16s var(--ease-swiss);
   }
 
   .pca-chip:hover,
   .pca-control-btn:hover {
-    border-color: var(--border-strong);
+    border-color: var(--accent);
     color: var(--ink-primary);
   }
 
   .pca-chip.is-active,
   .pca-control-btn.is-active {
-    background-color: var(--ink-primary);
-    border-color: var(--ink-primary);
-    color: var(--surface-paper);
+    background-color: var(--surface-solid);
+    border-color: var(--accent);
+    color: var(--ink-on-solid);
   }
 
   .pca-chip__dot {
@@ -661,7 +804,7 @@ const serializedPayload = JSON.stringify({
   .pca-stage-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr);
-    gap: var(--space-5);
+    gap: var(--space-4);
     align-items: stretch;
   }
 
@@ -686,12 +829,7 @@ const serializedPayload = JSON.stringify({
     height: 410px;
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-sm);
-    background:
-      radial-gradient(
-        circle at 50% 50%,
-        rgba(250, 247, 240, 0.9),
-        rgba(233, 227, 214, 0.55)
-      );
+    background-color: #04120f;
     overflow: hidden;
   }
 
@@ -726,14 +864,14 @@ const serializedPayload = JSON.stringify({
   }
 
   .pca-legend__dot--featured {
-    background-color: var(--accent-terracotta);
-    box-shadow: 0 0 0 2px var(--surface-paper), 0 0 0 3px var(--accent-terracotta);
+    background-color: var(--accent-bright);
+    box-shadow: 0 0 0 2px var(--surface-card), 0 0 0 3px var(--accent-bright);
   }
 
   .pca-legend__diamond {
     width: 8px;
     height: 8px;
-    border: 1.5px solid var(--accent-mineral);
+    border: 1.5px solid var(--accent);
     transform: rotate(45deg);
   }
 
@@ -757,7 +895,7 @@ const serializedPayload = JSON.stringify({
   .pca-inspector__domain {
     font-family: var(--font-mono);
     font-size: var(--text-xs);
-    color: var(--accent-mineral);
+    color: var(--accent-bright);
   }
 
   .pca-inspector__summary {
@@ -794,7 +932,7 @@ const serializedPayload = JSON.stringify({
   .pca-inspector__tags :global(.pca-mini-tag) {
     padding: 0.16rem 0.45rem;
     border-radius: var(--radius-sm);
-    background-color: var(--surface-tinted);
+    background-color: var(--surface-elevated);
     border: 1px solid var(--border-subtle);
     font-family: var(--font-mono);
     font-size: 0.72rem;
@@ -813,41 +951,68 @@ const serializedPayload = JSON.stringify({
     justify-content: space-between;
     align-items: baseline;
     gap: var(--space-3);
-    padding: 0.4rem 0.55rem;
+    padding: 0.42rem 0.58rem;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-subtle);
-    background-color: var(--surface-canvas);
+    background-color: var(--surface-bg);
     color: var(--ink-primary);
     font-family: var(--font-sans);
     font-size: var(--text-xs);
     text-align: left;
     cursor: pointer;
-    transition: border-color 0.16s ease, background-color 0.16s ease;
+    transition:
+      border-color 0.16s var(--ease-swiss),
+      background-color 0.16s var(--ease-swiss);
   }
 
   .pca-inspector__neighbors :global(.pca-neighbor-btn:hover) {
-    border-color: var(--accent-terracotta);
-    background-color: var(--surface-paper);
+    border-color: var(--accent);
+    background-color: var(--surface-elevated);
   }
 
   .pca-inspector__neighbors :global(.pca-neighbor-btn strong) {
     font-family: var(--font-mono);
-    color: var(--accent-terracotta);
+    color: var(--accent-bright);
     flex-shrink: 0;
   }
 
   .pca-inspector__footer {
     margin-top: auto;
-    padding-top: var(--space-2);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .pca-inspector__footer :global(.pca-jump-card-btn) {
+    padding: 0.35rem 0.7rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--accent);
+    background-color: var(--accent-soft);
+    color: var(--accent-bright);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color 0.16s var(--ease-swiss),
+      color 0.16s var(--ease-swiss);
+  }
+
+  .pca-inspector__footer :global(.pca-jump-card-btn:hover) {
+    background-color: var(--accent);
+    color: var(--accent-ink);
   }
 
   .pca-inspector__footer :global(.pca-inspector-link) {
     font-family: var(--font-mono);
     font-size: var(--text-xs);
-    color: var(--accent-terracotta);
+    color: var(--accent-bright);
     text-decoration: none;
-    border-bottom: 1px solid
-      color-mix(in srgb, var(--accent-terracotta) 40%, transparent);
+    border-bottom: 1px solid var(--accent-border);
     padding-bottom: 2px;
   }
 

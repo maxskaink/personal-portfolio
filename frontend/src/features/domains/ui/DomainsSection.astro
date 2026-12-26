@@ -16,16 +16,16 @@ const copy =
     ? {
         title: "Dominios técnicos",
         description:
-          "Áreas principales en las que diseño, construyo e investigo sistemas de software.",
+          "Áreas principales en las que diseño, construyo e investigo sistemas de software. Selecciona un dominio para filtrarlo en el mapa 3D y los proyectos.",
       }
     : {
         title: "Technical domains",
         description:
-          "Core areas where I design, build, and research software systems.",
+          "Core areas where I design, build, and research software systems. Pick any domain to filter it in the 3D map and project catalog.",
       };
 ---
 
-<section id="dominios" class="section">
+<section id="dominios" class="section" data-surface="light">
   <div class="container">
     <SectionHeader
       index="01"
@@ -43,10 +43,31 @@ const copy =
   </div>
 </section>
 
+<script>
+  import { emitFilterDomain } from "@shared/events/explorerSync";
+
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-domain-explore]")
+    .forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const domainId = btn.getAttribute("data-domain-explore");
+        if (!domainId) return;
+        emitFilterDomain({
+          domainId,
+          source: "domains",
+          scrollTo: "mapa-3d",
+        });
+        document
+          .getElementById("mapa-3d")
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+</script>
+
 <style>
   .domains-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
-    gap: var(--space-5);
+    grid-template-columns: repeat(auto-fit, minmax(19.5rem, 1fr));
+    gap: var(--space-4);
   }
 </style>

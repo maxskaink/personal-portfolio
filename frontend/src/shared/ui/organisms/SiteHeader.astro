@@ -24,10 +24,10 @@ const {
 } = Astro.props;
 ---
 
-<header class="org-header">
+<header class="org-header" data-surface="dark">
   <div class="container org-header__inner">
     <a href="#inicio" class="org-header__brand">
-      <BrandMark size={30} />
+      <BrandMark size={28} />
       <span class="org-header__name">{brand}</span>
     </a>
 
@@ -46,11 +46,18 @@ const {
         </ul>
       </nav>
 
-      <div class="org-header__lang" role="group" aria-label={langSwitcherAriaLabel}>
+      <div
+        class="org-header__lang"
+        role="group"
+        aria-label={langSwitcherAriaLabel}
+      >
         <a
           href="/"
           hreflang="en"
-          class:list={["org-header__lang-link", { "is-active": locale === "en" }]}
+          class:list={[
+            "org-header__lang-link",
+            { "is-active": locale === "en" },
+          ]}
           aria-current={locale === "en" ? "page" : undefined}
         >
           EN
@@ -59,7 +66,10 @@ const {
         <a
           href="/es/"
           hreflang="es"
-          class:list={["org-header__lang-link", { "is-active": locale === "es" }]}
+          class:list={[
+            "org-header__lang-link",
+            { "is-active": locale === "es" },
+          ]}
           aria-current={locale === "es" ? "page" : undefined}
         >
           ES
@@ -73,9 +83,9 @@ const {
   .org-header {
     position: sticky;
     top: 0;
-    z-index: 20;
-    background-color: color-mix(in srgb, var(--surface-canvas) 90%, transparent);
-    backdrop-filter: blur(8px);
+    z-index: 30;
+    background-color: rgba(6, 26, 21, 0.92);
+    backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border-subtle);
   }
 
@@ -95,13 +105,14 @@ const {
     gap: var(--space-3);
     text-decoration: none;
     font-family: var(--font-display);
-    font-size: var(--text-lg);
-    font-weight: 500;
+    font-size: var(--text-base);
+    font-weight: 600;
     letter-spacing: -0.01em;
+    color: var(--ink-primary);
   }
 
   .org-header__brand:hover :global(.atom-brand-mark) {
-    transform: rotate(-8deg);
+    transform: translateY(-1px);
   }
 
   .org-header__right {
@@ -125,8 +136,8 @@ const {
     color: var(--ink-secondary);
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    padding-bottom: 3px;
-    transition: color 0.18s ease;
+    padding-bottom: 4px;
+    transition: color 0.16s var(--ease-swiss);
   }
 
   .org-header__link::after {
@@ -135,11 +146,11 @@ const {
     left: 0;
     right: 0;
     bottom: 0;
-    height: 1px;
-    background-color: var(--accent-terracotta);
+    height: 1.5px;
+    background-color: var(--accent-bright);
     transform: scaleX(0);
     transform-origin: left center;
-    transition: transform 0.24s var(--ease-paper);
+    transition: transform 0.22s var(--ease-swiss);
   }
 
   .org-header__link:hover {
@@ -155,9 +166,9 @@ const {
     align-items: center;
     gap: 0.35rem;
     padding: 0.22rem 0.55rem;
-    border: 1px solid var(--border-subtle);
+    border: 1px solid var(--border-strong);
     border-radius: var(--radius-sm);
-    background-color: var(--surface-paper);
+    background-color: var(--surface-card);
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     letter-spacing: 0.06em;
@@ -166,7 +177,7 @@ const {
   .org-header__lang-link {
     text-decoration: none;
     color: var(--ink-muted);
-    transition: color 0.18s ease;
+    transition: color 0.16s ease;
   }
 
   .org-header__lang-link:hover {
@@ -174,8 +185,8 @@ const {
   }
 
   .org-header__lang-link.is-active {
-    color: var(--accent-terracotta);
-    font-weight: 500;
+    color: var(--accent-bright);
+    font-weight: 600;
   }
 
   .org-header__lang-sep {

@@ -6,12 +6,12 @@ export interface Props {
   note?: string;
 }
 
-const { author, note = "Engineering Notebook · Astro · Mineral Paper" } =
+const { author, note = "Systems Engineering · Astro · Static-First" } =
   Astro.props;
 const year = new Date().getFullYear();
 ---
 
-<footer class="org-footer">
+<footer class="org-footer" data-surface="dark">
   <div class="container org-footer__inner">
     <div class="org-footer__brand">
       <BrandMark size={22} />
@@ -25,7 +25,8 @@ const year = new Date().getFullYear();
   .org-footer {
     border-top: 1px solid var(--border-subtle);
     padding-block: var(--space-6);
-    background-color: var(--surface-tinted);
+    background-color: var(--surface-bg);
+    color: var(--ink-muted);
   }
 
   .org-footer__inner {
@@ -43,5 +44,6 @@ const year = new Date().getFullYear();
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
+    color: var(--ink-secondary);
   }
 </style>

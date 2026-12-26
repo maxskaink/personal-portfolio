@@ -1,6 +1,8 @@
 ---
+export type TagTone = "neutral" | "accent" | "solid";
+
 export interface Props {
-  tone?: "neutral" | "mineral" | "terracotta";
+  tone?: TagTone;
 }
 
 const { tone = "neutral" } = Astro.props;
@@ -14,30 +16,30 @@ const { tone = "neutral" } = Astro.props;
   .atom-tag {
     display: inline-flex;
     align-items: center;
-    padding: 0.2rem 0.55rem;
+    padding: 0.18rem 0.52rem;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-subtle);
     font-family: var(--font-mono);
     font-size: var(--text-xs);
-    line-height: 1.3;
+    line-height: 1.35;
     letter-spacing: 0.01em;
     white-space: nowrap;
   }
 
   .atom-tag--neutral {
-    background-color: var(--surface-tinted);
+    background-color: var(--surface-elevated);
     color: var(--ink-secondary);
   }
 
-  .atom-tag--mineral {
-    background-color: var(--accent-mineral-soft);
-    border-color: color-mix(in srgb, var(--accent-mineral) 25%, transparent);
-    color: var(--accent-mineral);
+  .atom-tag--accent {
+    background-color: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent-bright);
   }
 
-  .atom-tag--terracotta {
-    background-color: var(--accent-terracotta-soft);
-    border-color: color-mix(in srgb, var(--accent-terracotta) 25%, transparent);
-    color: var(--accent-terracotta);
+  .atom-tag--solid {
+    background-color: var(--surface-solid);
+    border-color: var(--surface-solid);
+    color: var(--ink-on-solid);
   }
 </style>
