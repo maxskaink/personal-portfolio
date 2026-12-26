@@ -1,0 +1,31 @@
+---
+import BaseLayout from "@shared/layouts/BaseLayout.astro";
+import { SITE_CHROME_COPY } from "@shared/i18n/routing";
+import { getProfileOverview } from "@features/profile/data/profile.repository";
+import HeroProfile from "@features/profile/ui/HeroProfile.astro";
+import ContactSection from "@features/profile/ui/ContactSection.astro";
+import DomainsSection from "@features/domains/ui/DomainsSection.astro";
+import ProjectsSection from "@features/projects/ui/ProjectsSection.astro";
+import PcaExplorerSection from "@features/pca-explorer/ui/PcaExplorerSection.astro";
+import CredentialsSection from "@features/credentials/ui/CredentialsSection.astro";
+
+const locale = "es" as const;
+const { perfil } = getProfileOverview(locale);
+const chrome = SITE_CHROME_COPY[locale];
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${perfil.nombre} — ${chrome.titleSuffix}`}
+  description={perfil.resumen_general}
+  brand="M. Calambas"
+  author={perfil.nombre}
+  navItems={chrome.navItems}
+>
+  <HeroProfile locale={locale} />
+  <DomainsSection locale={locale} />
+  <ProjectsSection locale={locale} />
+  <PcaExplorerSection locale={locale} />
+  <CredentialsSection locale={locale} />
+  <ContactSection locale={locale} />
+</BaseLayout>

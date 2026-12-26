@@ -1,4 +1,8 @@
 export type TipoAutoria =
+  | "personal"
+  | "team"
+  | "external_collaboration"
+  | "research"
   | "propio"
   | "grupal"
   | "colaboracion_externa"

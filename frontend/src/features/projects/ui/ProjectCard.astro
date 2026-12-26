@@ -4,25 +4,45 @@ import ActionLink from "@shared/ui/atoms/ActionLink.astro";
 import Tag from "@shared/ui/atoms/Tag.astro";
 import CardFrame from "@shared/ui/molecules/CardFrame.astro";
 import TagList from "@shared/ui/molecules/TagList.astro";
+import { DEFAULT_LOCALE, type Locale } from "@shared/i18n/types";
 import type { Proyecto } from "../types";
 
 export interface Props {
   project: Proyecto;
   lead?: boolean;
   index?: number;
+  locale?: Locale;
 }
 
-const { project, lead = false, index = 0 } = Astro.props;
+const { project, lead = false, index = 0, locale = DEFAULT_LOCALE } =
+  Astro.props;
 
-const AUTHORSHIP_LABELS: Record<string, string> = {
-  propio: "Propio",
-  grupal: "Grupal",
-  colaboracion_externa: "Colaboración",
-  investigacion: "Investigación",
+const AUTHORSHIP_LABELS: Record<Locale, Record<string, string>> = {
+  en: {
+    personal: "Personal",
+    team: "Team",
+    external_collaboration: "Collaboration",
+    research: "Research",
+    propio: "Personal",
+    grupal: "Team",
+    colaboracion_externa: "Collaboration",
+    investigacion: "Research",
+  },
+  es: {
+    propio: "Propio",
+    grupal: "Grupal",
+    colaboracion_externa: "Colaboración",
+    investigacion: "Investigación",
+    personal: "Propio",
+    team: "Grupal",
+    external_collaboration: "Colaboración",
+    research: "Investigación",
+  },
 };
 
 const authorshipLabel =
-  AUTHORSHIP_LABELS[project.tipo_autoria] ?? project.tipo_autoria;
+  AUTHORSHIP_LABELS[locale][project.tipo_autoria] ?? project.tipo_autoria;
+const metricLabel = locale === "es" ? "Logro" : "Highlight";
 const highlightMetric = project.metricas_o_logros?.[0];
 ---
 
@@ -53,7 +73,7 @@ const highlightMetric = project.metricas_o_logros?.[0];
     {
       highlightMetric && (
         <p class="project-card__metric">
-          <span class="project-card__metric-label">Logro</span>
+          <span class="project-card__metric-label">{metricLabel}</span>
           <span>{highlightMetric}</span>
         </p>
       )

@@ -1,7 +1,17 @@
-import perfilData from "@data/perfil_tecnico.json";
+import perfilEn from "@data/perfil_tecnico.en.json";
+import perfilEs from "@data/perfil_tecnico.es.json";
+import { DEFAULT_LOCALE, type Locale } from "@shared/i18n/types";
 import type { CredentialsSummary } from "../types";
 
-export function getCredentialsSummary(): CredentialsSummary {
+const PERFIL_BY_LOCALE = {
+  en: perfilEn,
+  es: perfilEs,
+} as const;
+
+export function getCredentialsSummary(
+  locale: Locale = DEFAULT_LOCALE
+): CredentialsSummary {
+  const perfilData = PERFIL_BY_LOCALE[locale];
   const { formacion_actual, idiomas } = perfilData.perfil_personal;
 
   return {

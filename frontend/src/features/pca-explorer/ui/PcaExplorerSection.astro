@@ -3,27 +3,97 @@ import Heading from "@shared/ui/atoms/Heading.astro";
 import Tag from "@shared/ui/atoms/Tag.astro";
 import CardFrame from "@shared/ui/molecules/CardFrame.astro";
 import SectionHeader from "@shared/ui/molecules/SectionHeader.astro";
+import { DEFAULT_LOCALE, type Locale } from "@shared/i18n/types";
 import { getPcaExplorerDataset } from "../data/pca.repository";
 
-const dataset = getPcaExplorerDataset();
+export interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const dataset = getPcaExplorerDataset(locale);
 const totalVariancePct = (dataset.modelo.varianza_explicada.total * 100).toFixed(
   1
 );
 
-const DOMAIN_PALETTE: Record<string, { color: string; short: string }> = {
-  "ia-sistemas-llm": { color: "#a3482b", short: "IA / LLMs" },
-  "backend-microservicios-eda": { color: "#33524b", short: "Backend & EDA" },
-  "desarrollo-fullstack": { color: "#3d4f66", short: "Full-Stack" },
-  "cloud-devops-infraestructura": { color: "#9c722a", short: "Cloud & DevOps" },
-  "sistemas-iot-bajo-nivel": { color: "#6d465b", short: "IoT & Bajo Nivel" },
-  "ingenieria-software-requisitos-qa": { color: "#5f6b3c", short: "Ing. Software & QA" },
+const DOMAIN_PALETTE: Record<
+  string,
+  { color: string; short: Record<Locale, string> }
+> = {
+  "ia-sistemas-llm": {
+    color: "#a3482b",
+    short: { en: "AI / LLMs", es: "IA / LLMs" },
+  },
+  "backend-microservicios-eda": {
+    color: "#33524b",
+    short: { en: "Backend & EDA", es: "Backend & EDA" },
+  },
+  "desarrollo-fullstack": {
+    color: "#3d4f66",
+    short: { en: "Full-Stack", es: "Full-Stack" },
+  },
+  "cloud-devops-infraestructura": {
+    color: "#9c722a",
+    short: { en: "Cloud & DevOps", es: "Cloud & DevOps" },
+  },
+  "sistemas-iot-bajo-nivel": {
+    color: "#6d465b",
+    short: { en: "IoT & Low-Level", es: "IoT & Bajo Nivel" },
+  },
+  "ingenieria-software-requisitos-qa": {
+    color: "#5f6b3c",
+    short: { en: "Software Eng. & QA", es: "Ing. Software & QA" },
+  },
 };
+
+const copy =
+  locale === "es"
+    ? {
+        title: "Constelación semántica de proyectos (PCA 3D)",
+        description:
+          "Proyección interactiva en 3D de proyectos y dominios técnicos a partir de embeddings multilingües (384D → 3D). Arrastra para rotar el espacio, filtra por dominio o selecciona un nodo para inspeccionar sus vecinos semánticos.",
+        filterAriaLabel: "Filtrar por dominio",
+        allLabel: `Todos (${dataset.totalProyectos})`,
+        edgesLabel: "Conexiones",
+        resetLabel: "Centrar",
+        canvasMetaLeft: `ESPACIO PCA · ${totalVariancePct}% VARIANZA (3D)`,
+        canvasMetaRight: "ARRASTRA PARA ROTAR · CLICK EN NODO",
+        canvasAriaLabel:
+          "Visualización 3D interactiva de proyectos embebidos mediante PCA",
+        legendFeatured: "Proyecto destacado",
+        legendOther: "Proyecto complementario",
+        legendAnchor: "Ancla de dominio",
+        inspectorBadge: "Inspector de nodo",
+        inspectorPlaceholder: "Selecciona un proyecto",
+        stackLabel: "Stack principal",
+        neighborsLabel: "Vecinos más cercanos (coseno)",
+      }
+    : {
+        title: "Semantic project constellation (3D PCA)",
+        description:
+          "Interactive 3D projection of projects and technical domains built from multilingual embeddings (384D → 3D). Drag to orbit the space, filter by domain, or click a node to inspect its semantic neighbors.",
+        filterAriaLabel: "Filter by domain",
+        allLabel: `All (${dataset.totalProyectos})`,
+        edgesLabel: "Connections",
+        resetLabel: "Reset view",
+        canvasMetaLeft: `PCA SPACE · ${totalVariancePct}% VARIANCE (3D)`,
+        canvasMetaRight: "DRAG TO ROTATE · CLICK NODE",
+        canvasAriaLabel:
+          "Interactive 3D visualization of projects embedded via PCA",
+        legendFeatured: "Featured project",
+        legendOther: "Additional project",
+        legendAnchor: "Domain anchor",
+        inspectorBadge: "Node inspector",
+        inspectorPlaceholder: "Select a project",
+        stackLabel: "Core stack",
+        neighborsLabel: "Nearest neighbors (cosine)",
+      };
 
 const serializedPayload = JSON.stringify({
   dominios: dataset.dominios.map((d) => ({
     ...d,
     color: DOMAIN_PALETTE[d.id]?.color ?? "#524b43",
-    short: DOMAIN_PALETTE[d.id]?.short ?? d.nombre,
+    short: DOMAIN_PALETTE[d.id]?.short[locale] ?? d.nombre,
   })),
   proyectos: dataset.proyectos,
 });
@@ -33,27 +103,26 @@ const serializedPayload = JSON.stringify({
   <div class="container">
     <SectionHeader
       index="03"
-      title="Constelación semántica de proyectos (PCA 3D)"
-      description="Proyección interactiva en 3D de tus proyectos y dominios técnicos a partir de embeddings multilingües (384D → 3D). Arrastra para rotar el espacio, filtra por dominio o selecciona un nodo para inspeccionar sus vecinos semánticos."
+      title={copy.title}
+      description={copy.description}
     />
 
     <div class="pca-shell" data-reveal>
       <!-- Controles superiores -->
       <div class="pca-toolbar">
-        <div class="pca-filters" role="group" aria-label="Filtrar por dominio">
+        <div class="pca-filters" role="group" aria-label={copy.filterAriaLabel}>
           <button
             type="button"
             class="pca-chip is-active"
             data-pca-domain="all"
           >
-            Todos ({dataset.totalProyectos})
+            {copy.allLabel}
           </button>
           {
             dataset.dominios.map((dom) => {
-              const meta = DOMAIN_PALETTE[dom.id] ?? {
-                color: "#524b43",
-                short: dom.nombre,
-              };
+              const palette = DOMAIN_PALETTE[dom.id];
+              const color = palette?.color ?? "#524b43";
+              const short = palette?.short[locale] ?? dom.nombre;
               return (
                 <button
                   type="button"
@@ -62,9 +131,9 @@ const serializedPayload = JSON.stringify({
                 >
                   <span
                     class="pca-chip__dot"
-                    style={`background-color: ${meta.color}`}
+                    style={`background-color: ${color}`}
                   />
-                  {meta.short}
+                  {short}
                 </button>
               );
             })
@@ -77,10 +146,10 @@ const serializedPayload = JSON.stringify({
             class="pca-control-btn is-active"
             data-pca-toggle-edges
           >
-            Conexiones
+            {copy.edgesLabel}
           </button>
           <button type="button" class="pca-control-btn" data-pca-reset>
-            Centrar
+            {copy.resetLabel}
           </button>
         </div>
       </div>
@@ -89,55 +158,55 @@ const serializedPayload = JSON.stringify({
       <div class="pca-stage-grid">
         <CardFrame padded="md" interactive={false} class="pca-canvas-card">
           <div class="pca-canvas-meta">
-            <span>ESPACIO PCA · {totalVariancePct}% VARIANZA (3D)</span>
-            <span>ARRASTRA PARA ROTAR · CLICK EN NODO</span>
+            <span>{copy.canvasMetaLeft}</span>
+            <span>{copy.canvasMetaRight}</span>
           </div>
 
           <div class="pca-canvas-wrap">
             <canvas
               id="pca-constellation-canvas"
-              aria-label="Visualización 3D interactiva de proyectos embebidos mediante PCA"
+              aria-label={copy.canvasAriaLabel}
             ></canvas>
           </div>
 
           <div class="pca-legend">
             <span class="pca-legend__item">
               <span class="pca-legend__dot pca-legend__dot--featured"></span>
-              Proyecto destacado
+              {copy.legendFeatured}
             </span>
             <span class="pca-legend__item">
               <span class="pca-legend__dot"></span>
-              Proyecto complementario
+              {copy.legendOther}
             </span>
             <span class="pca-legend__item">
               <span class="pca-legend__diamond"></span>
-              Ancla de dominio
+              {copy.legendAnchor}
             </span>
           </div>
         </CardFrame>
 
         <CardFrame padded="md" interactive={false} class="pca-inspector">
           <div class="pca-inspector__eyebrow">
-            <Tag tone="terracotta" >Inspector de nodo</Tag>
+            <Tag tone="terracotta">{copy.inspectorBadge}</Tag>
             <span class="pca-inspector__coords" data-pca-coords>
               (0.00, 0.00, 0.00)
             </span>
           </div>
 
           <Heading as="h3" size="sm" class="pca-inspector__title">
-            <span data-pca-title>Selecciona un proyecto</span>
+            <span data-pca-title>{copy.inspectorPlaceholder}</span>
           </Heading>
 
           <p class="pca-inspector__domain" data-pca-domain-label></p>
           <p class="pca-inspector__summary" data-pca-summary></p>
 
           <div class="pca-inspector__block">
-            <span class="pca-inspector__label">Stack principal</span>
+            <span class="pca-inspector__label">{copy.stackLabel}</span>
             <ul class="pca-inspector__tags" data-pca-tags></ul>
           </div>
 
           <div class="pca-inspector__block">
-            <span class="pca-inspector__label">Vecinos más cercanos (coseno)</span>
+            <span class="pca-inspector__label">{copy.neighborsLabel}</span>
             <ul class="pca-inspector__neighbors" data-pca-neighbors></ul>
           </div>
 

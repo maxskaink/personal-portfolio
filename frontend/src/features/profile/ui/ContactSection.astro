@@ -2,38 +2,63 @@
 import ActionLink from "@shared/ui/atoms/ActionLink.astro";
 import CardFrame from "@shared/ui/molecules/CardFrame.astro";
 import SectionHeader from "@shared/ui/molecules/SectionHeader.astro";
+import { DEFAULT_LOCALE, type Locale } from "@shared/i18n/types";
 import { getProfileOverview } from "../data/profile.repository";
 
-const { perfil } = getProfileOverview();
+export interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const { perfil } = getProfileOverview(locale);
 const { contacto } = perfil;
+
+const copy =
+  locale === "es"
+    ? {
+        title: "Contacto",
+        description:
+          "Abierto a conversaciones sobre arquitectura backend, sistemas LLM aplicados, desarrollo full-stack e investigación.",
+        personalEmail: "Correo personal",
+        institutionalEmail: "Correo institucional",
+        profiles: "Perfiles",
+      }
+    : {
+        title: "Contact",
+        description:
+          "Open to conversations about backend architecture, applied LLM systems, full-stack engineering, and research.",
+        personalEmail: "Personal email",
+        institutionalEmail: "Institutional email",
+        profiles: "Profiles",
+      };
 ---
 
 <section id="contacto" class="section">
   <div class="container">
     <SectionHeader
       index="05"
-      title="Contacto"
-      description="Abierto a conversaciones sobre arquitectura backend, sistemas LLM aplicados, desarrollo full-stack e investigación."
+      title={copy.title}
+      description={copy.description}
     />
 
     <CardFrame padded="lg" class="contact-card">
       <div class="contact-grid">
         <div class="contact-item">
-          <span class="contact-item__label">Correo personal</span>
+          <span class="contact-item__label">{copy.personalEmail}</span>
           <ActionLink href={`mailto:${contacto.email_personal}`}>
             {contacto.email_personal}
           </ActionLink>
         </div>
 
         <div class="contact-item">
-          <span class="contact-item__label">Correo institucional</span>
+          <span class="contact-item__label">{copy.institutionalEmail}</span>
           <ActionLink href={`mailto:${contacto.email_institucional}`}>
             {contacto.email_institucional}
           </ActionLink>
         </div>
 
         <div class="contact-item">
-          <span class="contact-item__label">Perfiles</span>
+          <span class="contact-item__label">{copy.profiles}</span>
           <div class="contact-item__links">
             <ActionLink href={contacto.github} external>GitHub</ActionLink>
             <ActionLink href={contacto.linkedin} external>LinkedIn</ActionLink>

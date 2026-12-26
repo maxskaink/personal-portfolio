@@ -3,9 +3,30 @@ import Heading from "@shared/ui/atoms/Heading.astro";
 import ActionLink from "@shared/ui/atoms/ActionLink.astro";
 import Tag from "@shared/ui/atoms/Tag.astro";
 import CardFrame from "@shared/ui/molecules/CardFrame.astro";
+import { DEFAULT_LOCALE, type Locale } from "@shared/i18n/types";
 import { getProfileOverview } from "../data/profile.repository";
 
-const { perfil, capacidades } = getProfileOverview();
+export interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const { perfil, capacidades } = getProfileOverview(locale);
+
+const copy =
+  locale === "es"
+    ? {
+        ctaMap: "Explorar mapa PCA 3D",
+        ctaProjects: "Ver proyectos",
+        asideLabel: "Notas de taller · Enfoque",
+        gpaLabel: "Promedio",
+      }
+    : {
+        ctaMap: "Explore 3D PCA map",
+        ctaProjects: "View projects",
+        asideLabel: "Workshop notes · Focus",
+        gpaLabel: "GPA",
+      };
 ---
 
 <section id="inicio" class="section hero">
@@ -27,10 +48,10 @@ const { perfil, capacidades } = getProfileOverview();
 
       <div class="hero__actions">
         <ActionLink href="#mapa-3d" variant="button">
-          Explorar mapa PCA 3D
+          {copy.ctaMap}
         </ActionLink>
         <ActionLink href="#proyectos" variant="ghost">
-          Ver proyectos
+          {copy.ctaProjects}
         </ActionLink>
         <ActionLink href={perfil.contacto.github} variant="ghost" external>
           GitHub
@@ -41,7 +62,7 @@ const { perfil, capacidades } = getProfileOverview();
     <div data-reveal style="--reveal-delay: 110ms">
       <CardFrame padded="lg" class="hero__aside">
         <div class="hero__aside-head">
-          <p class="hero__aside-label">Notas de taller · Enfoque</p>
+          <p class="hero__aside-label">{copy.asideLabel}</p>
           <span class="hero__aside-code">DOC-00</span>
         </div>
 
@@ -52,7 +73,7 @@ const { perfil, capacidades } = getProfileOverview();
         <div class="hero__education">
           <span>{perfil.formacion_actual.programa}</span>
           <span>
-            {perfil.formacion_actual.institucion} · Promedio{" "}
+            {perfil.formacion_actual.institucion} · {copy.gpaLabel}{" "}
             {perfil.formacion_actual.promedio}
           </span>
         </div>

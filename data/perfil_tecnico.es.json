@@ -1,5 +1,6 @@
 {
   "schema_version": "1.0.0",
+  "idioma": "es",
   "ultima_actualizacion": "2026-12-26",
   "perfil_personal": {
     "nombre": "Miguel Ángel Calambas Vivas",
@@ -337,8 +338,8 @@
   "resumen_proyectos": {
     "total_catalogados": 13,
     "total_destacados": 7,
-    "archivo_detalle_json": "proyectos.json",
-    "archivo_detalle_csv": "proyectos.csv",
+    "archivo_detalle_json": "proyectos.es.json",
+    "archivo_detalle_csv": "proyectos.es.csv",
     "proyectos_estrella": [
       {
         "id": "trabajo-de-grado-ovsp-llm",

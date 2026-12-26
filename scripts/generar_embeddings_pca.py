@@ -18,7 +18,7 @@
 
 """Genera embeddings semánticos multilingües y proyección PCA 3D para el portafolio.
 
-Lee `docs/proyectos.json` y `docs/perfil_tecnico.json`, calcula embeddings con
+Lee `data/proyectos.en.json` y `data/perfil_tecnico.en.json`, calcula embeddings con
 `sentence-transformers`, ajusta un modelo PCA de 3 componentes sobre los proyectos
 y proyecta tanto los proyectos como los dominios técnicos en el mismo espacio 3D.
 
@@ -99,14 +99,14 @@ def main() -> None:
     parser.add_argument(
         "--proyectos",
         type=Path,
-        default=ROOT_DIR / "docs" / "proyectos.json",
-        help="Ruta al archivo proyectos.json",
+        default=ROOT_DIR / "data" / "proyectos.en.json",
+        help="Ruta al archivo proyectos.<locale>.json",
     )
     parser.add_argument(
         "--perfil",
         type=Path,
-        default=ROOT_DIR / "docs" / "perfil_tecnico.json",
-        help="Ruta al archivo perfil_tecnico.json",
+        default=ROOT_DIR / "data" / "perfil_tecnico.en.json",
+        help="Ruta al archivo perfil_tecnico.<locale>.json",
     )
     parser.add_argument(
         "--output",

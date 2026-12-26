@@ -1,0 +1,388 @@
+{
+  "schema_version": "1.0.0",
+  "idioma": "en",
+  "ultima_actualizacion": "2026-12-26",
+  "perfil_personal": {
+    "nombre": "Miguel Ángel Calambas Vivas",
+    "titular": "Final-Year Systems Engineering Student (10th Semester) | Backend, Microservices & LLM/AI Systems",
+    "resumen_general": "Final-year Systems Engineering student at Universidad del Cauca (GPA 4.6/5.0, C1 English) with hands-on experience building event-driven backend systems, multitenant microservices, full-stack web applications, and locally optimized AI/LLM systems (RAG, MCP, LangGraph, and local GPU inference). Combines research rigor (systematic scoping review targeting a Springer Q1 journal) with solid technical execution in Go, Python, Java, and TypeScript.",
+    "ubicacion": "Popayán / Piendamó, Cauca, Colombia",
+    "formacion_actual": {
+      "programa": "B.S. in Systems Engineering",
+      "institucion": "Universidad del Cauca",
+      "periodo": "Jan 2022 – early 2027 (expected)",
+      "semestre": "10th semester",
+      "promedio": "4.6 / 5.0"
+    },
+    "idiomas": [
+      {
+        "idioma": "Spanish",
+        "nivel": "Native"
+      },
+      {
+        "idioma": "English",
+        "nivel": "C1 Advanced (EF SET 64/100)"
+      }
+    ],
+    "contacto": {
+      "email_personal": "calambasvivas11@gmail.com",
+      "email_institucional": "mangel@unicauca.edu.co",
+      "telefono": "+57 323 745 1605",
+      "github": "https://github.com/maxskaink",
+      "linkedin": "https://www.linkedin.com/in/miguel-angel-calambas-vivas-3798b9182/"
+    }
+  },
+  "dominios_tecnicos": [
+    {
+      "id": "ia-sistemas-llm",
+      "nombre": "LLM Systems Engineering & Applied AI",
+      "resumen": "Design, optimization, local deployment, and rigorous evaluation of LLM-based systems, agents, RAG pipelines, and Machine Learning models.",
+      "que_soy_capaz_de_hacer": [
+        "Design and optimize RAG + MCP + agent architectures deployed locally on GPU for multi-user workloads.",
+        "Apply inference and context optimization techniques: Automatic Prefix Caching (APC), KV Cache quantization, parallel tool calling, memory pruning, model routing, and LLM compression (pruning, distillation, quantization).",
+        "Build stateful agent orchestration and data processing pipelines using LangGraph.",
+        "Optimize semantic retrieval on CPU with quantized embeddings, persistent vector storage, and hybrid search (full-text + vector ranking).",
+        "Build benchmarking and comparative evaluation platforms (latency, VRAM/RAM, function calling accuracy) and author rigorous scientific research in LaTeX."
+      ],
+      "tecnologias_clave": [
+        "Python",
+        "LangGraph",
+        "RAG",
+        "MCP (FastMCP)",
+        "Local GPU LLM Inference",
+        "LLM Optimization & Compression",
+        "Hybrid Search & Vector Databases",
+        "Scikit-learn",
+        "LaTeX"
+      ],
+      "proyectos_relacionados": [
+        "trabajo-de-grado-ovsp-llm",
+        "codigo-clasificacion-supervisada"
+      ]
+    },
+    {
+      "id": "backend-microservicios-eda",
+      "nombre": "Backend Architecture, Microservices & Event-Driven Systems",
+      "resumen": "Building REST/WebSocket APIs, decoupled microservices, multitenant platforms, and resilient asynchronous workflows.",
+      "que_soy_capaz_de_hacer": [
+        "Design and build APIs and microservices in Go (Fiber, Gin), Java (Spring Boot), Python, and Node.js (Express).",
+        "Implement event-driven architectures with RabbitMQ, typed message contracts, retry policies, and resilient queue handling.",
+        "Build multitenant solutions using custom Kong API Gateway plugins and Consul service discovery.",
+        "Integrate authentication and authorization with JWT, OAuth, and Firebase Auth.",
+        "Design relational and document data models with polyglot persistence (PostgreSQL, MongoDB, MySQL, Oracle DB)."
+      ],
+      "tecnologias_clave": [
+        "Go",
+        "Java 21",
+        "Spring Boot",
+        "Python",
+        "Fiber",
+        "Gin",
+        "Express",
+        "RabbitMQ",
+        "PostgreSQL",
+        "MongoDB",
+        "Kong",
+        "Consul"
+      ],
+      "proyectos_relacionados": [
+        "pricetracker-colaboracion",
+        "proyecto-microservicios-multitenant",
+        "proyecto-software3-sera",
+        "proyect01-api-go",
+        "prueba01-express"
+      ]
+    },
+    {
+      "id": "desarrollo-fullstack",
+      "nombre": "Full-Stack Web Development",
+      "resumen": "End-to-end decoupled web applications with typed interfaces, efficient API consumption, and solid persistence.",
+      "que_soy_capaz_de_hacer": [
+        "Build modern, strongly typed frontends using React, Angular 19, TypeScript, and Vite with React Query, Axios, and React Router.",
+        "Integrate end-to-end authentication flows, forms, interactive maps, and real-time updates (WebSockets/STOMP).",
+        "Connect web applications to REST APIs in Spring Boot, Express, or Go with focus on quality and maintainability."
+      ],
+      "tecnologias_clave": [
+        "TypeScript",
+        "JavaScript",
+        "React",
+        "Angular 19",
+        "Vite",
+        "React Query",
+        "HTML5",
+        "CSS3 / SCSS"
+      ],
+      "proyectos_relacionados": [
+        "proyecto-software3-sera",
+        "viva-segura-hackathon",
+        "firstapigo"
+      ]
+    },
+    {
+      "id": "cloud-devops-infraestructura",
+      "nombre": "Cloud, DevOps, Containers & Infrastructure",
+      "resumen": "Containerization, local multi-service orchestration, continuous integration, AWS fundamentals, and CCNA networking.",
+      "que_soy_capaz_de_hacer": [
+        "Containerize and orchestrate multi-service ecosystems (APIs, message brokers, databases, gateways) with Docker and Docker Compose.",
+        "Configure continuous integration pipelines with GitHub Actions and reproducible deployments on Linux environments.",
+        "Apply DevOps culture, CI/CD, DevSecOps principles, AWS cloud foundations, and networking fundamentals (CCNA)."
+      ],
+      "tecnologias_clave": [
+        "Docker",
+        "Docker Compose",
+        "GitHub Actions",
+        "AWS (Cloud Foundations)",
+        "Kong API Gateway",
+        "Consul",
+        "Linux",
+        "Bash / CLI",
+        "CCNA"
+      ],
+      "proyectos_relacionados": [
+        "proyecto-microservicios-multitenant",
+        "pricetracker-colaboracion",
+        "trabajo-de-grado-ovsp-llm",
+        "fatiguemonitor-iot"
+      ]
+    },
+    {
+      "id": "sistemas-iot-bajo-nivel",
+      "nombre": "Distributed Systems, Networking, Low-Level & Edge IoT",
+      "resumen": "Systems programming in C, communication protocols, and real-time processing on edge devices.",
+      "que_soy_capaz_de_hacer": [
+        "Develop edge services on Raspberry Pi with local computer vision, isolated hardware layer (camera/GPIO), MQTT, and WebSockets.",
+        "Implement low-level distributed communication in C via Remote Procedure Calls (RPC).",
+        "Build CLI utilities in C and Make for inspecting disk partition tables (MBR/GPT)."
+      ],
+      "tecnologias_clave": [
+        "C",
+        "C++",
+        "Raspberry Pi",
+        "MQTT",
+        "RPC",
+        "Make",
+        "Linux",
+        "MBR / GPT"
+      ],
+      "proyectos_relacionados": [
+        "fatiguemonitor-iot",
+        "sistemas-distribuidos-rpc",
+        "lectura-particiones-disco"
+      ]
+    },
+    {
+      "id": "ingenieria-software-requisitos-qa",
+      "nombre": "Software Engineering, Requirements & Quality Assurance (QA)",
+      "resumen": "Direct requirements elicitation with real users, design patterns, automated testing, and agile methodologies.",
+      "que_soy_capaz_de_hacer": [
+        "Elicit and validate requirements directly with stakeholders, writing User Stories, Acceptance Criteria, and project closure reports.",
+        "Write unit, integration, and automated tests using Jest, React Testing Library, JUnit 5, and WebDriverIO.",
+        "Collaborate in agile teams (Scrum/Kanban) applying design patterns (Repository, Factory, Observer) and Git version control."
+      ],
+      "tecnologias_clave": [
+        "Jest",
+        "React Testing Library",
+        "JUnit 5",
+        "WebDriverIO",
+        "Scrum",
+        "Kanban",
+        "Git",
+        "GitHub",
+        "Postman",
+        "Trello"
+      ],
+      "proyectos_relacionados": [
+        "sistema-prestamos-almacen-requisitos",
+        "proyecto-software3-sera"
+      ]
+    }
+  ],
+  "que_soy_capaz_de_hacer": [
+    "Design, optimize, and evaluate local LLM AI systems (RAG, MCP, LangGraph, GPU inference) prioritizing response quality and resource efficiency.",
+    "Build scalable, event-driven backend architectures (Go, Java/Spring Boot, Node.js, Python) with RabbitMQ, Kong, and Consul.",
+    "Develop modern, strongly typed full-stack web applications with React, Angular, and TypeScript backed by SQL and NoSQL databases.",
+    "Deploy edge IoT solutions with real-time computer vision without cloud dependency (Raspberry Pi, MQTT, WebSockets).",
+    "Containerize and automate multi-service environments using Docker, Docker Compose, and GitHub Actions.",
+    "Translate real user needs into verifiable requirements (User Stories / Acceptance Criteria), clear documentation, and tested software."
+  ],
+  "tecnologias_dominadas": {
+    "lenguajes": {
+      "principales": ["Python", "Go", "Java (21)", "TypeScript", "JavaScript", "SQL"],
+      "secundarios": ["C", "C++", "C#", "Prolog", "HTML5", "CSS3 / SCSS", "LaTeX"]
+    },
+    "backend_y_apis": [
+      "Spring Boot (JPA, JDBC, WebSocket/STOMP)",
+      "Fiber",
+      "Gin",
+      "Express",
+      "Django",
+      "REST",
+      "WebSockets",
+      "RabbitMQ",
+      "MQTT",
+      "RPC"
+    ],
+    "frontend_y_escritorio": [
+      "React",
+      "Angular 19",
+      "Vite",
+      "React Query",
+      "React Router",
+      "Axios",
+      "JavaFX"
+    ],
+    "bases_de_datos_y_orm": [
+      "PostgreSQL",
+      "MongoDB",
+      "MySQL",
+      "Oracle DB",
+      "SQLite",
+      "Vector Databases",
+      "SQLAlchemy (async)",
+      "GORM",
+      "Spring Data JPA / JDBC",
+      "Mongoose",
+      "Pydantic"
+    ],
+    "ia_llms_y_datos": [
+      "LangGraph",
+      "RAG",
+      "MCP (FastMCP)",
+      "Local GPU LLM Inference",
+      "LLM Optimization & Compression (APC, KV Cache, Pruning, Distillation, Quantization)",
+      "Hybrid Search (FTS + Vector)",
+      "Scikit-learn",
+      "Computer Vision (Landmarks)"
+    ],
+    "cloud_devops_e_infra": [
+      "Docker",
+      "Docker Compose",
+      "AWS (Cloud Foundations)",
+      "GitHub Actions",
+      "Kong API Gateway",
+      "Consul",
+      "Firebase Auth",
+      "Linux",
+      "Make",
+      "CCNA"
+    ],
+    "testing_y_herramientas": [
+      "Jest",
+      "React Testing Library",
+      "JUnit 5",
+      "WebDriverIO",
+      "Playwright",
+      "SearXNG",
+      "Git / GitHub",
+      "Postman",
+      "Maven",
+      "Trello"
+    ]
+  },
+  "certificaciones": [
+    {
+      "nombre": "EF SET English Certificate — 64/100 (C1 Advanced)",
+      "entidad": "EF SET",
+      "area": "Languages",
+      "fecha": null
+    },
+    {
+      "nombre": "The Art of Compressing LLMs: Pruning, Distillation, and Quantization Demystified",
+      "entidad": "LinkedIn / Specialized Training",
+      "area": "AI / LLMs",
+      "fecha": "2026-01"
+    },
+    {
+      "nombre": "CCNA: Switching, Routing, and Wireless Essentials",
+      "entidad": "Cisco",
+      "area": "Networking",
+      "fecha": "2025-12"
+    },
+    {
+      "nombre": "CCNA: Introduction to Networks",
+      "entidad": "Cisco",
+      "area": "Networking",
+      "fecha": "2025-10"
+    },
+    {
+      "nombre": "AWS Academy Graduate - AWS Academy Cloud Foundations",
+      "entidad": "AWS Academy",
+      "area": "Cloud (AWS)",
+      "fecha": "2025-06"
+    },
+    {
+      "nombre": "Introduction to Information Technology and AWS Cloud",
+      "entidad": "AWS / Coursera",
+      "area": "Cloud / IT",
+      "fecha": "2024-12"
+    },
+    {
+      "nombre": "Automated Testing in JavaScript",
+      "entidad": "EPAM Campus",
+      "area": "QA / Testing",
+      "fecha": "2024-10"
+    },
+    {
+      "nombre": "Blockchain Bootcamp, Advanced Level (159 h)",
+      "entidad": "MinTIC / Talento Tech Región 3 / UTP",
+      "area": "Blockchain / Tech",
+      "fecha": "2024-10"
+    },
+    {
+      "nombre": "Getting Started with Deep Learning",
+      "entidad": "NVIDIA DLI",
+      "area": "AI / Deep Learning",
+      "fecha": null
+    }
+  ],
+  "resumen_proyectos": {
+    "total_catalogados": 13,
+    "total_destacados": 7,
+    "archivo_detalle_json": "proyectos.en.json",
+    "archivo_detalle_csv": "proyectos.en.csv",
+    "proyectos_estrella": [
+      {
+        "id": "trabajo-de-grado-ovsp-llm",
+        "nombre": "LLM Systems Optimization (RAG + MCP + Agents) — Undergraduate Thesis (OVSP)",
+        "enfoque": "Systematic scoping review (Springer Q1) + Local inference & hybrid RAG optimization framework with comparative benchmarking platform.",
+        "stack_breve": ["Python", "LangGraph", "RAG", "MCP", "Local GPU", "Docker", "LaTeX"]
+      },
+      {
+        "id": "pricetracker-colaboracion",
+        "nombre": "PriceTracker (Collaboration) — Python + Spring Boot Integration",
+        "enfoque": "Event-driven integration with RabbitMQ connecting Python services (scraping/normalization) and a Spring Boot API (REST, WebSocket/STOMP, Firebase).",
+        "stack_breve": ["Python", "Java", "Spring Boot", "RabbitMQ", "MongoDB", "PostgreSQL", "Docker"]
+      },
+      {
+        "id": "fatiguemonitor-iot",
+        "nombre": "FatigueMonitorIoT — Edge IoT Computer Vision System",
+        "enfoque": "Real-time biomechanical monitoring on Raspberry Pi without cloud dependency (22 commits in fatigue detection, landmarks, and hardware/video).",
+        "stack_breve": ["Python", "Raspberry Pi", "MQTT", "WebSockets", "Docker"]
+      },
+      {
+        "id": "proyecto-microservicios-multitenant",
+        "nombre": "Multitenant Microservices Platform",
+        "enfoque": "Go microservices with custom Kong API Gateway plugin (X-Tenant-ID), Consul, RabbitMQ, and PostgreSQL.",
+        "stack_breve": ["Go", "Angular", "Kong", "Consul", "RabbitMQ", "PostgreSQL", "Docker"]
+      },
+      {
+        "id": "viva-segura-hackathon",
+        "nombre": "VIVA SEGURA — TalentoTECH Popayán 2 Hackathon",
+        "enfoque": "Geographic dashboard for gender-based violence prevention built in 33 h (3rd place overall & Virtual Winner).",
+        "stack_breve": ["React", "Vite", "pigeon-maps"]
+      },
+      {
+        "id": "proyecto-software3-sera",
+        "nombre": "SERA — Learning Outcomes Evaluation System",
+        "enfoque": "Academic microservices platform built with Spring Boot, Angular 19, PostgreSQL, and Firebase Auth.",
+        "stack_breve": ["Java", "Spring Boot", "Angular 19", "PostgreSQL", "Firebase Auth", "Docker"]
+      },
+      {
+        "id": "sistema-prestamos-almacen-requisitos",
+        "nombre": "Requirements Engineering — University Warehouse Loan System",
+        "enfoque": "Direct elicitation and validation with end user, User Stories/Acceptance Criteria, Trello tracking, and closure report.",
+        "stack_breve": ["Requirements Engineering", "User Stories / AC", "Trello", "Scrum/Kanban"]
+      }
+    ]
+  }
+}

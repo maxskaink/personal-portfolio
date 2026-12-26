@@ -2,16 +2,23 @@
 import Heading from "@shared/ui/atoms/Heading.astro";
 import CardFrame from "@shared/ui/molecules/CardFrame.astro";
 import TagList from "@shared/ui/molecules/TagList.astro";
+import { DEFAULT_LOCALE, type Locale } from "@shared/i18n/types";
 import type { DominioTecnico } from "../types";
 import DomainEmblem from "./DomainEmblem.astro";
 
 export interface Props {
   domain: DominioTecnico;
   index: number;
+  locale?: Locale;
 }
 
-const { domain, index } = Astro.props;
+const { domain, index, locale = DEFAULT_LOCALE } = Astro.props;
 const formattedIndex = String(index + 1).padStart(2, "0");
+const projectCount = domain.proyectos_relacionados.length;
+const projectCountLabel =
+  locale === "es"
+    ? `${projectCount} ${projectCount === 1 ? "proyecto" : "proyectos"}`
+    : `${projectCount} ${projectCount === 1 ? "project" : "projects"}`;
 ---
 
 <div class="domain-slot" data-reveal style={`--reveal-delay: ${index * 60}ms`}>
@@ -21,7 +28,7 @@ const formattedIndex = String(index + 1).padStart(2, "0");
       <div class="domain-card__meta">
         <span class="domain-card__index">D{formattedIndex}</span>
         <span class="domain-card__count">
-          {domain.proyectos_relacionados.length} proyectos
+          {projectCountLabel}
         </span>
       </div>
     </div>

@@ -23,10 +23,10 @@ portafolio-personal/
 ### Flujo de datos
 
 ```text
-docs/*.json (Obsidian local)
+docs/*.{en,es}.json (Obsidian local)
    │  node scripts/sync_portfolio_data.mjs   (o npm run sync:data en frontend/)
    ▼
-data/*.json (versionado en Git: perfil_tecnico.json, proyectos.json, proyectos_3d.json)
+data/*.json (versionado en Git: perfil_tecnico.{en,es}.json, proyectos.{en,es}.json, proyectos_3d.json)
    │
    ▼
 frontend/src/features/<feature>/data/*.repository.ts
@@ -45,6 +45,7 @@ El proyecto en `frontend/` combina:
 ```text
 frontend/src/
 ├── shared/
+│   ├── i18n/                 # Contrato Locale ("en" | "es"), rutas y textos compartidos
 │   ├── styles/
 │   │   ├── tokens.css        # Design tokens (paleta, tipografía, espaciado, bordes)
 │   │   ├── reset.css         # Reset moderno ligero
@@ -63,7 +64,9 @@ frontend/src/
 │   └── pca-explorer/         # Slot reservado para visualización 3D de data/proyectos_3d.json
 │
 └── pages/
-    └── index.astro           # Composición fina de BaseLayout + secciones de features
+    ├── index.astro           # Página principal en inglés (default)
+    └── es/
+        └── index.astro       # Página en español (/es/)
 ```
 
 ### Reglas de dependencia (obligatorias)

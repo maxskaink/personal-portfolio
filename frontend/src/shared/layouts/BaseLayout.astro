@@ -2,27 +2,43 @@
 import "../styles/reset.css";
 import "../styles/tokens.css";
 import "../styles/global.css";
+import { DEFAULT_LOCALE, type Locale } from "../i18n/types";
+import { SITE_CHROME_COPY } from "../i18n/routing";
 import SiteHeader, { type NavItem } from "../ui/organisms/SiteHeader.astro";
 import SiteFooter from "../ui/organisms/SiteFooter.astro";
 
 export interface Props {
+  locale?: Locale;
   title: string;
   description: string;
   brand: string;
   author: string;
-  navItems: NavItem[];
+  navItems?: NavItem[];
 }
 
-const { title, description, brand, author, navItems } = Astro.props;
+const {
+  locale = DEFAULT_LOCALE,
+  title,
+  description,
+  brand,
+  author,
+  navItems,
+} = Astro.props;
+
+const chrome = SITE_CHROME_COPY[locale];
+const resolvedNavItems = navItems ?? chrome.navItems;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <link rel="alternate" hreflang="en" href="/" />
+    <link rel="alternate" hreflang="es" href="/es/" />
+    <link rel="alternate" hreflang="x-default" href="/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -48,11 +64,17 @@ const { title, description, brand, author, navItems } = Astro.props;
       </svg>
     </div>
 
-    <SiteHeader brand={brand} items={navItems} />
+    <SiteHeader
+      brand={brand}
+      items={resolvedNavItems}
+      locale={locale}
+      navAriaLabel={chrome.navAriaLabel}
+      langSwitcherAriaLabel={chrome.langSwitcherAriaLabel}
+    />
     <main>
       <slot />
     </main>
-    <SiteFooter author={author} />
+    <SiteFooter author={author} note={chrome.footerNote} />
 
     <script is:inline>
       (() => {

@@ -1,24 +1,50 @@
 ---
 import Heading from "@shared/ui/atoms/Heading.astro";
 import SectionHeader from "@shared/ui/molecules/SectionHeader.astro";
+import { DEFAULT_LOCALE, type Locale } from "@shared/i18n/types";
 import { getProjectsCatalogSummary } from "../data/projects.repository";
 import ProjectCard from "./ProjectCard.astro";
 
-const { total, featured, others } = getProjectsCatalogSummary();
+export interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const { total, featured, others } = getProjectsCatalogSummary(locale);
+
+const copy =
+  locale === "es"
+    ? {
+        title: "Proyectos y desarrollos",
+        description: `Selección de ${featured.length} proyectos destacados de un catálogo de ${total} desarrollos documentados.`,
+        archiveTitle: "Otros desarrollos e historial",
+        archiveCount: `${others.length} registros`,
+      }
+    : {
+        title: "Projects & engineering work",
+        description: `Selection of ${featured.length} featured projects from a catalog of ${total} documented builds.`,
+        archiveTitle: "Additional projects & history",
+        archiveCount: `${others.length} entries`,
+      };
 ---
 
 <section id="proyectos" class="section">
   <div class="container">
     <SectionHeader
       index="02"
-      title="Proyectos y desarrollos"
-      description={`Selección de ${featured.length} proyectos destacados de un catálogo de ${total} desarrollos documentados.`}
+      title={copy.title}
+      description={copy.description}
     />
 
     <div class="projects-grid">
       {
         featured.map((project, index) => (
-          <ProjectCard project={project} lead={index === 0} index={index} />
+          <ProjectCard
+            project={project}
+            lead={index === 0}
+            index={index}
+            locale={locale}
+          />
         ))
       }
     </div>
@@ -27,8 +53,8 @@ const { total, featured, others } = getProjectsCatalogSummary();
       others.length > 0 && (
         <div class="projects-archive" data-reveal>
           <div class="projects-archive__header">
-            <Heading as="h3" size="sm">Otros desarrollos e historial</Heading>
-            <span class="projects-archive__count">{others.length} registros</span>
+            <Heading as="h3" size="sm">{copy.archiveTitle}</Heading>
+            <span class="projects-archive__count">{copy.archiveCount}</span>
           </div>
 
           <ul class="projects-archive__list">

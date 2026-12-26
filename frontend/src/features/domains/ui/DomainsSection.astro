@@ -1,23 +1,42 @@
 ---
 import SectionHeader from "@shared/ui/molecules/SectionHeader.astro";
+import { DEFAULT_LOCALE, type Locale } from "@shared/i18n/types";
 import { getTechnicalDomains } from "../data/domains.repository";
 import DomainCard from "./DomainCard.astro";
 
-const domains = getTechnicalDomains();
+export interface Props {
+  locale?: Locale;
+}
+
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const domains = getTechnicalDomains(locale);
+
+const copy =
+  locale === "es"
+    ? {
+        title: "Dominios técnicos",
+        description:
+          "Áreas principales en las que diseño, construyo e investigo sistemas de software.",
+      }
+    : {
+        title: "Technical domains",
+        description:
+          "Core areas where I design, build, and research software systems.",
+      };
 ---
 
 <section id="dominios" class="section">
   <div class="container">
     <SectionHeader
       index="01"
-      title="Dominios técnicos"
-      description="Áreas principales en las que diseño, construyo e investigo sistemas de software."
+      title={copy.title}
+      description={copy.description}
     />
 
     <div class="domains-grid">
       {
         domains.map((domain, index) => (
-          <DomainCard domain={domain} index={index} />
+          <DomainCard domain={domain} index={index} locale={locale} />
         ))
       }
     </div>

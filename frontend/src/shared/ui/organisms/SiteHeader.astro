@@ -1,5 +1,6 @@
 ---
 import BrandMark from "../atoms/BrandMark.astro";
+import { DEFAULT_LOCALE, type Locale } from "../../i18n/types";
 
 export interface NavItem {
   label: string;
@@ -9,9 +10,18 @@ export interface NavItem {
 export interface Props {
   brand: string;
   items: NavItem[];
+  locale?: Locale;
+  navAriaLabel?: string;
+  langSwitcherAriaLabel?: string;
 }
 
-const { brand, items } = Astro.props;
+const {
+  brand,
+  items,
+  locale = DEFAULT_LOCALE,
+  navAriaLabel = "Primary navigation",
+  langSwitcherAriaLabel = "Language selector",
+} = Astro.props;
 ---
 
 <header class="org-header">
@@ -21,19 +31,41 @@ const { brand, items } = Astro.props;
       <span class="org-header__name">{brand}</span>
     </a>
 
-    <nav aria-label="Navegación principal">
-      <ul class="org-header__nav">
-        {
-          items.map((item) => (
-            <li>
-              <a href={item.href} class="org-header__link">
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
+    <div class="org-header__right">
+      <nav aria-label={navAriaLabel}>
+        <ul class="org-header__nav">
+          {
+            items.map((item) => (
+              <li>
+                <a href={item.href} class="org-header__link">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="org-header__lang" role="group" aria-label={langSwitcherAriaLabel}>
+        <a
+          href="/"
+          hreflang="en"
+          class:list={["org-header__lang-link", { "is-active": locale === "en" }]}
+          aria-current={locale === "en" ? "page" : undefined}
+        >
+          EN
+        </a>
+        <span class="org-header__lang-sep" aria-hidden="true">/</span>
+        <a
+          href="/es/"
+          hreflang="es"
+          class:list={["org-header__lang-link", { "is-active": locale === "es" }]}
+          aria-current={locale === "es" ? "page" : undefined}
+        >
+          ES
+        </a>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -70,6 +102,13 @@ const { brand, items } = Astro.props;
 
   .org-header__brand:hover :global(.atom-brand-mark) {
     transform: rotate(-8deg);
+  }
+
+  .org-header__right {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-4);
   }
 
   .org-header__nav {
@@ -109,5 +148,37 @@ const { brand, items } = Astro.props;
 
   .org-header__link:hover::after {
     transform: scaleX(1);
+  }
+
+  .org-header__lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.22rem 0.55rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-paper);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+  }
+
+  .org-header__lang-link {
+    text-decoration: none;
+    color: var(--ink-muted);
+    transition: color 0.18s ease;
+  }
+
+  .org-header__lang-link:hover {
+    color: var(--ink-primary);
+  }
+
+  .org-header__lang-link.is-active {
+    color: var(--accent-terracotta);
+    font-weight: 500;
+  }
+
+  .org-header__lang-sep {
+    color: var(--border-strong);
   }
 </style>
