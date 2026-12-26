@@ -1,0 +1,20 @@
+{
+  "name": "portafolio-frontend",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "sync:data": "node ../scripts/sync_portfolio_data.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.7.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.8.3"
+  }
+}

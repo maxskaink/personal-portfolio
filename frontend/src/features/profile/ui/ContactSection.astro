@@ -1,0 +1,73 @@
+---
+import ActionLink from "@shared/ui/atoms/ActionLink.astro";
+import CardFrame from "@shared/ui/molecules/CardFrame.astro";
+import SectionHeader from "@shared/ui/molecules/SectionHeader.astro";
+import { getProfileOverview } from "../data/profile.repository";
+
+const { perfil } = getProfileOverview();
+const { contacto } = perfil;
+---
+
+<section id="contacto" class="section">
+  <div class="container">
+    <SectionHeader
+      index="05"
+      title="Contacto"
+      description="Abierto a conversaciones sobre arquitectura backend, sistemas LLM aplicados, desarrollo full-stack e investigación."
+    />
+
+    <CardFrame padded="lg" class="contact-card">
+      <div class="contact-grid">
+        <div class="contact-item">
+          <span class="contact-item__label">Correo personal</span>
+          <ActionLink href={`mailto:${contacto.email_personal}`}>
+            {contacto.email_personal}
+          </ActionLink>
+        </div>
+
+        <div class="contact-item">
+          <span class="contact-item__label">Correo institucional</span>
+          <ActionLink href={`mailto:${contacto.email_institucional}`}>
+            {contacto.email_institucional}
+          </ActionLink>
+        </div>
+
+        <div class="contact-item">
+          <span class="contact-item__label">Perfiles</span>
+          <div class="contact-item__links">
+            <ActionLink href={contacto.github} external>GitHub</ActionLink>
+            <ActionLink href={contacto.linkedin} external>LinkedIn</ActionLink>
+          </div>
+        </div>
+      </div>
+    </CardFrame>
+  </div>
+</section>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--space-5);
+  }
+
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .contact-item__label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+
+  .contact-item__links {
+    display: flex;
+    gap: var(--space-4);
+  }
+</style>

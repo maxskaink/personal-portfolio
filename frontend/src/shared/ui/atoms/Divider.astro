@@ -1,0 +1,21 @@
+---
+export interface Props {
+  spaced?: boolean;
+}
+
+const { spaced = false } = Astro.props;
+---
+
+<hr class:list={["atom-divider", { "atom-divider--spaced": spaced }]} />
+
+<style>
+  .atom-divider {
+    border: 0;
+    border-top: 1px solid var(--border-subtle);
+    margin: 0;
+  }
+
+  .atom-divider--spaced {
+    margin-block: var(--space-5);
+  }
+</style>

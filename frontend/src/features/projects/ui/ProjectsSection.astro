@@ -1,0 +1,119 @@
+---
+import Heading from "@shared/ui/atoms/Heading.astro";
+import SectionHeader from "@shared/ui/molecules/SectionHeader.astro";
+import { getProjectsCatalogSummary } from "../data/projects.repository";
+import ProjectCard from "./ProjectCard.astro";
+
+const { total, featured, others } = getProjectsCatalogSummary();
+---
+
+<section id="proyectos" class="section">
+  <div class="container">
+    <SectionHeader
+      index="02"
+      title="Proyectos y desarrollos"
+      description={`Selección de ${featured.length} proyectos destacados de un catálogo de ${total} desarrollos documentados.`}
+    />
+
+    <div class="projects-grid">
+      {
+        featured.map((project, index) => (
+          <ProjectCard project={project} lead={index === 0} index={index} />
+        ))
+      }
+    </div>
+
+    {
+      others.length > 0 && (
+        <div class="projects-archive" data-reveal>
+          <div class="projects-archive__header">
+            <Heading as="h3" size="sm">Otros desarrollos e historial</Heading>
+            <span class="projects-archive__count">{others.length} registros</span>
+          </div>
+
+          <ul class="projects-archive__list">
+            {others.map((project) => (
+              <li class="projects-archive__row">
+                <span class="projects-archive__date">{project.fecha}</span>
+                <span class="projects-archive__name">{project.nombre}</span>
+                <span class="projects-archive__cat">{project.categoria}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .projects-archive {
+    margin-top: var(--space-7);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .projects-archive__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  .projects-archive__count {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+
+  .projects-archive__list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .projects-archive__row {
+    display: grid;
+    grid-template-columns: 6rem 1fr auto;
+    gap: var(--space-4);
+    align-items: baseline;
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: var(--text-sm);
+    transition: background-color 0.16s ease, padding-left 0.2s var(--ease-paper);
+  }
+
+  .projects-archive__row:hover {
+    background-color: color-mix(in srgb, var(--surface-paper) 70%, transparent);
+    padding-left: var(--space-2);
+  }
+
+  .projects-archive__date,
+  .projects-archive__cat {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+
+  .projects-archive__name {
+    color: var(--ink-primary);
+  }
+
+  @media (max-width: 780px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .projects-archive__row {
+      grid-template-columns: 1fr;
+      gap: var(--space-1);
+    }
+  }
+</style>

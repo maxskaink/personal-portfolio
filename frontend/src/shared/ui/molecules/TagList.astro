@@ -1,0 +1,39 @@
+---
+import Tag from "../atoms/Tag.astro";
+
+export interface Props {
+  items: string[];
+  maxVisible?: number;
+  tone?: "neutral" | "mineral" | "terracotta";
+}
+
+const { items, maxVisible, tone = "neutral" } = Astro.props;
+const visibleItems =
+  typeof maxVisible === "number" ? items.slice(0, maxVisible) : items;
+const hiddenCount = items.length - visibleItems.length;
+---
+
+<ul class="mol-tag-list">
+  {
+    visibleItems.map((item) => (
+      <li>
+        <Tag tone={tone}>{item}</Tag>
+      </li>
+    ))
+  }
+  {
+    hiddenCount > 0 && (
+      <li>
+        <Tag tone="neutral">+{hiddenCount}</Tag>
+      </li>
+    )
+  }
+</ul>
+
+<style>
+  .mol-tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+</style>

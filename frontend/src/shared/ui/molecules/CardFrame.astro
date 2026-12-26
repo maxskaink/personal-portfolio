@@ -1,0 +1,106 @@
+---
+export interface Props {
+  padded?: "md" | "lg";
+  subtle?: boolean;
+  interactive?: boolean;
+  class?: string;
+}
+
+const {
+  padded = "md",
+  subtle = false,
+  interactive = true,
+  class: className = "",
+} = Astro.props;
+---
+
+<article
+  class:list={[
+    "mol-card",
+    `mol-card--${padded}`,
+    {
+      "mol-card--subtle": subtle,
+      "mol-card--interactive": interactive,
+    },
+    className,
+  ]}
+>
+  <span class="mol-card__corner mol-card__corner--tl" aria-hidden="true"></span>
+  <span class="mol-card__corner mol-card__corner--br" aria-hidden="true"></span>
+  <slot />
+</article>
+
+<style>
+  .mol-card {
+    position: relative;
+    background-color: var(--surface-paper);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-paper);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    transition:
+      transform 0.28s var(--ease-paper),
+      box-shadow 0.28s var(--ease-paper),
+      border-color 0.28s var(--ease-paper);
+  }
+
+  .mol-card--md {
+    padding: var(--space-5);
+  }
+
+  .mol-card--lg {
+    padding: var(--space-6);
+  }
+
+  .mol-card--subtle {
+    background-color: var(--surface-tinted);
+    border-color: var(--border-strong);
+    box-shadow: none;
+  }
+
+  .mol-card--interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-paper-lift);
+    border-color: var(--border-strong);
+  }
+
+  /* Marcas de esquina estilo lámina de plano técnico */
+  .mol-card__corner {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    pointer-events: none;
+    border-color: var(--border-strong);
+    opacity: 0.65;
+    transition:
+      border-color 0.28s var(--ease-paper),
+      opacity 0.28s var(--ease-paper);
+  }
+
+  .mol-card__corner--tl {
+    top: -1px;
+    left: -1px;
+    border-top: 1.5px solid var(--border-strong);
+    border-left: 1.5px solid var(--border-strong);
+  }
+
+  .mol-card__corner--br {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 1.5px solid var(--border-strong);
+    border-right: 1.5px solid var(--border-strong);
+  }
+
+  .mol-card--interactive:hover .mol-card__corner {
+    border-color: var(--accent-terracotta);
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mol-card--interactive:hover {
+      transform: none;
+    }
+  }
+</style>

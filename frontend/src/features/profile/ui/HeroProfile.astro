@@ -1,0 +1,200 @@
+---
+import Heading from "@shared/ui/atoms/Heading.astro";
+import ActionLink from "@shared/ui/atoms/ActionLink.astro";
+import Tag from "@shared/ui/atoms/Tag.astro";
+import CardFrame from "@shared/ui/molecules/CardFrame.astro";
+import { getProfileOverview } from "../data/profile.repository";
+
+const { perfil, capacidades } = getProfileOverview();
+---
+
+<section id="inicio" class="section hero">
+  <div class="container hero__grid">
+    <div class="hero__intro" data-reveal>
+      <div class="hero__plate">
+        <span class="hero__pulse" aria-hidden="true"></span>
+        <span>2.44° N, 76.61° W · {perfil.ubicacion}</span>
+      </div>
+
+      <div class="hero__meta">
+        <Tag tone="mineral">{perfil.formacion_actual.institucion}</Tag>
+        <Tag tone="terracotta">{perfil.formacion_actual.semestre}</Tag>
+      </div>
+
+      <Heading as="h1" size="xl">{perfil.nombre}</Heading>
+      <p class="hero__headline">{perfil.titular}</p>
+      <p class="hero__summary">{perfil.resumen_general}</p>
+
+      <div class="hero__actions">
+        <ActionLink href="#mapa-3d" variant="button">
+          Explorar mapa PCA 3D
+        </ActionLink>
+        <ActionLink href="#proyectos" variant="ghost">
+          Ver proyectos
+        </ActionLink>
+        <ActionLink href={perfil.contacto.github} variant="ghost" external>
+          GitHub
+        </ActionLink>
+      </div>
+    </div>
+
+    <div data-reveal style="--reveal-delay: 110ms">
+      <CardFrame padded="lg" class="hero__aside">
+        <div class="hero__aside-head">
+          <p class="hero__aside-label">Notas de taller · Enfoque</p>
+          <span class="hero__aside-code">DOC-00</span>
+        </div>
+
+        <ul class="hero__capabilities">
+          {capacidades.slice(0, 4).map((item) => <li>{item}</li>)}
+        </ul>
+
+        <div class="hero__education">
+          <span>{perfil.formacion_actual.programa}</span>
+          <span>
+            {perfil.formacion_actual.institucion} · Promedio{" "}
+            {perfil.formacion_actual.promedio}
+          </span>
+        </div>
+      </CardFrame>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: var(--space-7);
+    align-items: start;
+  }
+
+  .hero__intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .hero__plate {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .hero__pulse {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--accent-mineral);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-mineral) 22%, transparent);
+    animation: hero-breathe 2.8s ease-in-out infinite;
+  }
+
+  @keyframes hero-breathe {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.55;
+      transform: scale(0.85);
+    }
+  }
+
+  .hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .hero__headline {
+    font-size: var(--text-lg);
+    color: var(--ink-primary);
+    font-weight: 500;
+    max-width: 54ch;
+  }
+
+  .hero__summary {
+    color: var(--ink-secondary);
+    max-width: 60ch;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding-top: var(--space-2);
+  }
+
+  .hero__aside-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .hero__aside-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-terracotta);
+  }
+
+  .hero__aside-code {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+  }
+
+  .hero__capabilities {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--ink-secondary);
+  }
+
+  .hero__capabilities li {
+    padding-left: var(--space-4);
+    position: relative;
+  }
+
+  .hero__capabilities li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--border-strong);
+    font-family: var(--font-mono);
+  }
+
+  .hero__education {
+    border-top: 1px solid var(--border-subtle);
+    padding-top: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__pulse {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .hero__grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+  }
+</style>

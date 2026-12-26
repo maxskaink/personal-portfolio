@@ -1,0 +1,83 @@
+---
+import Heading from "@shared/ui/atoms/Heading.astro";
+import CardFrame from "@shared/ui/molecules/CardFrame.astro";
+import TagList from "@shared/ui/molecules/TagList.astro";
+import type { DominioTecnico } from "../types";
+import DomainEmblem from "./DomainEmblem.astro";
+
+export interface Props {
+  domain: DominioTecnico;
+  index: number;
+}
+
+const { domain, index } = Astro.props;
+const formattedIndex = String(index + 1).padStart(2, "0");
+---
+
+<div class="domain-slot" data-reveal style={`--reveal-delay: ${index * 60}ms`}>
+  <CardFrame class="domain-card">
+    <div class="domain-card__header">
+      <DomainEmblem domainId={domain.id} />
+      <div class="domain-card__meta">
+        <span class="domain-card__index">D{formattedIndex}</span>
+        <span class="domain-card__count">
+          {domain.proyectos_relacionados.length} proyectos
+        </span>
+      </div>
+    </div>
+
+    <Heading as="h3" size="sm">{domain.nombre}</Heading>
+    <p class="domain-card__summary">{domain.resumen}</p>
+
+    <div class="domain-card__tags">
+      <TagList items={domain.tecnologias_clave} maxVisible={6} tone="mineral" />
+    </div>
+  </CardFrame>
+</div>
+
+<style>
+  .domain-slot {
+    height: 100%;
+  }
+
+  .domain-card {
+    height: 100%;
+  }
+
+  .domain-card:hover :global(.domain-emblem) {
+    border-color: var(--accent-terracotta);
+    transform: scale(1.04);
+  }
+
+  .domain-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .domain-card__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+
+  .domain-card__index {
+    color: var(--accent-terracotta);
+  }
+
+  .domain-card__summary {
+    font-size: var(--text-sm);
+    color: var(--ink-secondary);
+    flex-grow: 1;
+  }
+
+  .domain-card__tags {
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--border-subtle);
+  }
+</style>

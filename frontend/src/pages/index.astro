@@ -1,0 +1,36 @@
+---
+import BaseLayout from "@shared/layouts/BaseLayout.astro";
+import { getProfileOverview } from "@features/profile/data/profile.repository";
+import HeroProfile from "@features/profile/ui/HeroProfile.astro";
+import ContactSection from "@features/profile/ui/ContactSection.astro";
+import DomainsSection from "@features/domains/ui/DomainsSection.astro";
+import ProjectsSection from "@features/projects/ui/ProjectsSection.astro";
+import PcaExplorerSection from "@features/pca-explorer/ui/PcaExplorerSection.astro";
+import CredentialsSection from "@features/credentials/ui/CredentialsSection.astro";
+
+const { perfil } = getProfileOverview();
+
+const navItems = [
+  { label: "Inicio", href: "#inicio" },
+  { label: "Dominios", href: "#dominios" },
+  { label: "Proyectos", href: "#proyectos" },
+  { label: "Mapa 3D", href: "#mapa-3d" },
+  { label: "Trayectoria", href: "#trayectoria" },
+  { label: "Contacto", href: "#contacto" },
+];
+---
+
+<BaseLayout
+  title={`${perfil.nombre} — Portafolio`}
+  description={perfil.resumen_general}
+  brand="M. Calambas"
+  author={perfil.nombre}
+  navItems={navItems}
+>
+  <HeroProfile />
+  <DomainsSection />
+  <ProjectsSection />
+  <PcaExplorerSection />
+  <CredentialsSection />
+  <ContactSection />
+</BaseLayout>

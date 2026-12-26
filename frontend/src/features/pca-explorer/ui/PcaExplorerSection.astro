@@ -1,0 +1,794 @@
+---
+import Heading from "@shared/ui/atoms/Heading.astro";
+import Tag from "@shared/ui/atoms/Tag.astro";
+import CardFrame from "@shared/ui/molecules/CardFrame.astro";
+import SectionHeader from "@shared/ui/molecules/SectionHeader.astro";
+import { getPcaExplorerDataset } from "../data/pca.repository";
+
+const dataset = getPcaExplorerDataset();
+const totalVariancePct = (dataset.modelo.varianza_explicada.total * 100).toFixed(
+  1
+);
+
+const DOMAIN_PALETTE: Record<string, { color: string; short: string }> = {
+  "ia-sistemas-llm": { color: "#a3482b", short: "IA / LLMs" },
+  "backend-microservicios-eda": { color: "#33524b", short: "Backend & EDA" },
+  "desarrollo-fullstack": { color: "#3d4f66", short: "Full-Stack" },
+  "cloud-devops-infraestructura": { color: "#9c722a", short: "Cloud & DevOps" },
+  "sistemas-iot-bajo-nivel": { color: "#6d465b", short: "IoT & Bajo Nivel" },
+  "ingenieria-software-requisitos-qa": { color: "#5f6b3c", short: "Ing. Software & QA" },
+};
+
+const serializedPayload = JSON.stringify({
+  dominios: dataset.dominios.map((d) => ({
+    ...d,
+    color: DOMAIN_PALETTE[d.id]?.color ?? "#524b43",
+    short: DOMAIN_PALETTE[d.id]?.short ?? d.nombre,
+  })),
+  proyectos: dataset.proyectos,
+});
+---
+
+<section id="mapa-3d" class="section">
+  <div class="container">
+    <SectionHeader
+      index="03"
+      title="Constelación semántica de proyectos (PCA 3D)"
+      description="Proyección interactiva en 3D de tus proyectos y dominios técnicos a partir de embeddings multilingües (384D → 3D). Arrastra para rotar el espacio, filtra por dominio o selecciona un nodo para inspeccionar sus vecinos semánticos."
+    />
+
+    <div class="pca-shell" data-reveal>
+      <!-- Controles superiores -->
+      <div class="pca-toolbar">
+        <div class="pca-filters" role="group" aria-label="Filtrar por dominio">
+          <button
+            type="button"
+            class="pca-chip is-active"
+            data-pca-domain="all"
+          >
+            Todos ({dataset.totalProyectos})
+          </button>
+          {
+            dataset.dominios.map((dom) => {
+              const meta = DOMAIN_PALETTE[dom.id] ?? {
+                color: "#524b43",
+                short: dom.nombre,
+              };
+              return (
+                <button
+                  type="button"
+                  class="pca-chip"
+                  data-pca-domain={dom.id}
+                >
+                  <span
+                    class="pca-chip__dot"
+                    style={`background-color: ${meta.color}`}
+                  />
+                  {meta.short}
+                </button>
+              );
+            })
+          }
+        </div>
+
+        <div class="pca-controls">
+          <button
+            type="button"
+            class="pca-control-btn is-active"
+            data-pca-toggle-edges
+          >
+            Conexiones
+          </button>
+          <button type="button" class="pca-control-btn" data-pca-reset>
+            Centrar
+          </button>
+        </div>
+      </div>
+
+      <!-- Lienzo 3D + Inspector lateral -->
+      <div class="pca-stage-grid">
+        <CardFrame padded="md" interactive={false} class="pca-canvas-card">
+          <div class="pca-canvas-meta">
+            <span>ESPACIO PCA · {totalVariancePct}% VARIANZA (3D)</span>
+            <span>ARRASTRA PARA ROTAR · CLICK EN NODO</span>
+          </div>
+
+          <div class="pca-canvas-wrap">
+            <canvas
+              id="pca-constellation-canvas"
+              aria-label="Visualización 3D interactiva de proyectos embebidos mediante PCA"
+            ></canvas>
+          </div>
+
+          <div class="pca-legend">
+            <span class="pca-legend__item">
+              <span class="pca-legend__dot pca-legend__dot--featured"></span>
+              Proyecto destacado
+            </span>
+            <span class="pca-legend__item">
+              <span class="pca-legend__dot"></span>
+              Proyecto complementario
+            </span>
+            <span class="pca-legend__item">
+              <span class="pca-legend__diamond"></span>
+              Ancla de dominio
+            </span>
+          </div>
+        </CardFrame>
+
+        <CardFrame padded="md" interactive={false} class="pca-inspector">
+          <div class="pca-inspector__eyebrow">
+            <Tag tone="terracotta" >Inspector de nodo</Tag>
+            <span class="pca-inspector__coords" data-pca-coords>
+              (0.00, 0.00, 0.00)
+            </span>
+          </div>
+
+          <Heading as="h3" size="sm" class="pca-inspector__title">
+            <span data-pca-title>Selecciona un proyecto</span>
+          </Heading>
+
+          <p class="pca-inspector__domain" data-pca-domain-label></p>
+          <p class="pca-inspector__summary" data-pca-summary></p>
+
+          <div class="pca-inspector__block">
+            <span class="pca-inspector__label">Stack principal</span>
+            <ul class="pca-inspector__tags" data-pca-tags></ul>
+          </div>
+
+          <div class="pca-inspector__block">
+            <span class="pca-inspector__label">Vecinos más cercanos (coseno)</span>
+            <ul class="pca-inspector__neighbors" data-pca-neighbors></ul>
+          </div>
+
+          <div class="pca-inspector__footer" data-pca-link-wrap></div>
+        </CardFrame>
+      </div>
+    </div>
+  </div>
+
+  <script
+    is:inline
+    id="pca-dataset-json"
+    type="application/json"
+    set:html={serializedPayload}
+  />
+</section>
+
+<script is:inline>
+  (() => {
+    const dataEl = document.getElementById("pca-dataset-json");
+    const canvas = document.getElementById("pca-constellation-canvas");
+    if (!dataEl || !canvas) return;
+
+    const data = JSON.parse(dataEl.textContent || "{}");
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const domainMap = new Map(data.dominios.map((d) => [d.id, d]));
+    const projectMap = new Map(data.proyectos.map((p) => [p.id, p]));
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    // Estado de cámara 3D
+    let yaw = 0.58;
+    let pitch = 0.34;
+    let targetYaw = yaw;
+    let targetPitch = pitch;
+    let autoOrbit = !reducedMotion;
+    let isDragging = false;
+    let lastX = 0;
+    let lastY = 0;
+    let activeDomain = "all";
+    let showEdges = true;
+    let hoveredId = null;
+    let selectedId = data.proyectos[0]?.id ?? null;
+
+    // Referencias del inspector
+    const elTitle = document.querySelector("[data-pca-title]");
+    const elCoords = document.querySelector("[data-pca-coords]");
+    const elDomainLabel = document.querySelector("[data-pca-domain-label]");
+    const elSummary = document.querySelector("[data-pca-summary]");
+    const elTags = document.querySelector("[data-pca-tags]");
+    const elNeighbors = document.querySelector("[data-pca-neighbors]");
+    const elLinkWrap = document.querySelector("[data-pca-link-wrap]");
+
+    function renderInspector(projectId) {
+      const p = projectMap.get(projectId);
+      if (!p) return;
+      const dom = domainMap.get(p.dominio_principal);
+
+      if (elTitle) elTitle.textContent = p.nombre;
+      if (elCoords) {
+        elCoords.textContent = `(${p.coordenadas.x.toFixed(2)}, ${p.coordenadas.y.toFixed(2)}, ${p.coordenadas.z.toFixed(2)})`;
+      }
+      if (elDomainLabel) {
+        elDomainLabel.textContent = `${dom ? dom.nombre : p.dominio_principal} · ${p.fecha}`;
+      }
+      if (elSummary) {
+        elSummary.textContent = p.resumen_proyecto;
+      }
+      if (elTags) {
+        elTags.innerHTML = p.tecnologias_usadas
+          .slice(0, 6)
+          .map((t) => `<li class="pca-mini-tag">${t}</li>`)
+          .join("");
+      }
+      if (elNeighbors) {
+        elNeighbors.innerHTML = p.vecinos_mas_cercanos
+          .map((n) => {
+            const pct = Math.round(n.similitud * 100);
+            return `<li><button type="button" class="pca-neighbor-btn" data-jump-id="${n.id}"><span>${n.nombre}</span><strong>${pct}%</strong></button></li>`;
+          })
+          .join("");
+        elNeighbors.querySelectorAll("[data-jump-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-jump-id");
+            if (id && projectMap.has(id)) {
+              selectedId = id;
+              renderInspector(id);
+            }
+          });
+        });
+      }
+      if (elLinkWrap) {
+        const repo = p.links_de_interes?.[0];
+        elLinkWrap.innerHTML = repo
+          ? `<a href="${repo.url}" target="_blank" rel="noopener noreferrer" class="pca-inspector-link">${repo.label} ↗</a>`
+          : "";
+      }
+    }
+
+    // Proyección 3D -> 2D con perspectiva suave
+    function project3D(pt, width, height) {
+      const cosY = Math.cos(yaw);
+      const sinY = Math.sin(yaw);
+      const cosP = Math.cos(pitch);
+      const sinP = Math.sin(pitch);
+
+      const x1 = pt.x * cosY - pt.z * sinY;
+      const z1 = pt.x * sinY + pt.z * cosY;
+      const y2 = pt.y * cosP - z1 * sinP;
+      const z2 = pt.y * sinP + z1 * cosP;
+
+      const cameraDist = 3.2;
+      const scale = Math.min(width, height) * 0.42;
+      const perspective = cameraDist / (cameraDist - z2);
+
+      return {
+        sx: width / 2 + x1 * scale * perspective,
+        sy: height / 2 - y2 * scale * perspective,
+        depth: z2,
+        perspective,
+      };
+    }
+
+    let projectedProjects = [];
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(320, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function draw() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const width = rect.width;
+      const height = rect.height;
+
+      if (autoOrbit && !isDragging && !hoveredId) {
+        targetYaw += 0.0024;
+      }
+      yaw += (targetYaw - yaw) * 0.1;
+      pitch += (targetPitch - pitch) * 0.1;
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Anillo guía ecuatorial sutil en papel
+      ctx.save();
+      ctx.strokeStyle = "rgba(120, 112, 100, 0.22)";
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 4]);
+      ctx.beginPath();
+      for (let i = 0; i <= 64; i++) {
+        const a = (i / 64) * Math.PI * 2;
+        const p = project3D({ x: Math.cos(a), y: 0, z: Math.sin(a) }, width, height);
+        if (i === 0) ctx.moveTo(p.sx, p.sy);
+        else ctx.lineTo(p.sx, p.sy);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Ejes PC1, PC2, PC3
+      const axes = [
+        { from: { x: -1.05, y: 0, z: 0 }, to: { x: 1.05, y: 0, z: 0 }, label: "PC1" },
+        { from: { x: 0, y: -1.05, z: 0 }, to: { x: 0, y: 1.05, z: 0 }, label: "PC2" },
+        { from: { x: 0, y: 0, z: -1.05 }, to: { x: 0, y: 0, z: 1.05 }, label: "PC3" },
+      ];
+      ctx.strokeStyle = "rgba(120, 112, 100, 0.24)";
+      ctx.fillStyle = "rgba(118, 109, 97, 0.72)";
+      ctx.font = '10px "JetBrains Mono", monospace';
+      for (const axis of axes) {
+        const a = project3D(axis.from, width, height);
+        const b = project3D(axis.to, width, height);
+        ctx.beginPath();
+        ctx.moveTo(a.sx, a.sy);
+        ctx.lineTo(b.sx, b.sy);
+        ctx.stroke();
+        ctx.fillText(axis.label, b.sx + 4, b.sy + 3);
+      }
+      ctx.restore();
+
+      // Proyectar todos los proyectos
+      const projMap = new Map();
+      projectedProjects = data.proyectos.map((p) => {
+        const screen = project3D(p.coordenadas, width, height);
+        const dom = domainMap.get(p.dominio_principal);
+        const item = {
+          ...p,
+          ...screen,
+          color: dom?.color ?? "#524b43",
+          visible: activeDomain === "all" || p.dominio_principal === activeDomain,
+        };
+        projMap.set(p.id, item);
+        return item;
+      });
+
+      const focusId = hoveredId || selectedId;
+
+      // Aristas de vecinos más cercanos
+      if (showEdges) {
+        for (const p of projectedProjects) {
+          const isFocus = p.id === focusId;
+          for (const nb of p.vecinos_mas_cercanos.slice(0, 2)) {
+            const target = projMap.get(nb.id);
+            if (!target) continue;
+            const bothVisible = p.visible && target.visible;
+            ctx.beginPath();
+            ctx.moveTo(p.sx, p.sy);
+            ctx.lineTo(target.sx, target.sy);
+            if (isFocus || target.id === focusId) {
+              ctx.strokeStyle = "rgba(163, 72, 43, 0.58)";
+              ctx.lineWidth = 1.35;
+            } else {
+              ctx.strokeStyle = bothVisible
+                ? "rgba(82, 75, 67, 0.14)"
+                : "rgba(82, 75, 67, 0.04)";
+              ctx.lineWidth = 0.85;
+            }
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Anclas de dominios (rombos)
+      for (const dom of data.dominios) {
+        const pos = project3D(dom.coordenadas, width, height);
+        const dimmed = activeDomain !== "all" && activeDomain !== dom.id;
+        ctx.save();
+        ctx.globalAlpha = dimmed ? 0.18 : 0.72;
+        ctx.translate(pos.sx, pos.sy);
+        ctx.rotate(Math.PI / 4);
+        ctx.strokeStyle = dom.color;
+        ctx.lineWidth = 1.3;
+        ctx.strokeRect(-4, -4, 8, 8);
+        ctx.restore();
+
+        if (!dimmed) {
+          ctx.save();
+          ctx.fillStyle = dom.color;
+          ctx.globalAlpha = 0.72;
+          ctx.font = '10px "JetBrains Mono", monospace';
+          ctx.fillText(dom.short, pos.sx + 9, pos.sy + 3);
+          ctx.restore();
+        }
+      }
+
+      // Ordenar proyectos por profundidad (painter's algorithm)
+      const sorted = [...projectedProjects].sort((a, b) => a.depth - b.depth);
+      for (const p of sorted) {
+        const isFocus = p.id === focusId;
+        const baseRadius = p.destacado ? 6.2 : 4.3;
+        const r = baseRadius * (0.78 + p.perspective * 0.25) + (isFocus ? 2 : 0);
+        const alpha = p.visible ? Math.min(1, Math.max(0.45, 0.65 + p.depth * 0.35)) : 0.14;
+
+        ctx.save();
+        ctx.globalAlpha = isFocus ? 1 : alpha;
+
+        // Halo doble para proyectos destacados o enfocados
+        if (p.destacado || isFocus) {
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, r + 4.2, 0, Math.PI * 2);
+          ctx.strokeStyle = isFocus ? "#a3482b" : p.color;
+          ctx.lineWidth = isFocus ? 1.5 : 1;
+          ctx.stroke();
+        }
+
+        // Nodo principal
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        ctx.strokeStyle = "#faf7f0";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        // Etiqueta flotante para nodo enfocado
+        if (isFocus) {
+          const shortTitle =
+            p.nombre.length > 36 ? p.nombre.slice(0, 35) + "…" : p.nombre;
+          ctx.font = '500 11px "Plus Jakarta Sans", sans-serif';
+          const tw = ctx.measureText(shortTitle).width;
+          const bx = Math.min(width - tw - 16, Math.max(10, p.sx + 12));
+          const by = Math.max(22, p.sy - 12);
+
+          ctx.fillStyle = "rgba(250, 247, 240, 0.94)";
+          ctx.strokeStyle = "#b9ae9a";
+          ctx.lineWidth = 1;
+          ctx.fillRect(bx - 6, by - 13, tw + 12, 20);
+          ctx.strokeRect(bx - 6, by - 13, tw + 12, 20);
+
+          ctx.fillStyle = "#1e1c19";
+          ctx.fillText(shortTitle, bx, by);
+        }
+        ctx.restore();
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    function findHit(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      let best = null;
+      let bestDist = 18;
+
+      for (const p of projectedProjects) {
+        if (!p.visible) continue;
+        const d = Math.hypot(p.sx - x, p.sy - y);
+        if (d < bestDist) {
+          bestDist = d;
+          best = p;
+        }
+      }
+      return best;
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      isDragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (isDragging) {
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        targetYaw += dx * 0.008;
+        targetPitch = Math.max(-1.25, Math.min(1.25, targetPitch + dy * 0.008));
+        lastX = e.clientX;
+        lastY = e.clientY;
+        return;
+      }
+      const hit = findHit(e.clientX, e.clientY);
+      hoveredId = hit ? hit.id : null;
+      canvas.style.cursor = hit ? "pointer" : "grab";
+    });
+
+    canvas.addEventListener("pointerup", (e) => {
+      const hit = findHit(e.clientX, e.clientY);
+      if (hit && Math.hypot(e.clientX - lastX, e.clientY - lastY) < 4) {
+        selectedId = hit.id;
+        renderInspector(hit.id);
+      }
+      isDragging = false;
+    });
+
+    canvas.addEventListener("pointerleave", () => {
+      hoveredId = null;
+      isDragging = false;
+    });
+
+    // Filtros por dominio
+    document.querySelectorAll("[data-pca-domain]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeDomain = btn.getAttribute("data-pca-domain") || "all";
+        document
+          .querySelectorAll("[data-pca-domain]")
+          .forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+      });
+    });
+
+    // Toggle de conexiones
+    const edgeBtn = document.querySelector("[data-pca-toggle-edges]");
+    edgeBtn?.addEventListener("click", () => {
+      showEdges = !showEdges;
+      edgeBtn.classList.toggle("is-active", showEdges);
+    });
+
+    // Botón centrar
+    document
+      .querySelector("[data-pca-reset]")
+      ?.addEventListener("click", () => {
+        targetYaw = 0.58;
+        targetPitch = 0.34;
+        autoOrbit = !reducedMotion;
+      });
+
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+    if (selectedId) renderInspector(selectedId);
+    requestAnimationFrame(draw);
+  })();
+</script>
+
+<style>
+  .pca-shell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .pca-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .pca-filters,
+  .pca-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .pca-chip,
+  .pca-control-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--surface-paper);
+    color: var(--ink-secondary);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    cursor: pointer;
+    transition:
+      border-color 0.18s ease,
+      background-color 0.18s ease,
+      color 0.18s ease;
+  }
+
+  .pca-chip:hover,
+  .pca-control-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--ink-primary);
+  }
+
+  .pca-chip.is-active,
+  .pca-control-btn.is-active {
+    background-color: var(--ink-primary);
+    border-color: var(--ink-primary);
+    color: var(--surface-paper);
+  }
+
+  .pca-chip__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .pca-stage-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr);
+    gap: var(--space-5);
+    align-items: stretch;
+  }
+
+  .pca-canvas-card {
+    gap: var(--space-3);
+  }
+
+  .pca-canvas-meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+
+  .pca-canvas-wrap {
+    position: relative;
+    width: 100%;
+    height: 410px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background:
+      radial-gradient(
+        circle at 50% 50%,
+        rgba(250, 247, 240, 0.9),
+        rgba(233, 227, 214, 0.55)
+      );
+    overflow: hidden;
+  }
+
+  #pca-constellation-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .pca-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+
+  .pca-legend__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .pca-legend__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--ink-secondary);
+  }
+
+  .pca-legend__dot--featured {
+    background-color: var(--accent-terracotta);
+    box-shadow: 0 0 0 2px var(--surface-paper), 0 0 0 3px var(--accent-terracotta);
+  }
+
+  .pca-legend__diamond {
+    width: 8px;
+    height: 8px;
+    border: 1.5px solid var(--accent-mineral);
+    transform: rotate(45deg);
+  }
+
+  .pca-inspector {
+    gap: var(--space-3);
+  }
+
+  .pca-inspector__eyebrow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .pca-inspector__coords {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+
+  .pca-inspector__domain {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--accent-mineral);
+  }
+
+  .pca-inspector__summary {
+    font-size: var(--text-sm);
+    color: var(--ink-secondary);
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .pca-inspector__block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .pca-inspector__label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--ink-muted);
+  }
+
+  .pca-inspector__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .pca-inspector__tags :global(.pca-mini-tag) {
+    padding: 0.16rem 0.45rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-tinted);
+    border: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-secondary);
+  }
+
+  .pca-inspector__neighbors {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .pca-inspector__neighbors :global(.pca-neighbor-btn) {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding: 0.4rem 0.55rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+  }
+
+  .pca-inspector__neighbors :global(.pca-neighbor-btn:hover) {
+    border-color: var(--accent-terracotta);
+    background-color: var(--surface-paper);
+  }
+
+  .pca-inspector__neighbors :global(.pca-neighbor-btn strong) {
+    font-family: var(--font-mono);
+    color: var(--accent-terracotta);
+    flex-shrink: 0;
+  }
+
+  .pca-inspector__footer {
+    margin-top: auto;
+    padding-top: var(--space-2);
+  }
+
+  .pca-inspector__footer :global(.pca-inspector-link) {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--accent-terracotta);
+    text-decoration: none;
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--accent-terracotta) 40%, transparent);
+    padding-bottom: 2px;
+  }
+
+  @media (max-width: 960px) {
+    .pca-stage-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pca-canvas-wrap {
+      height: 350px;
+    }
+  }
+</style>

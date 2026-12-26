@@ -1,0 +1,76 @@
+---
+export interface Props {
+  href: string;
+  variant?: "inline" | "button" | "ghost";
+  external?: boolean;
+}
+
+const { href, variant = "inline", external = false } = Astro.props;
+const externalAttrs = external
+  ? { target: "_blank", rel: "noopener noreferrer" }
+  : {};
+---
+
+<a
+  href={href}
+  class:list={["atom-link", `atom-link--${variant}`]}
+  {...externalAttrs}
+>
+  <slot />
+  {external && <span class="atom-link__arrow" aria-hidden="true">↗</span>}
+</a>
+
+<style>
+  .atom-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    text-decoration: none;
+    font-size: var(--text-sm);
+    transition: color 0.16s ease, border-color 0.16s ease,
+      background-color 0.16s ease;
+  }
+
+  .atom-link--inline {
+    color: var(--accent-terracotta);
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--accent-terracotta) 40%, transparent);
+    padding-bottom: 1px;
+  }
+
+  .atom-link--inline:hover {
+    border-bottom-color: var(--accent-terracotta);
+  }
+
+  .atom-link--button {
+    padding: 0.6rem 1.05rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--ink-primary);
+    color: var(--surface-paper);
+    border: 1px solid var(--ink-primary);
+    font-weight: 500;
+  }
+
+  .atom-link--button:hover {
+    background-color: var(--accent-terracotta);
+    border-color: var(--accent-terracotta);
+  }
+
+  .atom-link--ghost {
+    padding: 0.6rem 1.05rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-paper);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-strong);
+    font-weight: 500;
+  }
+
+  .atom-link--ghost:hover {
+    border-color: var(--ink-primary);
+  }
+
+  .atom-link__arrow {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+  }
+</style>

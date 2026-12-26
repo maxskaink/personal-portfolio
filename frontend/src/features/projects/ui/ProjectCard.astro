@@ -1,0 +1,171 @@
+---
+import Heading from "@shared/ui/atoms/Heading.astro";
+import ActionLink from "@shared/ui/atoms/ActionLink.astro";
+import Tag from "@shared/ui/atoms/Tag.astro";
+import CardFrame from "@shared/ui/molecules/CardFrame.astro";
+import TagList from "@shared/ui/molecules/TagList.astro";
+import type { Proyecto } from "../types";
+
+export interface Props {
+  project: Proyecto;
+  lead?: boolean;
+  index?: number;
+}
+
+const { project, lead = false, index = 0 } = Astro.props;
+
+const AUTHORSHIP_LABELS: Record<string, string> = {
+  propio: "Propio",
+  grupal: "Grupal",
+  colaboracion_externa: "Colaboración",
+  investigacion: "Investigación",
+};
+
+const authorshipLabel =
+  AUTHORSHIP_LABELS[project.tipo_autoria] ?? project.tipo_autoria;
+const highlightMetric = project.metricas_o_logros?.[0];
+---
+
+<div
+  class:list={["project-slot", { "project-slot--lead": lead }]}
+  data-reveal
+  style={`--reveal-delay: ${Math.min(index, 5) * 65}ms`}
+>
+  <CardFrame padded={lead ? "lg" : "md"} class="project-card">
+    <div class="project-card__meta">
+      <span class="project-card__date">{project.fecha}</span>
+      <div class="project-card__badges">
+        <Tag tone="neutral">{project.categoria}</Tag>
+        <Tag tone="terracotta">{authorshipLabel}</Tag>
+      </div>
+    </div>
+
+    <Heading as="h3" size={lead ? "md" : "sm"}>{project.nombre}</Heading>
+    <p
+      class:list={[
+        "project-card__summary",
+        { "project-card__summary--lead": lead },
+      ]}
+    >
+      {project.resumen_proyecto}
+    </p>
+
+    {
+      highlightMetric && (
+        <p class="project-card__metric">
+          <span class="project-card__metric-label">Logro</span>
+          <span>{highlightMetric}</span>
+        </p>
+      )
+    }
+
+    <div class="project-card__footer">
+      <TagList
+        items={project.tecnologias_usadas}
+        maxVisible={lead ? 8 : 5}
+        tone={lead ? "mineral" : "neutral"}
+      />
+
+      {
+        project.links_de_interes.length > 0 && (
+          <div class="project-card__links">
+            {project.links_de_interes.slice(0, 2).map((link) => (
+              <ActionLink href={link.url} external>
+                {link.label}
+              </ActionLink>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </CardFrame>
+</div>
+
+<style>
+  .project-slot {
+    height: 100%;
+  }
+
+  .project-slot--lead {
+    grid-column: span 2;
+  }
+
+  .project-card {
+    height: 100%;
+  }
+
+  .project-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .project-card__date {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+
+  .project-card__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .project-card__summary {
+    font-size: var(--text-sm);
+    color: var(--ink-secondary);
+    flex-grow: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .project-card__summary--lead {
+    font-size: var(--text-base);
+    -webkit-line-clamp: 5;
+    max-width: 78ch;
+  }
+
+  .project-card__metric {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border-left: 2px solid var(--accent-terracotta);
+    background-color: var(--surface-canvas);
+    font-size: var(--text-xs);
+    color: var(--ink-primary);
+  }
+
+  .project-card__metric-label {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-terracotta);
+    flex-shrink: 0;
+  }
+
+  .project-card__footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .project-card__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+
+  @media (max-width: 780px) {
+    .project-slot--lead {
+      grid-column: span 1;
+    }
+  }
+</style>

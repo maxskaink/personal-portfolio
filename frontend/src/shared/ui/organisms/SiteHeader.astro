@@ -1,0 +1,113 @@
+---
+import BrandMark from "../atoms/BrandMark.astro";
+
+export interface NavItem {
+  label: string;
+  href: string;
+}
+
+export interface Props {
+  brand: string;
+  items: NavItem[];
+}
+
+const { brand, items } = Astro.props;
+---
+
+<header class="org-header">
+  <div class="container org-header__inner">
+    <a href="#inicio" class="org-header__brand">
+      <BrandMark size={30} />
+      <span class="org-header__name">{brand}</span>
+    </a>
+
+    <nav aria-label="Navegación principal">
+      <ul class="org-header__nav">
+        {
+          items.map((item) => (
+            <li>
+              <a href={item.href} class="org-header__link">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .org-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background-color: color-mix(in srgb, var(--surface-canvas) 90%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .org-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 4.25rem;
+    flex-wrap: wrap;
+    padding-block: var(--space-2);
+  }
+
+  .org-header__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .org-header__brand:hover :global(.atom-brand-mark) {
+    transform: rotate(-8deg);
+  }
+
+  .org-header__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+
+  .org-header__link {
+    position: relative;
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding-bottom: 3px;
+    transition: color 0.18s ease;
+  }
+
+  .org-header__link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background-color: var(--accent-terracotta);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.24s var(--ease-paper);
+  }
+
+  .org-header__link:hover {
+    color: var(--ink-primary);
+  }
+
+  .org-header__link:hover::after {
+    transform: scaleX(1);
+  }
+</style>

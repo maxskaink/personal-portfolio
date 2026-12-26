@@ -1,0 +1,33 @@
+---
+import SectionHeader from "@shared/ui/molecules/SectionHeader.astro";
+import { getTechnicalDomains } from "../data/domains.repository";
+import DomainCard from "./DomainCard.astro";
+
+const domains = getTechnicalDomains();
+---
+
+<section id="dominios" class="section">
+  <div class="container">
+    <SectionHeader
+      index="01"
+      title="Dominios técnicos"
+      description="Áreas principales en las que diseño, construyo e investigo sistemas de software."
+    />
+
+    <div class="domains-grid">
+      {
+        domains.map((domain, index) => (
+          <DomainCard domain={domain} index={index} />
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .domains-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+    gap: var(--space-5);
+  }
+</style>

@@ -1,0 +1,76 @@
+---
+import Heading from "../atoms/Heading.astro";
+
+export interface Props {
+  index: string;
+  title: string;
+  description?: string;
+}
+
+const { index, title, description } = Astro.props;
+---
+
+<header class="mol-section-header" data-reveal>
+  <div class="mol-section-header__plate">
+    <span class="mol-section-header__index">LÁM. {index}</span>
+    <span class="mol-section-header__rule" aria-hidden="true"></span>
+  </div>
+  <div class="mol-section-header__body">
+    <Heading as="h2" size="lg">{title}</Heading>
+    {description && <p class="mol-section-header__desc">{description}</p>}
+  </div>
+</header>
+
+<style>
+  .mol-section-header {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: var(--space-5);
+    align-items: baseline;
+    margin-bottom: var(--space-6);
+  }
+
+  .mol-section-header__plate {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .mol-section-header__index {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--accent-terracotta);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .mol-section-header__rule {
+    height: 1px;
+    flex-grow: 1;
+    background-color: var(--border-strong);
+  }
+
+  .mol-section-header__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .mol-section-header__desc {
+    max-width: 64ch;
+    color: var(--ink-secondary);
+    font-size: var(--text-base);
+  }
+
+  @media (max-width: 720px) {
+    .mol-section-header {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+
+    .mol-section-header__rule {
+      max-width: 4rem;
+    }
+  }
+</style>
