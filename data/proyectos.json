@@ -1,0 +1,434 @@
+{
+  "schema_version": "1.0.0",
+  "ultima_actualizacion": "2026-12-26",
+  "autor": "Miguel Ángel Calambas Vivas",
+  "fuente": "3. Resources/Trayectoria profesional/Proyectos y experiencia.md",
+  "proyectos": [
+    {
+      "id": "trabajo-de-grado-ovsp-llm",
+      "nombre": "Optimización de Sistemas LLM (RAG + MCP + Agentes) — Trabajo de Grado (OVSP)",
+      "fecha": "2026",
+      "estado": "en_progreso",
+      "categoria": "IA / LLMs e Investigación",
+      "tipo_autoria": "investigacion",
+      "destacado": true,
+      "resumen_proyecto": "Trabajo de grado en colaboración con el Observatorio (OVSP) compuesto por una revisión de alcance sistemática sobre optimización de sistemas LLM (2023-2026, filtrando 2,277 registros hasta 46 estudios primarios, manuscrito en LaTeX para revista Springer Q1) y el diseño e implementación iterativa de un framework de optimización y evaluación para un sistema RAG + MCP + agente desplegado localmente en GPU (NVIDIA RTX 4500) para 10-15 usuarios concurrentes.",
+      "tecnologias_usadas": [
+        "Python",
+        "Inferencia local de LLMs en GPU",
+        "LangGraph",
+        "RAG",
+        "MCP (FastMCP)",
+        "Embeddings y reranking cuantizados en CPU",
+        "Almacenamiento vectorial y búsqueda híbrida",
+        "Docker",
+        "Docker Compose",
+        "Google Colab (GPU L4)",
+        "NVIDIA RTX 4500",
+        "LaTeX"
+      ],
+      "decisiones_tomadas": [
+        "Priorizar despliegue local en GPU NVIDIA RTX 4500 frente a dependencia total de nube por alta disponibilidad y control de costos.",
+        "Estructurar el framework en 3 versiones iterativas (v1 estructura base, v2 lineamientos de optimización derivados de la revisión de literatura, v3 monitoreo) en lugar de un diseño monolítico inicial.",
+        "Estabilizar prompts y orden determinista de herramientas para maximizar Automatic Prefix Caching (APC) en el motor de inferencia.",
+        "Habilitar cuantización de KV Cache y telemetría de memoria/tokens junto con Function Calling Accuracy (FCA) para equilibrar calidad de respuesta y concurrencia.",
+        "Implementar tool calling en paralelo con FastMCP asíncrono, poda de memoria en 2 fases, recuperación selectiva de herramientas, offload de payloads y model routing.",
+        "Mover el pipeline RAG a CPU usando embeddings/reranking cuantizados con almacenamiento vectorial persistente y búsqueda híbrida (FTS + RRF) para liberar VRAM de la GPU al LLM.",
+        "Construir una plataforma propia de evaluación y comparación (tesis_app con servidor MCP y exportación a JSON/Markdown/LaTeX/PDF) y automatizar benchmarks reproducibles en Google Colab L4 antes del despliegue en sitio."
+      ],
+      "contribucion_propia": "Conducción de la revisión de alcance sistemática, redacción del manuscrito en inglés en LaTeX, diseño iterativo del framework, implementación de la primera adaptación del agente/RAG y desarrollo de la plataforma de evaluación comparativa tesis_app.",
+      "metricas_o_logros": [
+        "2,277 registros cribados hasta 46 estudios primarios con evaluación crítica de calidad.",
+        "Manuscrito en inglés en LaTeX listo para envío a revista Springer Q1 (Artificial Intelligence Review).",
+        "Primera adaptación completa del sistema RAG + MCP + agente probada en Colab L4 para 10-15 usuarios concurrentes."
+      ],
+      "links_de_interes": [
+        {
+          "label": "Perfil GitHub",
+          "url": "https://github.com/maxskaink",
+          "tipo": "perfil"
+        }
+      ]
+    },
+    {
+      "id": "pricetracker-colaboracion",
+      "nombre": "PriceTracker (Colaboración) — Integración Python + Spring Boot",
+      "fecha": "2026-03",
+      "estado": "completado",
+      "categoria": "Backend / Microservicios",
+      "tipo_autoria": "colaboracion_externa",
+      "destacado": true,
+      "resumen_proyecto": "Extensión colaborativa de PriceTracker que integra los microservicios de scraping y normalización en Python con una API en Spring Boot (REST, WebSocket/STOMP, correo y Firebase), comunicados mediante RabbitMQ sobre MongoDB y PostgreSQL.",
+      "tecnologias_usadas": [
+        "Python",
+        "Java",
+        "Spring Boot",
+        "WebSocket / STOMP",
+        "RabbitMQ",
+        "MongoDB",
+        "PostgreSQL",
+        "Firebase",
+        "Docker Compose"
+      ],
+      "decisiones_tomadas": [
+        "Desacoplar el normalizador respecto a MongoDB para evitar acoplamiento directo a la base de datos del scraper y depender únicamente de eventos.",
+        "Documentar explícitamente la arquitectura y el seguimiento de búsquedas para facilitar la integración entre servicios Python y Spring Boot."
+      ],
+      "contribucion_propia": "5 commits verificados: implementación inicial del scraper con RabbitMQ/MongoDB, seguimiento de búsquedas, documentación de arquitectura y desacoplamiento del normalizador respecto a MongoDB.",
+      "metricas_o_logros": [
+        "5 commits verificados integrando servicios Python con ecosistema Spring Boot."
+      ],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub (Crownyny/PriceTracker)",
+          "url": "https://github.com/Crownyny/PriceTracker",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "fatiguemonitor-iot",
+      "nombre": "FatigueMonitorIoT — Sistema IoT Edge con Visión por Computador",
+      "fecha": "2026-05",
+      "estado": "completado",
+      "categoria": "IoT Edge / Visión por Computador",
+      "tipo_autoria": "colaboracion_externa",
+      "destacado": true,
+      "resumen_proyecto": "Nodo IoT en edge sobre Raspberry Pi para monitoreo biomecánico y detección de fatiga en tiempo real sin dependencia de la nube. Cuenta con capa de hardware aislada (cámara/GPIO), servicio de visión por computador, motor de decisiones local y API comunicada por MQTT y REST/WebSockets con el frontend.",
+      "tecnologias_usadas": [
+        "Python",
+        "Raspberry Pi",
+        "Visión por Computador (Landmarks)",
+        "MQTT",
+        "REST",
+        "WebSockets",
+        "GPIO",
+        "Docker Compose"
+      ],
+      "decisiones_tomadas": [
+        "Ejecutar inferencia y Decision Engine localmente en Raspberry Pi (edge computing) para eliminar latencia y dependencia de conectividad a la nube.",
+        "Aislar la capa de hardware (cámara y GPIO) del resto de los servicios para facilitar pruebas y mantenibilidad.",
+        "Combinar MQTT para telemetría/eventos del dispositivo con REST y WebSockets para visualización en tiempo real en el frontend."
+      ],
+      "contribucion_propia": "22 commits verificados: lógica de detección de fatiga y fallos biomecánicos, procesamiento de landmarks de visión por computador y ajustes en la capa de hardware y vídeo.",
+      "metricas_o_logros": [
+        "22 commits verificados en procesamiento de landmarks, detección de fatiga y capa de hardware/vídeo."
+      ],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub (santiago1scan/FatigueMonitorIoT)",
+          "url": "https://github.com/santiago1scan/FatigueMonitorIoT",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "proyecto-microservicios-multitenant",
+      "nombre": "Plataforma de Microservicios Multitenant (Go + Kong + Consul)",
+      "fecha": "2025-10",
+      "estado": "completado",
+      "categoria": "Backend / Microservicios",
+      "tipo_autoria": "propio",
+      "destacado": true,
+      "resumen_proyecto": "Plataforma modular de microservicios (usuarios, productos, tenants y shipping) construida en Go con frontend en Angular, service discovery con Consul, mensajería asíncrona con RabbitMQ, persistencia en PostgreSQL y un plugin propio en Kong API Gateway para enrutamiento multitenant.",
+      "tecnologias_usadas": [
+        "Go",
+        "Angular",
+        "Kong API Gateway",
+        "Consul",
+        "RabbitMQ",
+        "PostgreSQL",
+        "Docker Compose"
+      ],
+      "decisiones_tomadas": [
+        "Desarrollar un plugin personalizado en Kong API Gateway para extraer el tenant desde la URL e inyectar la cabecera X-Tenant-ID, centralizando el aislamiento multitenant en el borde.",
+        "Incorporar Consul para service discovery dinámico y balanceo de carga entre servicios.",
+        "Separar el dominio en microservicios independientes (usuarios, productos, tenants, shipping) comunicados asíncronamente vía RabbitMQ."
+      ],
+      "contribucion_propia": "Diseño e implementación completa de la arquitectura, microservicios en Go, plugin de Kong y orquestación con Docker Compose.",
+      "metricas_o_logros": [
+        "Multitenencia centralizada mediante plugin propio en Kong API Gateway."
+      ],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub",
+          "url": "https://github.com/maxskaink/proyecto-microservicios",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sistema-prestamos-almacen-requisitos",
+      "nombre": "Ingeniería de Requisitos — Sistema de Préstamos de Almacén Universitario",
+      "fecha": "2026",
+      "estado": "completado",
+      "categoria": "Ingeniería de Software / Requisitos",
+      "tipo_autoria": "grupal",
+      "destacado": true,
+      "resumen_proyecto": "Proyecto de levantamiento, especificación y validación de requisitos directamente con el usuario final (almacenista universitario) para un sistema de préstamos de bienes, cubriendo préstamo rápido, recepción parcial, devoluciones y estado reservado, junto con gestión de entregables y acta de cierre.",
+      "tecnologias_usadas": [
+        "Ingeniería de Requisitos",
+        "Historias de Usuario (HU)",
+        "Criterios de Aceptación (CA)",
+        "Trello",
+        "Scrum / Kanban",
+        "Documentación técnica"
+      ],
+      "decisiones_tomadas": [
+        "Validar iterativamente los flujos críticos directamente con el almacenista para ajustar listas, préstamo rápido y recepción parcial de bienes.",
+        "Separar el alcance en una fase cerrable (préstamos, devoluciones y estado reservado) y documentar explícitamente fases futuras (inventario, mantenimiento, perfiles e informes) en el acta de finalización."
+      ],
+      "contribucion_propia": "Levantamiento y validación directa con el usuario final, especificación de HU y CA, seguimiento en Trello, compilación documental y redacción del acta de finalización.",
+      "metricas_o_logros": [
+        "Entrega formal y cierre documental validado con el usuario final."
+      ],
+      "links_de_interes": []
+    },
+    {
+      "id": "viva-segura-hackathon",
+      "nombre": "VIVA SEGURA — Dashboard Geográfico de Prevención (Hackathon TalentoTECH)",
+      "fecha": "2024-07",
+      "estado": "completado",
+      "categoria": "Full-Stack / Frontend",
+      "tipo_autoria": "grupal",
+      "destacado": true,
+      "resumen_proyecto": "Prototipo frontend de dashboard con visualización geográfica de alertas para la prevención de violencia de género, desarrollado en 33 horas continuas para el reto de la Secretaría de la Mujer de Popayán en la Hackathon TalentoTECH Popayán 2.",
+      "tecnologias_usadas": [
+        "React",
+        "Vite",
+        "JavaScript",
+        "pigeon-maps",
+        "HTML5",
+        "CSS3"
+      ],
+      "decisiones_tomadas": [
+        "Priorizar un stack ligero (React + Vite + pigeon-maps) para lograr un prototipo funcional con mapas interactivos dentro del límite de 33 horas.",
+        "Enfocar la interfaz en visualización clara de alertas georreferenciadas alineadas al reto social de la Secretaría de la Mujer."
+      ],
+      "contribucion_propia": "Análisis del reto y desarrollo del dashboard frontend junto a una compañera de equipo en 33 horas continuas.",
+      "metricas_o_logros": [
+        "3.º puesto general entre 11 equipos (66.69/100) evaluado por jurado nacional e internacional.",
+        "Premio Ganador Virtual."
+      ],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub (mujerVive)",
+          "url": "https://github.com/maxskaink/mujerVive",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "proyecto-software3-sera",
+      "nombre": "SERA — Sistema de Evaluación de Resultados de Aprendizaje",
+      "fecha": "2025-04",
+      "estado": "completado",
+      "categoria": "Full-Stack / Microservicios",
+      "tipo_autoria": "grupal",
+      "destacado": true,
+      "resumen_proyecto": "Sistema académico distribuido para la evaluación de resultados de aprendizaje, construido con arquitectura de microservicios en Spring Boot, frontend en Angular 19, autenticación con Firebase Auth y persistencia en PostgreSQL.",
+      "tecnologias_usadas": [
+        "Angular 19",
+        "Java",
+        "Spring Boot",
+        "PostgreSQL",
+        "Firebase Authentication",
+        "Docker Compose"
+      ],
+      "decisiones_tomadas": [
+        "Aplicar Repository Pattern y separación por microservicios en Spring Boot para mantener limpio el dominio académico.",
+        "Delegar la gestión de identidad y autenticación a Firebase Auth para acelerar la integración segura con el frontend Angular 19."
+      ],
+      "contribucion_propia": "Co-desarrollo de microservicios en Spring Boot, APIs REST y componentes de integración.",
+      "metricas_o_logros": [
+        "Arquitectura full-stack distribuida contenerizada con Docker Compose."
+      ],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub",
+          "url": "https://github.com/maxskaink/proyecto-software3",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "proyect01-api-go",
+      "nombre": "proyect01-API-Go — API REST por Capas en Go y MongoDB",
+      "fecha": "2024-10",
+      "estado": "completado",
+      "categoria": "Backend / APIs",
+      "tipo_autoria": "propio",
+      "destacado": false,
+      "resumen_proyecto": "API REST de gestión de usuarios en Go con Fiber y MongoDB estructurada en arquitectura por capas (rutas, controladores, servicios y repositorios basados en interfaces), con JWT, paginación, hash de contraseñas, Docker e integración continua.",
+      "tecnologias_usadas": [
+        "Go",
+        "Fiber",
+        "MongoDB",
+        "JWT",
+        "Docker",
+        "CI"
+      ],
+      "decisiones_tomadas": [
+        "Separar responsabilidades mediante capas desacopladas con interfaces en la capa de repositorio para facilitar pruebas y sustitución de persistencia."
+      ],
+      "contribucion_propia": "Diseño e implementación completa de la API y flujo de CI.",
+      "metricas_o_logros": [],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub",
+          "url": "https://github.com/maxskaink/proyect01-API-Go",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "firstapigo",
+      "nombre": "firstAPIGo — Aplicación Full-Stack Go + React TypeScript",
+      "fecha": "2024-09",
+      "estado": "completado",
+      "categoria": "Full-Stack",
+      "tipo_autoria": "propio",
+      "destacado": false,
+      "resumen_proyecto": "Aplicación cliente-servidor tipada compuesta por una API en Go (Fiber + MongoDB) y un frontend moderno en React + TypeScript + Vite con React Query, contenerizada con Docker.",
+      "tecnologias_usadas": [
+        "Go",
+        "Fiber",
+        "MongoDB",
+        "React",
+        "TypeScript",
+        "Vite",
+        "React Query",
+        "Docker"
+      ],
+      "decisiones_tomadas": [
+        "Adoptar TypeScript y React Query en el cliente para garantizar tipado extremo a extremo y manejo consistente del estado asíncrono."
+      ],
+      "contribucion_propia": "Desarrollo completo de backend y frontend.",
+      "metricas_o_logros": [],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub",
+          "url": "https://github.com/maxskaink/firstAPIGo",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "prueba01-express",
+      "nombre": "prueba01-express — API REST con Express, PostgreSQL y Carga de Archivos",
+      "fecha": "2024-07",
+      "estado": "completado",
+      "categoria": "Backend / APIs",
+      "tipo_autoria": "propio",
+      "destacado": false,
+      "resumen_proyecto": "API REST en Node.js y Express conectada a PostgreSQL mediante pg para gestión de usuarios y carga de archivos con autenticación JWT, Multer y logging HTTP con Morgan, orquestada con Docker Compose.",
+      "tecnologias_usadas": [
+        "Node.js",
+        "Express",
+        "PostgreSQL (pg)",
+        "JWT",
+        "Multer",
+        "Morgan",
+        "Docker Compose"
+      ],
+      "decisiones_tomadas": [
+        "Usar consultas directas parametrizadas con pg y middleware dedicados (Multer, JWT, Morgan) para mantener control total sobre el flujo de peticiones."
+      ],
+      "contribucion_propia": "Desarrollo completo de la API y configuración Docker Compose.",
+      "metricas_o_logros": [],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub",
+          "url": "https://github.com/maxskaink/prueba01-express",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "codigo-clasificacion-supervisada",
+      "nombre": "Clasificación Supervisada sobre Datos de Natalidad DANE (2015)",
+      "fecha": "2024-12",
+      "estado": "completado",
+      "categoria": "Ciencia de Datos / ML",
+      "tipo_autoria": "grupal",
+      "destacado": false,
+      "resumen_proyecto": "Análisis exploratorio de datos y entrenamiento/evaluación de modelos de clasificación supervisada (KNN y SVC) sobre registros públicos de natalidad del DANE (2015) en Python y Jupyter Notebook.",
+      "tecnologias_usadas": [
+        "Python",
+        "Jupyter Notebook",
+        "Scikit-learn",
+        "KNN",
+        "SVC"
+      ],
+      "decisiones_tomadas": [
+        "Comparar múltiples clasificadores supervisados (KNN frente a SVC) tras limpieza y análisis exploratorio del conjunto de datos del DANE."
+      ],
+      "contribucion_propia": "Co-desarrollo del análisis exploratorio y evaluación de modelos en Python.",
+      "metricas_o_logros": [],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub",
+          "url": "https://github.com/maxskaink/Codigo-ClasificacionSupervisada",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sistemas-distribuidos-rpc",
+      "nombre": "sistemasDistribuidosRPC — Simulación Distribuida en C con RPC",
+      "fecha": "2025-03",
+      "estado": "completado",
+      "categoria": "Sistemas Distribuidos / Bajo Nivel",
+      "tipo_autoria": "grupal",
+      "destacado": false,
+      "resumen_proyecto": "Simulación de sistema distribuido en lenguaje C utilizando llamadas a procedimientos remotos (RPC) mediante contratos de interfaz .x y stubs autogenerados.",
+      "tecnologias_usadas": [
+        "C",
+        "RPC",
+        "Interfaces .x",
+        "Linux"
+      ],
+      "decisiones_tomadas": [
+        "Definir contratos explícitos en archivos .x para generar stubs cliente-servidor y desacoplar la lógica remota de la serialización en red."
+      ],
+      "contribucion_propia": "Rol documentado: desarrollador del servidor RPC.",
+      "metricas_o_logros": [],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub",
+          "url": "https://github.com/maxskaink/sistemasDistribuidosRPC",
+          "tipo": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "lectura-particiones-disco",
+      "nombre": "ListPart — Inspector CLI de Particiones MBR y GPT en C",
+      "fecha": "2024-11",
+      "estado": "completado",
+      "categoria": "Sistemas Operativos / Bajo Nivel",
+      "tipo_autoria": "grupal",
+      "destacado": false,
+      "resumen_proyecto": "Herramienta de línea de comandos (ListPart) escrita en C y compilada con Make para leer e inspeccionar tablas de particiones de disco en formatos MBR y GPT a bajo nivel.",
+      "tecnologias_usadas": [
+        "C",
+        "Make",
+        "Linux",
+        "MBR",
+        "GPT"
+      ],
+      "decisiones_tomadas": [
+        "Parsear directamente estructuras binarias de sectores de disco en C para soportar tanto esquemas tradicionales MBR como tablas modernas GPT."
+      ],
+      "contribucion_propia": "Co-desarrollo de la herramienta CLI en C.",
+      "metricas_o_logros": [],
+      "links_de_interes": [
+        {
+          "label": "Repositorio GitHub",
+          "url": "https://github.com/maxskaink/lectura_partciciones_disco",
+          "tipo": "repositorio"
+        }
+      ]
+    }
+  ]
+}

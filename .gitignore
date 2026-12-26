@@ -16,8 +16,9 @@ cdk.out/
 *.pem
 *.key
 
-# Node.js / Frontend / Full-Stack (Vite, React, Next.js, TypeScript)
+# Node.js / Frontend / Full-Stack (Astro, Vite, React, Next.js, TypeScript)
 node_modules/
+.astro/
 dist/
 dist-ssr/
 build/
