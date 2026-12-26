@@ -13,6 +13,8 @@
   },
   "dependencies": {
     "@aws-sdk/client-amplify": "^3.750.0",
+    "@aws-sdk/client-iam": "^3.750.0",
+    "@aws-sdk/client-sts": "^3.750.0",
     "dotenv": "^16.4.7"
   },
   "devDependencies": {

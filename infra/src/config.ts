@@ -21,6 +21,7 @@ export interface AmplifyDeployConfig {
   readonly githubToken?: string;
   readonly stage: Stage;
   readonly waitForDeploy: boolean;
+  readonly iamServiceRoleArn?: string;
   readonly amplifyYmlPath: string;
 }
 
@@ -69,6 +70,7 @@ export function loadConfig(options: LoadConfigOptions = {}): AmplifyDeployConfig
   const githubToken = readOptional("GITHUB_TOKEN");
   const stage = parseStage(process.env["AMPLIFY_STAGE"]);
   const waitForDeploy = parseBoolean(process.env["WAIT_FOR_DEPLOY"], true);
+  const iamServiceRoleArn = readOptional("AMPLIFY_IAM_SERVICE_ROLE_ARN");
 
   if (options.requireGithubToken && !githubToken) {
     throw new Error(
@@ -89,6 +91,7 @@ export function loadConfig(options: LoadConfigOptions = {}): AmplifyDeployConfig
     ...(githubToken !== undefined ? { githubToken } : {}),
     stage,
     waitForDeploy,
+    ...(iamServiceRoleArn !== undefined ? { iamServiceRoleArn } : {}),
     amplifyYmlPath: path.join(REPO_ROOT, "amplify.yml"),
   };
 }

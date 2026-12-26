@@ -19,6 +19,7 @@ import {
   type JobSummary,
 } from "@aws-sdk/client-amplify";
 import type { AmplifyDeployConfig } from "../config.js";
+import { ensureAmplifyServiceRole } from "./iam-role.js";
 import { buildSecurityHeadersSpec, loadBuildSpec } from "./specs.js";
 
 const TERMINAL_JOB_STATUSES = new Set<string>([
@@ -66,6 +67,7 @@ export async function ensureApp(
 ): Promise<App> {
   const buildSpec = await loadBuildSpec(config.amplifyYmlPath);
   const customHeaders = buildSecurityHeadersSpec();
+  const iamServiceRoleArn = await ensureAmplifyServiceRole(config);
   const existing = await findAppByName(client, config.appName);
 
   if (existing?.appId) {
@@ -77,6 +79,7 @@ export async function ensureApp(
         description: "Portafolio personal en Astro desplegado con AWS Amplify Hosting",
         repository: config.repoUrl,
         platform: Platform.WEB,
+        iamServiceRoleArn,
         buildSpec,
         customHeaders,
         enableBranchAutoBuild: true,
@@ -103,6 +106,7 @@ export async function ensureApp(
       repository: config.repoUrl,
       accessToken: config.githubToken,
       platform: Platform.WEB,
+      iamServiceRoleArn,
       buildSpec,
       customHeaders,
       enableBranchAutoBuild: true,

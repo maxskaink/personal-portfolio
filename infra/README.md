@@ -25,6 +25,7 @@ Modulo en TypeScript para aprovisionar y administrar el despliegue CI/CD del por
    - `amplify:StartJob`
    - `amplify:GetJob`
    - `amplify:ListJobs`
+   - `sts:GetCallerIdentity`, `iam:GetRole`, `iam:CreateRole`, `iam:UpdateAssumeRolePolicy`, `iam:PutRolePolicy`, `iam:PassRole` (para crear y asociar automaticamente el Service Role minimo `AmplifyHostingRole-<appName>`, o define `AMPLIFY_IAM_SERVICE_ROLE_ARN` para usar uno existente)
 4. Un **GitHub Personal Access Token** (`GITHUB_TOKEN`) con permisos para leer el repositorio y crear el webhook de Amplify (en classic PAT: scope `repo` o `admin:repo_hook` + `repo` si es privado).
 
 ## Configuracion
