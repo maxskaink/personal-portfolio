@@ -1,0 +1,8 @@
+{
+  "name": "personal-portfolio",
+  "deploy": {
+    "install": "cd frontend && npm ci",
+    "build": "cd frontend && ASTRO_TELEMETRY_DISABLED=1 npm run build",
+    "output_directory": "frontend/dist"
+  }
+}

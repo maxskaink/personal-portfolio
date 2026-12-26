@@ -8,11 +8,10 @@ Portafolio personal de **Miguel Ángel Calambas Vivas**, construido con **Astro*
 portafolio-personal/
 ├── frontend/     # Aplicación web (Astro + TypeScript)
 ├── data/         # Datos estructurados del portafolio (perfil, proyectos y coordenadas 3D)
-├── scripts/      # Scripts de sincronización de datos y generación de embeddings/PCA
-├── infra/        # Scripts de infraestructura y despliegue en AWS Amplify
-├── notebooks/    # Notebooks exploratorios y de visualización
-├── odd/          # Documentación de arquitectura y seguimiento de tareas
-└── amplify.yml   # Configuración de build para AWS Amplify Hosting
+├── scripts/        # Scripts de sincronización de datos y generación de embeddings/PCA
+├── notebooks/      # Notebooks exploratorios y de visualización
+├── odd/            # Documentación de arquitectura y seguimiento de tareas
+└── amplify.jsonc   # Configuración de build y despliegue para AWS Amplify Gen 3
 ```
 
 ## Desarrollo local
