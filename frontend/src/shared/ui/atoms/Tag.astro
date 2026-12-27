@@ -16,6 +16,7 @@ const { tone = "neutral" } = Astro.props;
   .atom-tag {
     display: inline-flex;
     align-items: center;
+    max-width: 100%;
     padding: 0.18rem 0.52rem;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-subtle);
@@ -23,7 +24,8 @@ const { tone = "neutral" } = Astro.props;
     font-size: var(--text-xs);
     line-height: 1.35;
     letter-spacing: 0.01em;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .atom-tag--neutral {

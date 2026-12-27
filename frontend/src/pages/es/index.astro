@@ -6,7 +6,6 @@ import HeroProfile from "@features/profile/ui/HeroProfile.astro";
 import ContactSection from "@features/profile/ui/ContactSection.astro";
 import DomainsSection from "@features/domains/ui/DomainsSection.astro";
 import ProjectsSection from "@features/projects/ui/ProjectsSection.astro";
-import PcaExplorerSection from "@features/pca-explorer/ui/PcaExplorerSection.astro";
 import CredentialsSection from "@features/credentials/ui/CredentialsSection.astro";
 
 const locale = "es" as const;
@@ -24,7 +23,6 @@ const chrome = SITE_CHROME_COPY[locale];
 >
   <HeroProfile locale={locale} />
   <DomainsSection locale={locale} />
-  <PcaExplorerSection locale={locale} />
   <ProjectsSection locale={locale} />
   <CredentialsSection locale={locale} />
   <ContactSection locale={locale} />

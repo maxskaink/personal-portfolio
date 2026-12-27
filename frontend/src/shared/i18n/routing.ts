@@ -26,7 +26,6 @@ export const SITE_CHROME_COPY: Record<Locale, SiteChromeCopy> = {
     navItems: [
       { label: "Home", href: "#inicio" },
       { label: "Domains", href: "#dominios" },
-      { label: "3D Map", href: "#mapa-3d" },
       { label: "Projects", href: "#proyectos" },
       { label: "Credentials", href: "#trayectoria" },
       { label: "Contact", href: "#contacto" },
@@ -40,7 +39,6 @@ export const SITE_CHROME_COPY: Record<Locale, SiteChromeCopy> = {
     navItems: [
       { label: "Inicio", href: "#inicio" },
       { label: "Dominios", href: "#dominios" },
-      { label: "Mapa 3D", href: "#mapa-3d" },
       { label: "Proyectos", href: "#proyectos" },
       { label: "Trayectoria", href: "#trayectoria" },
       { label: "Contacto", href: "#contacto" },

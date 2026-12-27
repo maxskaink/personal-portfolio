@@ -15,8 +15,8 @@ const { perfil, capacidades } = getProfileOverview(locale);
 const copy =
   locale === "es"
     ? {
-        ctaMap: "Explorar mapa 3D",
-        ctaProjects: "Ver proyectos",
+        ctaProjects: "Explorar proyectos y mapa 3D",
+        ctaContact: "Contacto",
         specHeader: "FICHA TÉCNICA",
         specCode: "SYS-00",
         focusLabel: "Enfoque actual",
@@ -25,8 +25,8 @@ const copy =
         locationLabel: "Ubicación",
       }
     : {
-        ctaMap: "Explore 3D map",
-        ctaProjects: "View projects",
+        ctaProjects: "Explore projects & 3D map",
+        ctaContact: "Contact",
         specHeader: "TECHNICAL SPEC",
         specCode: "SYS-00",
         focusLabel: "Current focus",
@@ -59,11 +59,11 @@ const copy =
       </div>
 
       <div class="hero__actions">
-        <ActionLink href="#mapa-3d" variant="button">
-          {copy.ctaMap}
-        </ActionLink>
-        <ActionLink href="#proyectos" variant="ghost">
+        <ActionLink href="#proyectos" variant="button">
           {copy.ctaProjects}
+        </ActionLink>
+        <ActionLink href="#contacto" variant="ghost">
+          {copy.ctaContact}
         </ActionLink>
         <ActionLink href={perfil.contacto.github} variant="ghost" external>
           GitHub
